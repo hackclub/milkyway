@@ -570,6 +570,12 @@
 		<img src="/referrals.png" alt="Referrals" />
 	</a>
 
+	<!-- Milkyway Wrapped -->
+	<a href="/wrapped" class="wrapped-button">
+		<img src="/mimi.png" alt="" />
+		<span>your Milkyway Wrapped ✦</span>
+	</a>
+
 	<!-- Blackhole -->
 	{#if SHOW_BLACKHOLE}
 		<a href="/blackhole" class="blackhole-link" aria-label="Enter the Black Hole">
@@ -828,6 +834,32 @@
 		display: block;
 		height: 150px;
 		width: auto;
+	}
+
+	.wrapped-button {
+		position: fixed;
+		top: 82px;
+		right: 184px;
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 14px 8px 8px;
+		background-color: #fbf2bf;
+		border: 4px solid #f7c881;
+		border-radius: 8px;
+		color: #1f2f5c;
+		font-weight: bold;
+		text-decoration: none;
+		cursor: pointer;
+		transition: transform 0.15s ease;
+	}
+	.wrapped-button:hover {
+		transform: scale(1.05);
+	}
+	.wrapped-button img {
+		width: 34px;
+		height: auto;
 	}
 
 	.blackhole-link {
