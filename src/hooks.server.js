@@ -1,4 +1,12 @@
 import { getUserInfoBySessionId, updateUserLastLogin } from '$lib/server/auth';
+import { building } from '$app/environment';
+import { getProgramStats } from '$lib/server/wrapped-stats.js';
+
+/** Start working out the Milkyway Wrapped totals at boot, so the first visitor doesn't wait. */
+export function init() {
+	if (building) return;
+	getProgramStats().catch((err) => console.error('Failed to compute Wrapped stats:', err));
+}
 
 export async function handle({ event, resolve }) {
 	const sessionid = event.cookies.get('sessionid');
