@@ -2,6 +2,16 @@
 	let { bulletinBoardData } = $props();
 
 	const components = bulletinBoardData?.components || [];
+
+	/** @param {unknown} url */
+	function safeHref(url) {
+		try {
+			const parsed = new URL(String(url));
+			return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : undefined;
+		} catch {
+			return undefined;
+		}
+	}
 	let canvasWrapperElement;
 	let canvasScale = $state(1);
 
@@ -51,15 +61,15 @@
 						{component.content}
 					</div>
 				{:else if component.type === 'link'}
-					<button
-						onclick={(window.location.href = component.url)}
+					<a
+						href={safeHref(component.url)}
 						target="_blank"
 						rel="noopener noreferrer"
 						class="link-content"
 					>
 						<span class="link-icon">🔗</span>
 						<span class="link-text">{component.label || component.url}</span>
-					</button>
+					</a>
 				{:else if component.type === 'image'}
 					<img
 						src={component.url}

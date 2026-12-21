@@ -5,12 +5,27 @@
 	let iframeElement;
 
 	$effect(() => {
-		iframeElement.src = terminalData.gameUrl;
+		let url = null;
 		try {
-			new URL(terminalData.gameUrl);
-		} catch {
-			iframeElement.srcdoc = terminalData.gameUrl;
-			iframeElement.src = '';
+			url = new URL(terminalData.gameUrl);
+		} catch {}
+		if (
+			url &&
+			(url.protocol === 'https:' || url.protocol === 'http:') &&
+			url.origin !== location.origin
+		) {
+			iframeElement.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+			iframeElement.removeAttribute('srcdoc');
+			iframeElement.src = url.href;
+		} else if (url?.protocol === 'data:') {
+			iframeElement.setAttribute('sandbox', 'allow-scripts');
+			iframeElement.removeAttribute('srcdoc');
+			iframeElement.src = url.href;
+		} else {
+			// inline html would share the milkyway origin if allow-same-origin were set
+			iframeElement.setAttribute('sandbox', 'allow-scripts');
+			iframeElement.src = 'about:blank';
+			iframeElement.srcdoc = String(terminalData.gameUrl ?? '');
 		}
 	});
 
@@ -38,7 +53,7 @@
 			title="Game Frame"
 			width="1200"
 			height="800"
-			sandbox="allow-scripts allow-same-origin"
+			sandbox="allow-scripts"
 			class="game-frame"
 		></iframe>
 	</div>
