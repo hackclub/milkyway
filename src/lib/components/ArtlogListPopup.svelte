@@ -241,7 +241,8 @@
 										<p class="artlog-status">
 											{#if artlog.status === 'pending'}
 												pending review{#if artlog.isRereviewRequested}
-													(re-review requested){/if}
+													(re-review requested)
+												{/if}
 											{:else if artlog.status === 'approved'}
 												approved
 											{:else if artlog.status === 'rejected'}
@@ -350,7 +351,8 @@
 						{/each}
 					</div>
 					<div class="artlogs-summary">
-						Total art hours: <strong>
+						Total art hours:
+						<strong>
 							{artlogs.reduce((sum, log) => sum + (log.hours || 0), 0)}
 						</strong>
 					</div>

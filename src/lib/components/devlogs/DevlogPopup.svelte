@@ -226,7 +226,8 @@
 			placeholder="share what you've been working on, how you managed to overcome challenges, and any exciting updates!"
 			bind:value={description}
 			maxlength="5000"
-			rows="6"></textarea>
+			rows="6"
+		></textarea>
 		<div class="char-count">{description.length}/5000</div>
 	</div>
 

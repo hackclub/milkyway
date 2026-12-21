@@ -549,8 +549,8 @@
 							<div class="info-item">
 								<span class="info-label">Hours:</span>
 								<span class="info-value">
-									{(projectInfo?.hackatimeHours || 0) + (projectInfo?.approvedArtHours || 0)} hours (for
-									submission)
+									{(projectInfo?.hackatimeHours || 0) + (projectInfo?.approvedArtHours || 0)} hours
+									(for submission)
 									{#if (projectInfo?.pendingArtHours || 0) > 0}
 										<br />
 										<span class="hours-note">
@@ -619,7 +619,7 @@
 
 				<div class="ship-actions">
 					<button class="cancel-btn" onclick={handleClose} disabled={isShipping}>cancel</button>
-					<button class="next-btn" onclick={handleNext} disabled={isShipping}> continue! </button>
+					<button class="next-btn" onclick={handleNext} disabled={isShipping}>continue!</button>
 				</div>
 			{:else if currentStep === 2}
 				<!-- Step 2: Questions -->
@@ -670,9 +670,12 @@
 							<textarea
 								class="question-input"
 								bind:value={additionalComments}
-								placeholder={isReShip
-									? 'what improvements or features did you add since your last submission...'
-									: "anything else you'd like to share about your project..."}></textarea>
+								placeholder={
+									isReShip
+										? 'what improvements or features did you add since your last submission...'
+										: "anything else you'd like to share about your project..."
+								}
+							></textarea>
 						</div>
 					</div>
 

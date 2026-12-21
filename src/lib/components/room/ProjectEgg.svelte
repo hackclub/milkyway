@@ -927,9 +927,11 @@
 		aria-label="Toggle project details"
 	>
 		<img
-			src={projInfo.status === 'submitted'
-				? getCreatureShapeFromCreature(projInfo.egg)
-				: '/projects/egg_shape.svg'}
+			src={
+				projInfo.status === 'submitted'
+					? getCreatureShapeFromCreature(projInfo.egg)
+					: '/projects/egg_shape.svg'
+			}
 			alt="Project shape"
 		/>
 	</button>
@@ -1080,7 +1082,8 @@
 					<textarea
 						class="project-desc"
 						bind:value={projInfo.description}
-						placeholder="what's your game about?"></textarea>
+						placeholder="what's your game about?"
+					></textarea>
 
 					<!-- URL Fields -->
 					<div class="url-fields">
@@ -1114,10 +1117,8 @@
 							<div class="hackatime-loading">loading projects...</div>
 						{:else if hackatimeUserNotFound}
 							<div class="hackatime-empty">
-								no hackatime user found. <button
-									class="hackatime-setup-link"
-									onclick={openHackatimeSetup}
-								>
+								no hackatime user found.
+								<button class="hackatime-setup-link" onclick={openHackatimeSetup}>
 									let's set up hackatime!
 								</button>
 							</div>
@@ -1137,10 +1138,8 @@
 							</div>
 						{:else}
 							<div class="hackatime-empty">
-								no hackatime projects found for this time. <button
-									class="hackatime-setup-link"
-									onclick={openHackatimeSetup}
-								>
+								no hackatime projects found for this time.
+								<button class="hackatime-setup-link" onclick={openHackatimeSetup}>
 									start coding!
 								</button>
 							</div>
@@ -1187,7 +1186,11 @@
 						</div>
 					{:else if projInfo.promptinfo?.toLowerCase() === 'roulette' && projInfo.addn}
 						<!-- Display completed roulette results from addn (immutable) -->
-						{#if rouletteProgress()?.camera && rouletteProgress()?.gameplay && rouletteProgress()?.setting}
+						{#if
+							rouletteProgress()?.camera &&
+							rouletteProgress()?.gameplay &&
+							rouletteProgress()?.setting
+						}
 							<!-- Show user's description first -->
 							<p class="project-desc-display">
 								{projInfo.description || 'no description yet... change this!'}
@@ -1232,7 +1235,16 @@
 					{/if}
 
 					<!-- HackaTime warning when no projects are associated with this project (only show if not read-only) -->
-					{#if !readOnly && ((!isEditing && (!projInfo.hackatimeProjects || (typeof projInfo.hackatimeProjects === 'string' && projInfo.hackatimeProjects.trim() === '') || (Array.isArray(projInfo.hackatimeProjects) && projInfo.hackatimeProjects.length === 0))) || (isEditing && selectedHackatimeProjects.size === 0))}
+					{#if
+						!readOnly &&
+						((!isEditing &&
+							(!projInfo.hackatimeProjects ||
+								(typeof projInfo.hackatimeProjects === 'string' &&
+									projInfo.hackatimeProjects.trim() === '') ||
+								(Array.isArray(projInfo.hackatimeProjects) &&
+									projInfo.hackatimeProjects.length === 0))) ||
+							(isEditing && selectedHackatimeProjects.size === 0))
+					}
 						<div class="hackatime-warning">
 							<span class="warning-icon">⚠️</span>
 							<span class="warning-text">no hackatime projects associated!</span>
@@ -1303,7 +1315,10 @@
 									<br />
 									{#if yswsSubmissionData}
 										<!-- Show review results if available -->
-										{#if yswsSubmissionData.notesToUser || (yswsSubmissionData.coinsAwarded && yswsSubmissionData.coinsAwarded > 0)}
+										{#if
+											yswsSubmissionData.notesToUser ||
+											(yswsSubmissionData.coinsAwarded && yswsSubmissionData.coinsAwarded > 0)
+										}
 											{#if yswsSubmissionData.notesToUser}
 												<div class="review-notes-inline">
 													<div class="notes-label-inline">reviewer notes:</div>

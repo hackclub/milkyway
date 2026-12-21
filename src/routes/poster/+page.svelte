@@ -170,13 +170,7 @@
 		min-width: 100%;
 		margin: 0 auto;
 		padding: 2rem;
-		font-family:
-			'Futura LT',
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			sans-serif;
+		font-family: 'Futura LT', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 		background-color: #739ace;
 		min-height: 100%;
 

@@ -99,7 +99,12 @@
 								</p>
 								{#if choices.camera[rouletteResults.camera]?.examples}
 									<div class="wheel-examples">
-										{#each Object.entries(choices.camera[rouletteResults.camera].examples) as [gameName, imageUrl]}
+										{#each
+											Object.entries(choices.camera[rouletteResults.camera].examples) as [
+												gameName,
+												imageUrl
+											]
+										}
 											<div class="example-item">
 												<img src={imageUrl} alt={gameName} class="example-image" />
 												<p class="example-name">{gameName}</p>
@@ -118,7 +123,12 @@
 								</p>
 								{#if choices.gameplay[rouletteResults.gameplay]?.examples}
 									<div class="wheel-examples">
-										{#each Object.entries(choices.gameplay[rouletteResults.gameplay].examples) as [gameName, imageUrl]}
+										{#each
+											Object.entries(choices.gameplay[rouletteResults.gameplay].examples) as [
+												gameName,
+												imageUrl
+											]
+										}
 											<div class="example-item">
 												<img src={imageUrl} alt={gameName} class="example-image" />
 												<p class="example-name">{gameName}</p>
@@ -137,7 +147,12 @@
 								</p>
 								{#if choices.setting[rouletteResults.setting]?.examples}
 									<div class="wheel-examples">
-										{#each Object.entries(choices.setting[rouletteResults.setting].examples) as [gameName, imageUrl]}
+										{#each
+											Object.entries(choices.setting[rouletteResults.setting].examples) as [
+												gameName,
+												imageUrl
+											]
+										}
 											<div class="example-item">
 												<img src={imageUrl} alt={gameName} class="example-image" />
 												<p class="example-name">{gameName}</p>

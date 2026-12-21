@@ -94,7 +94,11 @@
 								></div>
 								<div class="quest-progress-text">
 									{Math.round((quest.visualCurrent ?? quest.current ?? 0) * 10) / 10}/{quest.target}
-									{#if (quest.visualCurrent ?? 0) !== (quest.current ?? 0) && !quest.isCompleted && (quest.current ?? 0) > 0}
+									{#if
+										(quest.visualCurrent ?? 0) !== (quest.current ?? 0) &&
+										!quest.isCompleted &&
+										(quest.current ?? 0) > 0
+									}
 										<span class="shipped-indicator">
 											({Math.round((quest.current ?? 0) * 10) / 10} shipped)
 										</span>

@@ -189,7 +189,8 @@
 						style:--secondary-color={event.secondaryColor}
 						onclick={() => !milkywaySubmissionClosed && (selectedEvent = key)}
 						onkeydown={(e) =>
-							e.key === 'Enter' && !milkywaySubmissionClosed && (selectedEvent = key)}
+							e.key === 'Enter' && !milkywaySubmissionClosed && (selectedEvent = key)
+						}
 						role="button"
 						tabindex="0"
 						transition:fly|global={{ y: 40, duration: 80, delay: index * 80 }}

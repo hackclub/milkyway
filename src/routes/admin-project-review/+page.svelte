@@ -278,14 +278,17 @@
 				</div>
 				<div class="hackatime-names">
 					<strong>linked hackatime project names:</strong>
-					{#if project.project.hackatimeProjectNames && project.project.hackatimeProjectNames.length > 0}
+					{#if
+						project.project.hackatimeProjectNames &&
+						project.project.hackatimeProjectNames.length > 0
+					}
 						<ul>
 							{#each project.project.hackatimeProjectNames as name}
 								<li>{name}</li>
 							{/each}
 						</ul>
 					{:else}
-						<span class="muted"> none linked on this project egg</span>
+						<span class="muted">none linked on this project egg</span>
 					{/if}
 				</div>
 				<div class="links">
@@ -309,11 +312,9 @@
 					{/if}
 					{#if project.user.profileUrl}<a href={project.user.profileUrl}>view profile</a>{/if}
 				</div>
-				{#if project.project.image}<img
-						class="shot"
-						src={project.project.image}
-						alt="project screenshot"
-					/>{/if}
+				{#if project.project.image}
+					<img class="shot" src={project.project.image} alt="project screenshot" />
+				{/if}
 			</section>
 
 			<section class="card">
@@ -365,7 +366,9 @@
 
 			<section class="card">
 				<h3>prior submissions</h3>
-				{#if !Array.isArray(project.previousSubmissions) || project.previousSubmissions.length === 0}
+				{#if
+					!Array.isArray(project.previousSubmissions) || project.previousSubmissions.length === 0
+				}
 					<p class="muted">no prior submissions on file for this project yet.</p>
 				{:else}
 					{#each project.previousSubmissions as s (s.id)}
@@ -392,8 +395,9 @@
 									<p><strong>final feedback (notes to user)</strong></p>
 									<pre class="prior-pre">{s.notesToUser?.trim() || '—'}</pre>
 									<p><strong>since last / what changed</strong></p>
-									<pre class="prior-pre">{s.sinceLastSubmission ||
-											'not provided on that submission row'}</pre>
+									<pre class="prior-pre">{
+										s.sinceLastSubmission || 'not provided on that submission row'
+									}</pre>
 									<p class="prior-meta">awardingResults: {s.awardingResults || '—'} · id: {s.id}</p>
 								</div>
 							{/if}
@@ -437,7 +441,8 @@
 					<textarea
 						rows="3"
 						bind:value={formById[project.id].dbJustification}
-						disabled={formById[project.id].needFix}></textarea>
+						disabled={formById[project.id].needFix}
+					></textarea>
 				</label>
 				{#if formById[project.id].success}<p class="ok">{formById[project.id].success}</p>{/if}
 				{#if formById[project.id].error}<p class="bad">{formById[project.id].error}</p>{/if}

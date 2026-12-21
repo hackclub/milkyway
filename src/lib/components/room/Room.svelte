@@ -926,17 +926,21 @@
 			bind:furnitureInfo={furnitureList[furnitureList.findIndex((f) => f.id === furniture.id)]}
 			x={furniture.x}
 			y={furniture.y}
-			selected={isEditingRoom
-				? selectedFurnitureForMove === furniture.id
-				: selectedFurnitureId === furniture.id}
+			selected={
+				isEditingRoom
+					? selectedFurnitureForMove === furniture.id
+					: selectedFurnitureId === furniture.id
+			}
 			onSelect={() => selectFurnitureForClick(furniture.id)}
 			onMouseDown={(/** @type {MouseEvent} */ e) => selectFurnitureForDrag(furniture.id, e)}
 			onRemoveFromRoom={removeFurnitureFromRoom}
 			isRoomEditing={isEditingRoom}
-			isInteractable={FURNITURE_TYPES.find((f) => f.type === String(furniture.type))
-				?.isInteractable || false}
-			furnitureComponent={FURNITURE_TYPES.find((f) => f.type === String(furniture.type))
-				?.component || null}
+			isInteractable={
+				FURNITURE_TYPES.find((f) => f.type === String(furniture.type))?.isInteractable || false
+			}
+			furnitureComponent={
+				FURNITURE_TYPES.find((f) => f.type === String(furniture.type))?.component || null
+			}
 			showFurnitureSidebar={(/** @type {boolean} */ v) => (showFurnitureSidebar = v)}
 			data={furnitureList[furnitureList.findIndex((f) => f.id === furniture.id)].data}
 			wallOnly={FURNITURE_TYPES.find((f) => f.type === String(furniture.type))?.wallOnly || false}

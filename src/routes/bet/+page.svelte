@@ -320,13 +320,12 @@
 			<div class="claim-container">
 				<div class="claim-header">
 					<p class="claim-subtitle-text">
-						you worked {(Number(currentBet.hoursWorked) || 0).toFixed(1)} hours this week and won your
-						bet against mimo — congrats!
+						you worked {(Number(currentBet.hoursWorked) || 0).toFixed(1)} hours this week and won
+						your bet against mimo — congrats!
 					</p>
 					<p class="claim-subtitle">
-						claim your reward of {coinsEarned} coins in the next {claimTime.hours > 0
-							? `${claimTime.hours}h `
-							: ''}{claimTime.minutes}m.
+						claim your reward of {coinsEarned} coins in the next
+						{claimTime.hours > 0 ? `${claimTime.hours}h ` : ''}{claimTime.minutes}m.
 					</p>
 				</div>
 
@@ -342,9 +341,7 @@
 									onclick={() => (selectedProjectForClaim = project.id)}
 								>
 									<img src={getEggSrc(project.egg)} alt={project.name ?? 'project'} />
-									<div class="project-name">
-										&gt; {project.name ?? 'unnamed project'}
-									</div>
+									<div class="project-name">&gt; {project.name ?? 'unnamed project'}</div>
 								</button>
 							{/each}
 						</div>
@@ -474,14 +471,13 @@
 								</button>
 							</Tooltip>
 							<p class="coins-reminder">
-								you have {userCoins} coins in total... this won't hurt, you'll earn {Math.round(
-									betAmount * (selectedHoursOption.multiplier - 1)
-								)} more!
+								you have {userCoins} coins in total... this won't hurt, you'll earn
+								{Math.round(betAmount * (selectedHoursOption.multiplier - 1))} more!
 							</p>
 						</div>
 					{:else}
 						<div class="confirm-button-wrapper">
-							<button class="confirm-button" disabled> give mimo coins? </button>
+							<button class="confirm-button" disabled>give mimo coins?</button>
 							<p class="coins-reminder">you have {userCoins} coins in total... this won't hurt!</p>
 						</div>
 					{/if}

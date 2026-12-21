@@ -294,7 +294,7 @@
 							<div
 								class="text-content"
 								style="font-size: {component.fontSize || 16}px; color: {component.color ||
-									'#000'}; font-family: {component.fontFamily || 'inherit'};"
+								'#000'}; font-family: {component.fontFamily || 'inherit'};"
 							>
 								{component.content}
 							</div>
@@ -415,7 +415,8 @@
 							<label>Content:</label>
 							<textarea
 								value={selectedComponent.content}
-								oninput={(e) => updateComponent('content', e.currentTarget.value)}></textarea>
+								oninput={(e) => updateComponent('content', e.currentTarget.value)}
+							></textarea>
 						</div>
 						<div class="property-group">
 							<label>Font Size:</label>

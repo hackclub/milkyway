@@ -155,7 +155,9 @@
 						<span class="social-label">Following</span>
 					</div>
 				</div>
-				{#if !data.isLoggedIn || (data.isLoggedIn && data.currentUser?.username !== userData.username)}
+				{#if
+					!data.isLoggedIn || (data.isLoggedIn && data.currentUser?.username !== userData.username)
+				}
 					<div class="action-buttons">
 						<button
 							class="follow-button"

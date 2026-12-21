@@ -731,37 +731,30 @@
 				<div class="bet-tooltip">
 					<div class="bet-progress-section">
 						<div class="bet-progress-label">
-							{(Number(currentBet.hoursWorked) || 0).toFixed(1)} / {Number(currentBet.hoursGoal) ||
-								0} hours
+							{(Number(currentBet.hoursWorked) || 0).toFixed(1)} /
+							{Number(currentBet.hoursGoal) || 0} hours
 						</div>
 						<div class="bet-progress-bar">
 							<div class="bet-progress-fill" style="width: {betProgress}%"></div>
 						</div>
 					</div>
-					<div class="bet-time-remaining">
-						{timeRemaining.totalHours.toFixed(2)} hours left
-					</div>
-					<div class="bet-earnings-reminder">
-						earn {potentialEarnings} coins if you win!
-					</div>
+					<div class="bet-time-remaining">{timeRemaining.totalHours.toFixed(2)} hours left</div>
+					<div class="bet-earnings-reminder">earn {potentialEarnings} coins if you win!</div>
 				</div>
 			{:else if currentBet && currentBet.status === 'won'}
 				{@const claimTime = getClaimTimeRemaining()}
 				<div class="bet-tooltip">
 					<div class="bet-claim-message">
-						you won the bet! click to claim {Number(currentBet.coinsEarned) || 0} coins within {claimTime.hours >
-						0
-							? `${claimTime.hours}h `
-							: ''}{claimTime.minutes}m
+						you won the bet! click to claim {Number(currentBet.coinsEarned) || 0} coins within
+						{claimTime.hours > 0 ? `${claimTime.hours}h ` : ''}{claimTime.minutes}m
 					</div>
 				</div>
 			{:else if currentBet && (currentBet.status === 'lost' || currentBet.status === 'expired')}
 				<div class="bet-tooltip">
 					<div class="bet-lost-message">
 						{#if currentBet.status === 'lost'}
-							bet ended, you had {(Number(currentBet.hoursWorked) || 0).toFixed(1)} out of {Number(
-								currentBet.hoursGoal
-							) || 0} hours. place a new bet to try again!
+							bet ended, you had {(Number(currentBet.hoursWorked) || 0).toFixed(1)} out of
+							{Number(currentBet.hoursGoal) || 0} hours. place a new bet to try again!
 						{:else}
 							bet expired — you didn't claim in time. place a new bet to try again!
 						{/if}
@@ -787,11 +780,13 @@
 					// For lost/expired/claimed bets, or no bet, show intro
 					showBetIntro = true;
 				}}
-				aria-label={currentBet && currentBet.status === 'active'
-					? 'Active bet in progress'
-					: currentBet && currentBet.status === 'won'
-						? 'Claim your bet reward'
-						: 'Open betting'}
+				aria-label={
+					currentBet && currentBet.status === 'active'
+						? 'Active bet in progress'
+						: currentBet && currentBet.status === 'won'
+							? 'Claim your bet reward'
+							: 'Open betting'
+				}
 			>
 				<img src="/bet/mimo.png" alt="Bet" class="bet-image" />
 			</button>

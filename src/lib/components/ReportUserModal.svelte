@@ -102,7 +102,8 @@
 						rows="6"
 						maxlength="300"
 						disabled={submitting}
-						required></textarea>
+						required
+					></textarea>
 					<div class="char-count" class:warning={description.length > 250}>
 						{description.length} / 300
 					</div>

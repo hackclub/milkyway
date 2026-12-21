@@ -367,10 +367,9 @@
 				{#if priorSubmissionTotals.count > 0}
 					{priorSubmissionTotals.count} previous submission{priorSubmissionTotals.count === 1
 						? ''
-						: 's'},
-					{priorSubmissionTotals.hours}h previously logged (at submit),
-					{priorSubmissionTotals.coins} total coins previously earned. Click a row to expand final feedback
-					and what they changed.
+						: 's'}, {priorSubmissionTotals.hours}h previously logged (at submit),
+					{priorSubmissionTotals.coins} total coins previously earned. Click a row to expand final
+					feedback and what they changed.
 				{/if}
 			</p>
 			{#if !Array.isArray(project.previousSubmissions) || project.previousSubmissions.length === 0}
@@ -452,20 +451,20 @@
 			<label>
 				1) overall assessment (hours + quality)
 				<div class="field-desc">
-					this project now shows {project.project.hackatimeHours} hackatime hours and {project
-						.project.artHours}
-					art hours ({project.project.newTotalHoursSinceLastApproved || 0}h new since last ship).
-					does that feel accurate, why/why not? describe the gameplay depth, amount of playable
-					content, and overall feel. mention if it feels over-assisted by ai, copied, or not aligned
-					with reported effort.
+					this project now shows {project.project.hackatimeHours} hackatime hours and
+					{project.project.artHours} art hours ({project.project.newTotalHoursSinceLastApproved ||
+						0}h new since last ship). does that feel accurate, why/why not? describe the gameplay
+					depth, amount of playable content, and overall feel. mention if it feels over-assisted by
+					ai, copied, or not aligned with reported effort.
 				</div>
 				<div class="field-desc warning">
 					before approving coins, verify:
 					<br />
-					- github link works and is roughly around ~1 commit/hour (or otherwise clearly demonstrates
-					real work)
+					- github link works and is roughly around ~1 commit/hour (or otherwise clearly
+					demonstrates real work)
 					<br />
-					- gameplay/itch link works and has a playable web build or downloadable build (win/mac/linux)
+					- gameplay/itch link works and has a playable web build or downloadable build
+					(win/mac/linux)
 					<br />
 					if either check fails, award fewer or 0 coins and explain the issue in your text fields.
 				</div>
@@ -480,9 +479,9 @@
 				<input type="number" min="0" step="1" bind:value={coinsAward} />
 			</label>
 			<p class="hint">
-				they need {coinsNeededForFullRate(project)} more coins to reach full 10 coins/hr for this project
-				(after ~{project.project.totalCoinsPreviouslyAwarded ?? 0} already awarded on older submissions
-				and the amount you enter above). put 0 to reject.
+				they need {coinsNeededForFullRate(project)} more coins to reach full 10 coins/hr for this
+				project (after ~{project.project.totalCoinsPreviouslyAwarded ?? 0} already awarded on older
+				submissions and the amount you enter above). put 0 to reject.
 			</p>
 			<label>
 				3) improvement feedback
@@ -495,8 +494,8 @@
 			</label>
 			<label class="check">
 				<input type="checkbox" bind:checked={suspicious} />
-				4) kinda suspicious (possible plagiarism / fraud hours / high ai usage). feel free to mark this
-				liberally!
+				4) kinda suspicious (possible plagiarism / fraud hours / high ai usage). feel free to mark
+				this liberally!
 			</label>
 			{#if success}<p class="ok">{success}</p>{/if}
 			{#if error}<p class="bad">{error}</p>{/if}

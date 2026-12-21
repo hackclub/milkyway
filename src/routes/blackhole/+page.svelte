@@ -260,10 +260,8 @@
 					<p class="poem-question">does your ship have what it takes?</p>
 
 					<div class="intro-options">
-						<button type="button" on:click={() => (step = 1)}>
-							&gt; peer into the black hole
-						</button>
-						<a href={homeHref}> &gt; or: return home. </a>
+						<button type="button" on:click={() => (step = 1)}>&gt; peer into the black hole</button>
+						<a href={homeHref}>&gt; or: return home.</a>
 					</div>
 
 					{#if pendingSubmissions.length > 0}
@@ -308,13 +306,11 @@
 					<p>you do not need all of them to have a stellarship, but the more the better.</p>
 
 					<div class="intro-options">
-						<button type="button" on:click={() => (step = 2)}> &gt; select a creature </button>
-						<a href={homeHref}> &gt; or: return home. </a>
+						<button type="button" on:click={() => (step = 2)}>&gt; select a creature</button>
+						<a href={homeHref}>&gt; or: return home.</a>
 					</div>
 
-					<p class="status-line">
-						coins: {coins} · stellarships: {stellarships}
-					</p>
+					<p class="status-line">coins: {coins} · stellarships: {stellarships}</p>
 				</section>
 			{:else if step === 2}
 				<section class="choose">
@@ -339,9 +335,7 @@
 										on:click={() => (selectedProjectId = p.id)}
 									>
 										<img src={getEggSrc(p.egg)} alt={p.name ?? 'project'} />
-										<div class="project-name">
-											&gt; {p.name ?? 'unnamed project'}
-										</div>
+										<div class="project-name">&gt; {p.name ?? 'unnamed project'}</div>
 										{#if isSubmitted}
 											<div class="status-badge {submission.status}">{submission.status}</div>
 										{/if}
@@ -410,28 +404,24 @@
 								{/if}
 							</button>
 
-							<a href={homeHref}> &gt; or: return home. </a>
+							<a href={homeHref}>&gt; or: return home.</a>
 						</div>
 
 						{#if message}
 							<p class="message">{message}</p>
 						{/if}
 
-						<p class="coins-info">
-							coins: {coins} · stellarships: {stellarships}
-						</p>
+						<p class="coins-info">coins: {coins} · stellarships: {stellarships}</p>
 					{/if}
 				</section>
 			{:else if step === 3}
 				<section class="intro success-screen">
-					<p class="success-message">
-						{submittedProjectName} went into the black hole.
-					</p>
+					<p class="success-message">{submittedProjectName} went into the black hole.</p>
 
 					<p class="success-message">you will hear back from it in a few working days.</p>
 
 					<div class="intro-options">
-						<a href={homeHref}> &gt; go home and wait. </a>
+						<a href={homeHref}>&gt; go home and wait.</a>
 					</div>
 				</section>
 			{/if}
@@ -508,12 +498,7 @@
 		padding: 2rem 1rem;
 		box-sizing: border-box;
 		overflow: hidden;
-		font-family:
-			system-ui,
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			sans-serif;
+		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 	}
 
 	.bg-layer {

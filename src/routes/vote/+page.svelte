@@ -264,8 +264,8 @@
 
 		<!-- Tab Navigation -->
 		<div class="tab-navigation">
-			<a href="/shop" class="tab-button"> prizes </a>
-			<a href="/vote" class="tab-button active"> vote </a>
+			<a href="/shop" class="tab-button">prizes</a>
+			<a href="/vote" class="tab-button active">vote</a>
 		</div>
 
 		<div class="vote-items-container">
@@ -289,7 +289,14 @@
 				{#each votingItems as item}
 					<div class="vote-item" class:completed={item.votes >= item.maxVotes}>
 						<div class="item-image">
-							{#if item.image && Array.isArray(item.image) && item.image.length > 0 && item.image[0] && typeof item.image[0] === 'object' && 'url' in item.image[0]}
+							{#if
+								item.image &&
+								Array.isArray(item.image) &&
+								item.image.length > 0 &&
+								item.image[0] &&
+								typeof item.image[0] === 'object' &&
+								'url' in item.image[0]
+							}
 								<img src={item.image[0].url} alt={String(item.name || 'Vote item')} />
 							{:else}
 								<div class="placeholder-image">No Image</div>
@@ -359,10 +366,12 @@
 							type="number"
 							min="1"
 							value={voteAmount}
-							disabled={Math.max(
-								0,
-								(voteConfirmation.item?.maxVotes || 0) - (voteConfirmation.item?.votes || 0)
-							) === 0}
+							disabled={
+								Math.max(
+									0,
+									(voteConfirmation.item?.maxVotes || 0) - (voteConfirmation.item?.votes || 0)
+								) === 0
+							}
 							oninput={(e) => {
 								const raw = Number(e.currentTarget.value);
 								const clamped = Math.max(1, isNaN(raw) ? 1 : raw);

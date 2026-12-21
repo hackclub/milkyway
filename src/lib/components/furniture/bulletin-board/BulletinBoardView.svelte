@@ -56,7 +56,7 @@
 					<div
 						class="text-content"
 						style="font-size: {component.fontSize || 16}px; color: {component.color ||
-							'#000'}; font-family: {component.fontFamily || `'Futura', sans-serif`};"
+						'#000'}; font-family: {component.fontFamily || `'Futura', sans-serif`};"
 					>
 						{component.content}
 					</div>

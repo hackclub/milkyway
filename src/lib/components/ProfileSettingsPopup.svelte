@@ -290,7 +290,8 @@
 							bind:value={doingWell}
 							placeholder="what do you like about the program/platform?"
 							rows="3"
-							disabled={isSubmitting}></textarea>
+							disabled={isSubmitting}
+						></textarea>
 					</div>
 
 					<!-- How can we improve? -->
@@ -301,7 +302,8 @@
 							bind:value={improve}
 							placeholder="what else can we add to make this better?"
 							rows="3"
-							disabled={isSubmitting}></textarea>
+							disabled={isSubmitting}
+						></textarea>
 					</div>
 
 					{#if errorMessage}
@@ -370,7 +372,9 @@
 					{#if hackclubAuthError}
 						<div class="hackclub-error">
 							<span>{hackclubAuthError}</span>
-							{#if hackclubAuthError.includes('get verified') || hackclubAuthError.includes('verified')}
+							{#if
+								hackclubAuthError.includes('get verified') || hackclubAuthError.includes('verified')
+							}
 								<br />
 								<a
 									href="https://auth.hackclub.com/"
@@ -416,9 +420,7 @@
 						<div class="secret-revealed">
 							<div class="secret-display full">
 								<code>{sessionId}</code>
-								<button class="btn-copy" onclick={handleCopy} title="Copy to clipboard">
-									📋
-								</button>
+								<button class="btn-copy" onclick={handleCopy} title="Copy to clipboard">📋</button>
 							</div>
 							{#if copySuccess}
 								<p class="success-text">✓ Copied!</p>
@@ -427,7 +429,7 @@
 								<p class="error-text">{sessionError}</p>
 							{/if}
 
-							<button class="btn-hide" onclick={() => (sessionRevealed = false)}> Hide </button>
+							<button class="btn-hide" onclick={() => (sessionRevealed = false)}>Hide</button>
 						</div>
 					{/if}
 				</div>

@@ -252,7 +252,7 @@
 			>
 				{copyButtonText}
 			</button>
-			<a href="/poster" class="poster-button"> view posters </a>
+			<a href="/poster" class="poster-button">view posters</a>
 		</div>
 	</div>
 	<div class="way">
@@ -305,8 +305,10 @@
 				{#if checkpoint.claimableItem}
 					<button
 						class="claim-button"
-						class:claimed={data.claimedItems?.includes(checkpoint.claimableItem) ||
-							claimingStates[checkpoint.claimableItem] === 'claimed'}
+						class:claimed={
+							data.claimedItems?.includes(checkpoint.claimableItem) ||
+							claimingStates[checkpoint.claimableItem] === 'claimed'
+						}
 						disabled={isClaimButtonDisabled(checkpoint)}
 						onclick={() => claimReward(checkpoint)}
 					>
@@ -353,13 +355,7 @@
 		padding: 16px;
 		z-index: 200;
 		max-width: 320px;
-		font-family:
-			'Futura LT',
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			sans-serif;
+		font-family: 'Futura LT', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 	}
 	.referral-info-box h3 {
 		margin: 0 0 12px 0;
@@ -468,13 +464,7 @@
 		transition:
 			opacity 0.2s,
 			background-color 0.2s;
-		font-family:
-			'Futura LT',
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			sans-serif;
+		font-family: 'Futura LT', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 		white-space: nowrap;
 	}
 	.claim-button:hover:not(:disabled) {
@@ -500,13 +490,7 @@
 		max-height: 80vh;
 		overflow-y: auto;
 		box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-		font-family:
-			'Futura LT',
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			sans-serif;
+		font-family: 'Futura LT', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 		animation: slideIn 0.3s ease-out;
 	}
 	@keyframes slideIn {

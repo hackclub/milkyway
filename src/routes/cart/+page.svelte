@@ -104,7 +104,14 @@
 							{#if purchase.item}
 								<div class="item-details">
 									<div class="item-image">
-										{#if purchase.item.image && Array.isArray(purchase.item.image) && purchase.item.image.length > 0 && purchase.item.image[0] && typeof purchase.item.image[0] === 'object' && 'url' in purchase.item.image[0]}
+										{#if
+											purchase.item.image &&
+											Array.isArray(purchase.item.image) &&
+											purchase.item.image.length > 0 &&
+											purchase.item.image[0] &&
+											typeof purchase.item.image[0] === 'object' &&
+											'url' in purchase.item.image[0]
+										}
 											<img
 												src={purchase.item.image[0].url}
 												alt={String(purchase.item.name || 'Shop item')}

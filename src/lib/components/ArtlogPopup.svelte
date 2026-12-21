@@ -189,7 +189,8 @@
 							bind:value={description}
 							rows="4"
 							placeholder="A character spritesheet, a 3d model of a tree..."
-							disabled={isSubmitting}></textarea>
+							disabled={isSubmitting}
+						></textarea>
 					</div>
 
 					<div class="form-group">
@@ -272,7 +273,7 @@
 			{/if}
 
 			<div class="button-group">
-				<button class="cancel-btn" onclick={closePopup} disabled={isSubmitting}> Cancel </button>
+				<button class="cancel-btn" onclick={closePopup} disabled={isSubmitting}>Cancel</button>
 				<button class="submit-btn" onclick={submitArtlog} disabled={isSubmitting || !isFormValid}>
 					{isSubmitting ? 'Creating...' : 'Create Artlog'}
 				</button>

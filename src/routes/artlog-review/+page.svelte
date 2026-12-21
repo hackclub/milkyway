@@ -209,9 +209,7 @@
 									<span class="hours-tag">{log.hours}h logged</span>
 								</div>
 								{#if log.created}
-									<div class="art-date">
-										submitted {formatDate(log.created)}
-									</div>
+									<div class="art-date">submitted {formatDate(log.created)}</div>
 								{/if}
 							</div>
 
@@ -247,9 +245,7 @@
 							<div class="project-header">
 								<h2 class="project-name">{log.project.name}</h2>
 								{#if log.project.totalHours !== undefined}
-									<div class="project-hours">
-										{log.project.totalHours}h total (code + art)
-									</div>
+									<div class="project-hours">{log.project.totalHours}h total (code + art)</div>
 								{/if}
 							</div>
 
@@ -312,7 +308,7 @@
 								id={'note-' + log.id}
 								rows="3"
 								bind:value={log.reviewNote}
-								placeholder="short explanation for the artist (eg. &quot;timelapse doesn't show full duration&quot; or &quot;hours seem high for the visible work&quot;)"
+								placeholder='short explanation for the artist (eg. "timelapse doesn&apos;t show full duration" or "hours seem high for the visible work")'
 							></textarea>
 						</div>
 

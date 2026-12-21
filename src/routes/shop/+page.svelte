@@ -185,7 +185,7 @@
 							<span>{userCurrency.paintchips}</span>
 						</div>
 					</div>
-					<a href="/cart" class="cart-button"> 📦 order history </a>
+					<a href="/cart" class="cart-button">📦 order history</a>
 				</div>
 			{:else}
 				<div class="login-prompt">
@@ -223,7 +223,14 @@
 				{#each displayedShopItems as item}
 					<div class="shop-item">
 						<div class="item-image">
-							{#if item.image && Array.isArray(item.image) && item.image.length > 0 && item.image[0] && typeof item.image[0] === 'object' && 'url' in item.image[0]}
+							{#if
+								item.image &&
+								Array.isArray(item.image) &&
+								item.image.length > 0 &&
+								item.image[0] &&
+								typeof item.image[0] === 'object' &&
+								'url' in item.image[0]
+							}
 								<img src={item.image[0].url} alt={String(item.name || 'Shop item')} />
 							{:else}
 								<div class="placeholder-image">No Image</div>
@@ -274,7 +281,7 @@
 									purchase
 								</button>
 							{:else}
-								<button class="shop-button disabled-button" disabled> insufficient funds </button>
+								<button class="shop-button disabled-button" disabled>insufficient funds</button>
 							{/if}
 						</div>
 					</div>

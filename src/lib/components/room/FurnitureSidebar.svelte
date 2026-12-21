@@ -327,8 +327,10 @@
 										<button
 											class="purchase-button"
 											onclick={() => purchaseFurniture(furniture.type)}
-											disabled={userCurrency.paintchips < furniture.cost ||
-												purchasingItems.has(furniture.type)}
+											disabled={
+												userCurrency.paintchips < furniture.cost ||
+												purchasingItems.has(furniture.type)
+											}
 											title="Buy another"
 										>
 											{#if purchasingItems.has(furniture.type)}
@@ -369,8 +371,9 @@
 								<button
 									class="purchase-button full-width"
 									onclick={() => purchaseFurniture(furniture.type)}
-									disabled={userCurrency.paintchips < furniture.cost ||
-										purchasingItems.has(furniture.type)}
+									disabled={
+										userCurrency.paintchips < furniture.cost || purchasingItems.has(furniture.type)
+									}
 									title="Purchase furniture"
 								>
 									{#if purchasingItems.has(furniture.type)}
