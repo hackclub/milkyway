@@ -93,7 +93,7 @@ export async function GET({ url, cookies }) {
 		const accessToken = tokenData.access_token;
 
 		if (!accessToken) {
-			console.error('No access token in response:', tokenData);
+			console.error('No access token in token response');
 			throw redirect(
 				302,
 				'/home?hackclub_auth_error=' + encodeURIComponent('No access token received')
@@ -118,16 +118,10 @@ export async function GET({ url, cookies }) {
 
 		const userInfo = await userInfoResponse.json();
 
-		// SECURITY: Only log non-sensitive data for debugging
 		console.log('Hack Club user info received:', {
 			sub: userInfo.sub,
-			hasName: !!userInfo.name,
-			hasEmail: !!userInfo.email,
-			hasSlackId: !!userInfo.slack_id,
 			hasAddress: !!userInfo.address,
 			hasBirthdate: !!userInfo.birthdate,
-			birthdateType: typeof userInfo.birthdate,
-			birthdateValue: userInfo.birthdate ? String(userInfo.birthdate).substring(0, 10) : null, // Log first 10 chars for debugging
 			verification_status: userInfo.verification_status
 		});
 
@@ -222,7 +216,6 @@ export async function GET({ url, cookies }) {
 			const birthdateValue = String(userInfo.birthdate).trim();
 			if (birthdateValue) {
 				updateData.hackclub_birthday = birthdateValue;
-				console.log('Storing birthdate:', birthdateValue.substring(0, 10)); // Log first 10 chars
 			}
 		} else {
 			console.log('No birthdate found in Hack Club user info');

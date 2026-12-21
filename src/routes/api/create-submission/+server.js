@@ -124,13 +124,6 @@ export async function POST({ request, cookies }) {
 			? String(userInfo.hackclub_birthday).trim()
 			: '';
 
-		// Debug logging (remove sensitive data in production)
-		if (!hackclubBirthday) {
-			console.log('No hackclub_birthday found in userInfo for submission');
-		} else {
-			console.log('Found hackclub_birthday for submission:', hackclubBirthday.substring(0, 10)); // Log first 10 chars
-		}
-
 		// Get the project's hours logged for the submission and verify ownership
 		let hoursLogged = 0;
 		try {

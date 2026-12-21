@@ -41,7 +41,6 @@ export async function load({ params, locals, url }) {
 		// Fetch user's projects and furniture using the SAME functions as /friends
 		// NOTE: We use email internally but DON'T expose it to the client
 		const userEmail = userInfo.email;
-		console.log('Fetching projects and furniture for user:', userEmail);
 		const projects = await getUserProjectsByEmail(userEmail);
 		const furniture = await getUserFurnitureByEmail(userEmail);
 
