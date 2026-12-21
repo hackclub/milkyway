@@ -562,7 +562,7 @@ export async function completeVote(userId, userEmail, itemId, voteAmount) {
     try {
       // Record purchase
 
-      const vote = (await base('ShopVoting').find(itemId)).updateFields({
+      await (await base('ShopVoting').find(itemId)).updateFields({
         votes: (shopItem.votes || 0) + voteAmount
       });
       

@@ -20,7 +20,6 @@
 
 	function handleImageError(event, variantId) {
 		failedImages.add(variantId);
-		failedImages = failedImages;
 		console.error('Failed to load preview image for variant:', variantId);
 	}
 </script>

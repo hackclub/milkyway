@@ -13,7 +13,7 @@
 
 	let resizingComponent = $state(null);
 	let resizeHandle = $state(null);
-	let resizeStart = $state({ x: 0, y: 0, width: 0, height: 0 });
+	let resizeStart = $state({ x: 0, y: 0, width: 0, height: 0, componentX: 0, componentY: 0 });
 
 	let propertiesDragging = $state(false);
 	let propertiesPosition = $state({ x: 20, y: 20 });
@@ -382,7 +382,7 @@
 						<input
 							type="number"
 							value={selectedComponent.x}
-							oninput={(e) => updateComponent('x', parseInt(e.target.value) || 0)}
+							oninput={(e) => updateComponent('x', parseInt(e.currentTarget.value) || 0)}
 						/>
 					</div>
 					<div class="property-group">
@@ -390,7 +390,7 @@
 						<input
 							type="number"
 							value={selectedComponent.y}
-							oninput={(e) => updateComponent('y', parseInt(e.target.value) || 0)}
+							oninput={(e) => updateComponent('y', parseInt(e.currentTarget.value) || 0)}
 						/>
 					</div>
 					<div class="property-group">
@@ -398,7 +398,7 @@
 						<input
 							type="number"
 							value={selectedComponent.width}
-							oninput={(e) => updateComponent('width', parseInt(e.target.value) || 50)}
+							oninput={(e) => updateComponent('width', parseInt(e.currentTarget.value) || 50)}
 						/>
 					</div>
 					<div class="property-group">
@@ -406,7 +406,7 @@
 						<input
 							type="number"
 							value={selectedComponent.height}
-							oninput={(e) => updateComponent('height', parseInt(e.target.value) || 50)}
+							oninput={(e) => updateComponent('height', parseInt(e.currentTarget.value) || 50)}
 						/>
 					</div>
 
@@ -415,7 +415,7 @@
 							<label>Content:</label>
 							<textarea
 								value={selectedComponent.content}
-								oninput={(e) => updateComponent('content', e.target.value)}
+								oninput={(e) => updateComponent('content', e.currentTarget.value)}
 							></textarea>
 						</div>
 						<div class="property-group">
@@ -423,7 +423,7 @@
 							<input
 								type="number"
 								value={selectedComponent.fontSize}
-								oninput={(e) => updateComponent('fontSize', parseInt(e.target.value) || 16)}
+								oninput={(e) => updateComponent('fontSize', parseInt(e.currentTarget.value) || 16)}
 							/>
 						</div>
 						<div class="property-group">
@@ -431,7 +431,7 @@
 							<input
 								type="color"
 								value={selectedComponent.color}
-								oninput={(e) => updateComponent('color', e.target.value)}
+								oninput={(e) => updateComponent('color', e.currentTarget.value)}
 							/>
 						</div>
 						<div class="property-group">
@@ -439,7 +439,7 @@
 							<input
 								type="text"
 								value={selectedComponent.fontFamily}
-								oninput={(e) => updateComponent('fontFamily', e.target.value)}
+								oninput={(e) => updateComponent('fontFamily', e.currentTarget.value)}
 							/>
 						</div>
 					{:else if selectedComponent.type === 'link'}
@@ -448,7 +448,7 @@
 							<input
 								type="url"
 								value={selectedComponent.url}
-								oninput={(e) => updateComponent('url', e.target.value)}
+								oninput={(e) => updateComponent('url', e.currentTarget.value)}
 							/>
 						</div>
 						<div class="property-group">
@@ -456,7 +456,7 @@
 							<input
 								type="text"
 								value={selectedComponent.label}
-								oninput={(e) => updateComponent('label', e.target.value)}
+								oninput={(e) => updateComponent('label', e.currentTarget.value)}
 							/>
 						</div>
 					{:else if selectedComponent.type === 'image'}
@@ -465,7 +465,7 @@
 							<input
 								type="url"
 								value={selectedComponent.url}
-								oninput={(e) => updateComponent('url', e.target.value)}
+								oninput={(e) => updateComponent('url', e.currentTarget.value)}
 							/>
 						</div>
 						<div class="property-group">
@@ -473,7 +473,7 @@
 							<input
 								type="text"
 								value={selectedComponent.alt}
-								oninput={(e) => updateComponent('alt', e.target.value)}
+								oninput={(e) => updateComponent('alt', e.currentTarget.value)}
 							/>
 						</div>
 					{/if}

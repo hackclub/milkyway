@@ -39,36 +39,34 @@ export async function GET({ url, locals, request, cookies }) {
 		const selectedFriends = [];
 
 		// Step 1: Fetch users you follow first (if any)
-		if (following.length > 0) {
-			for (const followedUserId of following) {
-				if (selectedFriends.length >= validCount) break;
+		for (const followedUserId of following) {
+			if (selectedFriends.length >= validCount) break;
 
-				try {
-					const followedUser = await base('User').find(followedUserId);
-					const username = String(followedUser.fields.username || '');
+			try {
+				const followedUser = await base('User').find(followedUserId);
+				const username = String(followedUser.fields.username || '');
 
-					// Only include if they have a username
-					if (username) {
-						const email = String(followedUser.fields.email || '');
-						const projects = await getUserProjectsByEmail(email);
+				// Only include if they have a username
+				if (username) {
+					const email = String(followedUser.fields.email || '');
+					const projects = await getUserProjectsByEmail(email);
 
-						// Only include users who have projects
-						if (projects.length > 0) {
-							const furniture = await getUserFurnitureByEmail(email);
-							selectedFriends.push({
-								id: followedUser.id,
-								username: username,
-								projects: projects,
-								furniture: furniture,
-								wallVariant: followedUser.fields.wallVariant || 'default',
-								isFollowing: true
-							});
-						}
+					// Only include users who have projects
+					if (projects.length > 0) {
+						const furniture = await getUserFurnitureByEmail(email);
+						selectedFriends.push({
+							id: followedUser.id,
+							username: username,
+							projects: projects,
+							furniture: furniture,
+							wallVariant: followedUser.fields.wallVariant || 'default',
+							isFollowing: true
+						});
 					}
-				} catch (error) {
-					console.error('Error fetching followed user:', error);
-					// Skip this user and continue
 				}
+			} catch (error) {
+				console.error('Error fetching followed user:', error);
+				// Skip this user and continue
 			}
 		}
 

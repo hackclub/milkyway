@@ -7,7 +7,7 @@ export async function POST({ request, locals }) {
       return json({ success: false, error: 'Not authenticated' }, { status: 401 });
     }
 
-    const { announcementId, prize } = await request.json();
+    const { announcementId } = await request.json();
 
     if (!announcementId) {
       return json({ success: false, error: 'Announcement ID required' }, { status: 400 });

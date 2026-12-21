@@ -1,17 +1,18 @@
-FROM node:20-alpine AS builder
+FROM dhi.io/bun:1-dev AS build
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@latest --activate
-COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 COPY . .
-RUN pnpm run prepare && pnpm run build
+RUN bun run build && rm -rf node_modules && bun install --frozen-lockfile --production
 
-FROM node:20-alpine AS runner
+FROM dhi.io/bun:1
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@latest --activate
-COPY --from=builder /app .
+COPY --from=build --chown=65532:65532 /app/build build/
+COPY --from=build --chown=65532:65532 /app/node_modules node_modules/
+COPY --from=build --chown=65532:65532 /app/package.json ./
 ENV NODE_ENV=production
-ENV HOST=0.0.0.0
+ENV PORT=3000
+ENV BODY_SIZE_LIMIT=60M
+USER 65532
 EXPOSE 3000
-CMD ["pnpm", "run", "preview", "--host", "0.0.0.0", "--strictPort", "--port", "3000"]
-
+CMD ["bun", "build/index.js"]

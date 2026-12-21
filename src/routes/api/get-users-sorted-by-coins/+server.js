@@ -26,6 +26,7 @@ export async function GET({ url, request, cookies }) {
     if (isNaN(page) || page < 1) page = 1;
     
     // Support sorting by coins, hours, or referrals
+    /** @type {'coins' | 'hours' | 'referrals'} */
     let sortBy = 'coins';
     if (sortParam === 'hours') {
       sortBy = 'hours';

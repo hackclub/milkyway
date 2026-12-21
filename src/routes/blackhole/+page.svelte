@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  let { data } = $props<{ data: any }>();
+  let { data }: { data: any } = $props();
 
   const homeHref = '/home';
 
-  let user = data.user ?? {};
+  let user: any = data.user ?? {};
   let coins: number = $state(data.coins ?? 0);
   let stellarships: number = data.stellarships ?? 0;
   let projects = Array.isArray(data.projects) ? data.projects : [];

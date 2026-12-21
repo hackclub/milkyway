@@ -81,8 +81,8 @@ export function getAttachmentUrl(attachment) {
 
 /**
  * Get the first attachment from a field that contains multiple attachments
- * @param {Array|Object|undefined} attachmentField - The attachment field from Airtable
- * @returns {Object|null} The first attachment or null
+ * @param {any} attachmentField - The attachment field from Airtable
+ * @returns {Record<string, any> | null} The first attachment or null
  */
 export function getFirstAttachment(attachmentField) {
 	if (!attachmentField) return null;

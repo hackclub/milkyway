@@ -14,7 +14,7 @@ export async function GET({ locals }) {
 		let currentStreak = locals.user.devlogStreak || 0;
 		try {
 			currentStreak = await checkAndResetExpiredStreak(locals.user.recId);
-		} catch (error) {}
+		} catch {}
 
 		// Get updated coins, stellarships, paintchips
 		const { coins, stellarships, paintchips } = await getUserCoinsAndStellarships(

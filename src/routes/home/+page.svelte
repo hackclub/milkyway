@@ -15,9 +15,9 @@
 	import MilkywayClosureBanner from '$lib/components/MilkywayClosureBanner.svelte';
 	import FurnitureSidebar from '$lib/components/room/FurnitureSidebar.svelte';
 	import Bet from '$lib/components/Bet.svelte';
-	import { env as PUBLIC_ENV } from '$env/dynamic/public';
+	import { PUBLIC_SHOW_BLACKHOLE } from '$app/env/public';
 
-	const SHOW_BLACKHOLE = PUBLIC_ENV.PUBLIC_SHOW_BLACKHOLE === 'true';
+	const SHOW_BLACKHOLE = PUBLIC_SHOW_BLACKHOLE;
 
 	let { data } = $props();
 

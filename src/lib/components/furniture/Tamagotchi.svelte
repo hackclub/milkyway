@@ -59,7 +59,7 @@
 				timeoutIds.push(id);
 			} else {
 				isTyping = false;
-				callback && callback();
+				callback?.();
 			}
 		}
 		typeChar();

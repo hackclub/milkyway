@@ -1,5 +1,4 @@
 import { base } from '$lib/server/db.js'
-import { escapeAirtableFormula } from '$lib/server/security.js';
 
 /**
  * Get users sorted by a field (coins, totalHours, or referrals) using Airtable server-side sort.
@@ -27,7 +26,6 @@ export async function getUsersSortedByCoins(limit = 100, page = 1, sortBy = 'coi
 
     // Iterate pages until we reach the requested page. Airtable's JS client
     // provides `eachPage` which we can use to fetch page-by-page and stop early.
-    let done = false;
     let currentPage = 0;
   /** @type {import('airtable').Records<any>} */
   let pageRecords = [];
@@ -38,7 +36,6 @@ export async function getUsersSortedByCoins(limit = 100, page = 1, sortBy = 'coi
           currentPage += 1;
           if (currentPage === targetPage) {
             pageRecords = records;
-            done = true;
             // Do not call fetchNextPage() — stop fetching further pages
             return resolve();
           }

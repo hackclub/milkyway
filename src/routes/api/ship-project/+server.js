@@ -112,8 +112,7 @@ export async function POST({ request, cookies }) {
 			saveFormOnly,
 			shipProject,
 			hatchEgg,
-			reShip,
-			yswsSubmissionId
+			reShip
 		} = await request.json();
 
 		if (!projectId) {
@@ -225,7 +224,7 @@ export async function POST({ request, cookies }) {
 				if (rouletteStatus !== 'complete') {
 					validationErrors.push('All roulette wheels must be spun before shipping');
 				}
-			} catch (error) {
+			} catch {
 				// If addn data is invalid, treat as incomplete roulette
 				validationErrors.push('All roulette wheels must be spun before shipping');
 			}
@@ -362,7 +361,7 @@ export async function POST({ request, cookies }) {
 			let userRecord = null;
 			try {
 				userRecord = await usersTable.find(userInfo.recId);
-			} catch (findError) {
+			} catch {
 				// Fallback: try finding by email
 				try {
 					const fallbackRecords = await usersTable
@@ -731,7 +730,7 @@ function calculateApprovedStreakUpdates(userRecord, streakDevlogs) {
 		return null;
 	}
 
-	const mergedDays = Array.from(daySet).sort();
+	const mergedDays = Array.from(daySet).sort((a, b) => a.localeCompare(b));
 	const { currentStreak, maxStreak } = calculateStreakMetrics(mergedDays);
 
 	const lastDayKey = mergedDays[mergedDays.length - 1];
@@ -806,7 +805,7 @@ function calculateStreakMetrics(dayStrings) {
 	for (let i = 1; i < dayStrings.length; i++) {
 		const prevDate = new Date(`${dayStrings[i - 1]}T00:00:00.000Z`);
 		const currentDate = new Date(`${dayStrings[i]}T00:00:00.000Z`);
-		const diffDays = Math.round((currentDate - prevDate) / DAY_IN_MS);
+		const diffDays = Math.round((currentDate.getTime() - prevDate.getTime()) / DAY_IN_MS);
 
 		if (diffDays === 1) {
 			currentRun += 1;

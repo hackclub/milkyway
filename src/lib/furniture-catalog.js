@@ -9,10 +9,10 @@
  * @property {string} name - Display name
  * @property {number} cost - Cost in paintchips
  * @property {boolean} purchasable - Whether item can be purchased (false = reward-only)
- * @property {boolean} isInteractable - Whether item has interactive functionality
- * @property {boolean} wallOnly - Whether item can only be placed on walls
- * @property {boolean} ownerOnly - Whether item is only visible to the owner (default: false)
- * @property {import('svelte').SvelteComponent} component - Optional Svelte component for interactive furniture
+ * @property {boolean} [isInteractable] - Whether item has interactive functionality
+ * @property {boolean} [wallOnly] - Whether item can only be placed on walls
+ * @property {boolean} [ownerOnly] - Whether item is only visible to the owner (default: false)
+ * @property {import('svelte').Component<any>} [component] - Optional Svelte component for interactive furniture
  */
 
 import ArtEasel from '$lib/components/furniture/ArtEasel.svelte';

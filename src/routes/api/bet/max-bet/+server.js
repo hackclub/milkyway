@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { calculatePast7DaysHours } from '$lib/server/betting.js';
 
-export async function GET({ cookies, request }) {
+export async function GET({ cookies }) {
 	try {
 		const sessionId = cookies.get('sessionid');
 		if (!sessionId) {
@@ -16,8 +16,6 @@ export async function GET({ cookies, request }) {
 		}
 
 		// Get timezone from query params or use default
-		const url = new URL(request.url);
-		const timezone = url.searchParams.get('timezone') || Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 		// Calculate past 7 days hours
 		const hoursData = await calculatePast7DaysHours(userInfo.email);

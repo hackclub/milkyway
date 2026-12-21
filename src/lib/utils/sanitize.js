@@ -45,7 +45,7 @@ export function sanitizeFilename(filename) {
 	// Remove path traversal attempts and special characters
 	return filename
 		.replace(/\.\./g, '')
-		.replace(/[\/\\:*?"<>|]/g, '')
+		.replace(/[/\\:*?"<>|]/g, '')
 		.replace(/[^\w\s.-]/g, '')
 		.trim()
 		.substring(0, 255) || 'file';

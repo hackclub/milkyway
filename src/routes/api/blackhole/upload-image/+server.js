@@ -2,7 +2,6 @@ import { json, error } from '@sveltejs/kit';
 import { uploadImageAttachment } from '$lib/server/attachments.js';
 import { sanitizeErrorMessage, checkRateLimit, getClientIdentifier } from '$lib/server/security.js';
 
-const BLACKHOLE_TABLE = 'BlackholeSubmissions';
 
 // POST - Upload screenshot to blackhole submission
 export async function POST({ request, locals, cookies }) {

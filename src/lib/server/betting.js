@@ -166,7 +166,7 @@ export async function calculateBetPeriodHours(userEmail, startDate, endDate) {
 /**
  * Get user's active bet
  * @param {string} userEmail - User's email address (primary identifier)
- * @returns {Promise<Object|null>} Active bet record or null
+ * @returns {Promise<Record<string, any> | null>} Active bet record or null
  */
 export async function getUserActiveBet(userEmail) {
 	try {
@@ -262,7 +262,7 @@ export function determineBetStatus(bet, hoursWorked, now = new Date()) {
 /**
  * Get user's bet history
  * @param {string} userEmail - User's email address (primary identifier)
- * @returns {Promise<Array<Object>>} Array of bet records
+ * @returns {Promise<readonly any[]>} Array of bet records
  */
 export async function getUserBetHistory(userEmail) {
 	try {

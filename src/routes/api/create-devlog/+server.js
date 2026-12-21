@@ -36,8 +36,8 @@ export async function POST({ locals, cookies, request }) {
 
 		// Get form data from request
 		const formData = await request.formData();
-		const title = formData.get('title');
-		const description = formData.get('description');
+		const title = /** @type {string} */ (formData.get('title'));
+		const description = /** @type {string} */ (formData.get('description'));
 		const selectedProjects = formData.get('selectedProjects');
 
 		// Validate title

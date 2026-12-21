@@ -1,12 +1,12 @@
 import { redirect, error } from '@sveltejs/kit';
-import { env as PUBLIC_ENV } from '$env/dynamic/public';
+import { PUBLIC_SHOW_BLACKHOLE } from '$app/env/public';
 import { getUserCoinsAndStellarships, sanitizeUserForFrontend } from '$lib/server/auth';
 import { getUserProjectsByEmail } from '$lib/server/projects';
 import { getMyBlackholeSubmissions, getAllApprovedStellarShips } from '$lib/server/blackhole.js';
 
 
 export async function load({ locals }) {
-  if (PUBLIC_ENV.PUBLIC_SHOW_BLACKHOLE !== 'true') {
+  if (!PUBLIC_SHOW_BLACKHOLE) {
     throw redirect(302, '/home');
   }
 

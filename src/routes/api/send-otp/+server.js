@@ -2,7 +2,6 @@
 // put in email, generate token, generate otp
 
 import { json } from '@sveltejs/kit';
-import { base } from '$lib/server/db.js';
 import { createOTPRecord } from '$lib/server/auth.js';
 import { isValidEmail, checkRateLimit, getClientIdentifier, getRealClientIP, sanitizeErrorMessage } from '$lib/server/security.js';
 

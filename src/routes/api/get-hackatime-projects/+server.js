@@ -1,6 +1,6 @@
 import { fetchProjects } from '$lib/server/hackatime.js';
 import { json } from '@sveltejs/kit';
-import { isValidEmail, sanitizeErrorMessage } from '$lib/server/security.js';
+import { sanitizeErrorMessage } from '$lib/server/security.js';
 
 export async function POST({ request, locals }) {
 	try {

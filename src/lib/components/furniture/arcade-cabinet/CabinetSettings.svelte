@@ -207,7 +207,6 @@
 						...vfs['/home/game.url'],
 						content: `READONLY: This file is used by the arcade cabinet to determine which game to load. Use the 'setgame' command to change the game URL.\n\n\n${newGameUrl.pathname}`
 					};
-					vfs = vfs;
 				} else {
 					gameUrl = newGameUrl.toString();
 					console.log(`gameUrl: ${gameUrl}`);
@@ -215,7 +214,6 @@
 						...vfs['/home/game.url'],
 						content: `READONLY: This file is used by the arcade cabinet to determine which game to load. Use the 'setgame' command to change the game URL.\n\n\n${gameUrl}`
 					};
-					vfs = vfs;
 				}
 
 				return null;

@@ -39,7 +39,7 @@ export async function POST({ locals }) {
     
     if (lastUpdate) {
       const lastUpdateTime = new Date(lastUpdate);
-      const minutesSinceUpdate = (now - lastUpdateTime) / (1000 * 60);
+      const minutesSinceUpdate = (now.getTime() - lastUpdateTime.getTime()) / (1000 * 60);
       
       if (minutesSinceUpdate < 15) {
         // Too soon, skip update

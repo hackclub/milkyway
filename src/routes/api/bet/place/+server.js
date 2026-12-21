@@ -1,6 +1,5 @@
 import { json } from '@sveltejs/kit';
 import { base } from '$lib/server/db.js';
-import { escapeAirtableFormula } from '$lib/server/security.js';
 import { calculatePast7DaysHours, getUserActiveBet } from '$lib/server/betting.js';
 
 export async function POST({ request, cookies }) {
@@ -17,7 +16,7 @@ export async function POST({ request, cookies }) {
 			return json({ success: false, error: 'User not found' }, { status: 404 });
 		}
 
-		const { betAmount, hoursGoal, timezone } = await request.json();
+		const { betAmount, hoursGoal } = await request.json();
 
 		// Validate inputs
 		if (!betAmount || typeof betAmount !== 'number' || betAmount < 1 || !Number.isInteger(betAmount)) {

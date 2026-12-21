@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { completePurchase } from '$lib/server/shop.js';
 import { getUserInfoBySessionId } from '$lib/server/auth.js';
-import { checkRateLimit, getClientIdentifier } from '$lib/server/security.js';
+import { checkRateLimit } from '$lib/server/security.js';
 
 export async function POST({ request, cookies }) {
   try {

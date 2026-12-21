@@ -113,7 +113,7 @@ async function getSubmittedStreakInfo(userId, cachedDevlogs) {
  * (meaning they were approved when a project shipped)
  *
  * @param {string} userId - User's record ID
- * @param {any[] | import('airtable').Records<import('airtable').FieldSet> | undefined} [cachedDevlogs] - Optional cached devlogs to avoid extra queries
+ * @param {any[] | import('airtable').Records<import('airtable').FieldSet>} [cachedDevlogs] - Optional cached devlogs to avoid extra queries
  * @returns {Promise<{codeHours: number, artHours: number, totalHours: number, projectBreakdown: ProjectBreakdown}>}
  */
 export async function calculateApprovedHours(userId, cachedDevlogs) {
@@ -223,7 +223,7 @@ export async function calculateApprovedHours(userId, cachedDevlogs) {
  * Calculate total hours for a user (including all hours, pending or not)
  * Used for progress bar visualization - shows all work done
  * @param {string} userId - User's record ID
- * @param {any[] | import('airtable').Records<import('airtable').FieldSet> | undefined} [cachedDevlogs] - Optional cached devlogs to avoid extra queries
+ * @param {any[] | import('airtable').Records<import('airtable').FieldSet>} [cachedDevlogs] - Optional cached devlogs to avoid extra queries
  * @returns {Promise<{codeHours: number, artHours: number, totalHours: number, projectBreakdown: ProjectBreakdown}>}
  */
 export async function calculateTotalHours(userId, cachedDevlogs) {
@@ -598,7 +598,6 @@ export async function claimQuestReward(userId, questId) {
 				};
 
 				if (quest.rewardField) {
-					// @ts-expect-error dynamic field name
 					tamagotchiUpdateData[quest.rewardField] = true;
 				}
 

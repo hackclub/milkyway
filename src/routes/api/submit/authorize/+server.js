@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { getUserInfoBySessionId } from '$lib/server/auth.js';
 
-export async function POST({ request, cookies }) {
+export async function POST({ cookies }) {
   try {
     // Check authentication
     const sessionId = cookies.get('sessionid');

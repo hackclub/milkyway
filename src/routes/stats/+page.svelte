@@ -185,7 +185,7 @@ function updateChart() {
                         font: {
                             family: 'Futura, sans-serif',
                             size: 11,
-                            weight: '600'
+                            weight: 600
                         },
                         color: '#333'
                     }

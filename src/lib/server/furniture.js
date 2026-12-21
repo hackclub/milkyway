@@ -1,10 +1,6 @@
 import { base } from '$lib/server/db.js';
 import { escapeAirtableFormula } from '$lib/server/security.js';
-import {
-	FURNITURE_CATALOG,
-	FURNITURE_TYPES,
-	VALID_FURNITURE_TYPES
-} from '$lib/furniture-catalog.js';
+import { VALID_FURNITURE_TYPES } from '$lib/furniture-catalog.js';
 
 /**
  * Get all furniture for a specific user
@@ -60,7 +56,7 @@ export async function getUserFurnitureByEmail(userEmail) {
 /**
  * Get a specific furniture item by ID
  * @param {string} furnitureId - The furniture's record ID
- * @returns {Promise<Object|null>} Furniture object or null if not found
+ * @returns {Promise<Record<string, any> | null>} Furniture object or null if not found
  */
 export async function getFurnitureById(furnitureId) {
 	try {
@@ -112,24 +108,10 @@ export async function createFurniture(userId, furnitureData) {
 			throw new Error('Invalid furniture type');
 		}
 
-		// Get user record to retrieve username
-		const userRecord = await base('User').find(userId);
-		const username = String(userRecord.fields.username || '');
-
 		// New furniture starts in inventory (not placed)
 		const position = 'inventory';
 
-		if (furnitureData.isInteractable) {
-			/** @type {any} */
-			const fieldsToCreate = {
-				user: [userId],
-				type: furnitureType,
-				position: position,
-				data: JSON.stringify({ name: username })
-			};
-		}
-
-		/** @type {any} */
+		/** @type {Record<string, any>} */
 		const fieldsToCreate = {
 			user: [userId],
 			type: furnitureType,

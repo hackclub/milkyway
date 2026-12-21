@@ -508,7 +508,7 @@
   function formatTimeAgo(dateString) {
     const now = new Date();
     const shipDate = new Date(dateString);
-    const diffMs = now - shipDate;
+    const diffMs = now.getTime() - shipDate.getTime();
     const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
     const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
     

@@ -3,17 +3,17 @@
  * have elapsed since the last time the debounced function was invoked.
  * @param {Function} func - The function to debounce
  * @param {number} wait - The number of milliseconds to delay
- * @param {Object} options - The options object
- * @param {boolean} options.leading - Specify invoking on the leading edge of the timeout
- * @param {number} options.maxWait - The maximum time func is allowed to be delayed before it's invoked
- * @param {boolean} options.trailing - Specify invoking on the trailing edge of the timeout
+ * @param {Object} [options] - The options object
+ * @param {boolean} [options.leading] - Specify invoking on the leading edge of the timeout
+ * @param {number} [options.maxWait] - The maximum time func is allowed to be delayed before it's invoked
+ * @param {boolean} [options.trailing] - Specify invoking on the trailing edge of the timeout
  * @returns {Function} Returns the new debounced function
  */
 export function debounce(func, wait, options = {}) {
   let lastCallTime;
   let lastInvokeTime = 0;
   let leading = false;
-  let maxWait = false;
+  let maxWait = 0;
   let maxing = false;
   let trailing = true;
 

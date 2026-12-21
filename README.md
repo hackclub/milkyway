@@ -10,11 +10,10 @@ this site is built in sveltekit.
 
 if you have any cool ideas to make it better, please feel free to submit a pull request and/or reach out to @tongyu on hack club slack!
 
-clone the repo, then install dependencies with `npm install` (or `pnpm install` or `yarn`). start a development server:
+clone the repo, copy `.env.example` to `.env`, then install dependencies with `bun install` and start a development server:
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+bun run dev
 ```
+
+before pushing, run `bun run lint`, `bun run format` and `bun run check`.

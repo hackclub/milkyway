@@ -99,7 +99,7 @@ export const quests = [
  * @returns {object|null}
  */
 export function getQuestById(questId) {
-	return quests.find((q) => q.id === questId) || null;
+	return quests.find((q) => 'id' in q && q.id === questId) || null;
 }
 
 /**

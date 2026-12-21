@@ -46,18 +46,6 @@ function getPassCount(record) {
 }
 
 /**
- * @param {Record<string, unknown>} f
- */
-function isApprovedSubmissionFields(f) {
-	if (f.needfix) return false;
-	if (Number(f.coinsAwarded || 0) > 0) return true;
-	if (String(f.projectAdminSubmittedAt || '').trim()) return true;
-	const ar = String(f.awardingResults || '').trim().toLowerCase();
-	if (ar === 'done!') return true;
-	return false;
-}
-
-/**
  * @param {unknown} raw
  * @returns {string[]}
  */

@@ -26,12 +26,10 @@
 					content: interfaceHtml
 				}
 			};
-			arcadeData = arcadeData;
 		}
 
 		if (arcadeData.gameUrl === undefined) {
 			arcadeData.gameUrl = arcadeData.vfs['/cabinet.html'].content;
-			arcadeData = arcadeData;
 		}
 	});
 

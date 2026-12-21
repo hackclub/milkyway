@@ -3,7 +3,7 @@
 
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
 	import LinkButton from '$lib/components/LinkButton.svelte';
 	import ShortTextInput from '$lib/components/ShortTextInput.svelte';
@@ -37,7 +37,7 @@
 		}
 
 		// Parse referral parameter from URL
-		const urlParams = new URLSearchParams($page.url.search);
+		const urlParams = new URLSearchParams(page.url.search);
 		const referrerUsername = urlParams.get('from');
 		if (referrerUsername) {
 			// Store referrer in localStorage to persist through the signup flow

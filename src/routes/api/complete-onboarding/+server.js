@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit';
 import { base } from '$lib/server/db.js';
 import { sanitizeErrorMessage } from '$lib/server/security.js';
 
-export async function POST({ request, cookies }) {
+export async function POST({ cookies }) {
   try {
     const sessionId = cookies.get('sessionid');
     

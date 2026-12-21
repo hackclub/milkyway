@@ -17,7 +17,7 @@
 		onShowPromptPopup,
 		onOpenRouletteSpin,
 		onDeleteProject,
-		onShipProject,
+		onShipProject = null,
 		onPaintChipsClaimed = null,
 		readOnly = false,
 		selectedProjectId = null,
@@ -632,7 +632,7 @@
 		if (!project) return;
 
 		// Get the room container - traverse up to find it
-		let roomElement = e.target;
+		let roomElement = /** @type {HTMLElement} */ (e.target);
 		while (
 			roomElement &&
 			!(roomElement instanceof HTMLElement && roomElement.classList.contains('room'))
@@ -675,7 +675,7 @@
 		if (!furniture) return;
 
 		// Get the room container - traverse up to find it
-		let roomElement = e.target;
+		let roomElement = /** @type {HTMLElement} */ (e.target);
 		while (
 			roomElement &&
 			!(roomElement instanceof HTMLElement && roomElement.classList.contains('room'))

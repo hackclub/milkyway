@@ -383,7 +383,7 @@
 
       // Highlight the winning segment after the spin completes
       setTimeout(() => {
-        const winningSegment = wheel.querySelector('.winning-segment');
+        const winningSegment = /** @type {HTMLElement | null} */ (wheel.querySelector('.winning-segment'));
         if (winningSegment) {
           // Winner appearance: pink background, black text
           winningSegment.style.backgroundColor = '#FF698A';

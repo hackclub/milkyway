@@ -1,5 +1,4 @@
 import { base } from '$lib/server/db.js';
-import { escapeAirtableFormula } from '$lib/server/security.js';
 
 /**
  * Get all announcements that should be visible to a user

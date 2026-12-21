@@ -1,6 +1,6 @@
 
 <script>
-  let { value = $bindable(), placeholder, onclick} = $props();
+  let { value = $bindable(), placeholder, onclick, onkeydown = undefined } = $props();
   
   // Normalize email input to lowercase
   /**
@@ -17,7 +17,7 @@
 </script>
 
 <div class="text-input">
-  <input bind:value={value} {placeholder} oninput={handleInput}/>
+  <input bind:value={value} {placeholder} oninput={handleInput} {onkeydown}/>
   <button {onclick}><slot></slot></button>
 </div>
 

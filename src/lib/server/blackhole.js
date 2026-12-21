@@ -30,7 +30,7 @@ export const blackholeModerateSchema = z.object({
 /**
  * usernames
  * @param {string} username
- * @returns {Promise<any | null>}
+ * @returns {Promise<any>}
  */
 async function getUserbyUsername(username) {
   const escaped = escapeAirtableFormula(username);
@@ -47,7 +47,7 @@ async function getUserbyUsername(username) {
 /**
  * projects
  * @param {string} projectId
- * @returns {Promise<any | null>}
+ * @returns {Promise<any>}
  */
 async function getProjectById(projectId) {
   try {

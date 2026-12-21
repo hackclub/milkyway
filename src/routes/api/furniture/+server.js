@@ -1,13 +1,12 @@
 import { json } from '@sveltejs/kit';
 import {
-	createFurniture,
 	updateFurniture,
 	deleteFurniture,
 	verifyFurnitureOwnership
 } from '$lib/server/furniture.js';
 
 /** @type {import('./$types').RequestHandler} */
-export async function POST({ request, locals }) {
+export async function POST({ locals }) {
 	try {
 		if (!locals.user) {
 			return json({ success: false, error: 'Not authenticated' }, { status: 401 });

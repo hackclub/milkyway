@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { getUserActiveBet, calculateBetPeriodHours, determineBetStatus } from '$lib/server/betting.js';
 
-export async function GET({ cookies, request }) {
+export async function GET({ cookies }) {
 	try {
 		const sessionId = cookies.get('sessionid');
 		if (!sessionId) {

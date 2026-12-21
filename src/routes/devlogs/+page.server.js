@@ -22,12 +22,12 @@ export async function load({ url, locals }) {
 				: [];
 			let comments = [];
 			if (record.fields.comments && typeof record.fields.comments === 'string') {
-				try { comments = JSON.parse(record.fields.comments); } catch (e) { comments = []; }
+				try { comments = JSON.parse(record.fields.comments); } catch { comments = []; }
 				if (!Array.isArray(comments)) comments = [];
 			}
 			let likes = [];
 			if (record.fields.likes && typeof record.fields.likes === 'string') {
-				try { likes = JSON.parse(record.fields.likes); } catch (e) { likes = []; }
+				try { likes = JSON.parse(record.fields.likes); } catch { likes = []; }
 				if (!Array.isArray(likes)) likes = [];
 			}
 			const created = record.fields.Created && typeof record.fields.Created === 'string' ? new Date(record.fields.Created) : null;

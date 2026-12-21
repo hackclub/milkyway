@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { base } from '$lib/server/db.js';
 import { getUserInfoBySessionId } from '$lib/server/auth.js';
-import { escapeAirtableFormula, checkRateLimit, getClientIdentifier } from '$lib/server/security.js';
+import { checkRateLimit, getClientIdentifier } from '$lib/server/security.js';
 
 export async function GET({ params, cookies, request }) {
   try {

@@ -1,7 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { base } from '$lib/server/db.js';
 import { getUserInfoBySessionId } from '$lib/server/auth.js';
-import { escapeAirtableFormula } from '$lib/server/security.js';
 
 export async function POST({ request, cookies }) {
   try {

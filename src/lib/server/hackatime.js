@@ -7,9 +7,6 @@
  * @returns {Promise<Object>} - API response data
  */
 
-import dotenv from 'dotenv';
-dotenv.config();
-
 /**
  * @param {string} email
  * @param {string|null} date
@@ -37,7 +34,7 @@ export async function fetchProjects(email, date, startDate = null, endDate = nul
 			try {
 				const errorBody = await response.text();
 				errorDetails = errorBody;
-			} catch (e) {
+			} catch {
 				errorDetails = 'Could not read error response';
 			}
 
@@ -53,10 +50,6 @@ export async function fetchProjects(email, date, startDate = null, endDate = nul
 		const hackatimeId = data.user_id;
 
 		try {
-			const headers2 = {
-				'Rack-Attack-Bypass': process.env.HACKATIME_RATE_LIMIT_BYPASS || ''
-			};
-
 			let apiUrl = `https://hackatime.hackclub.com/api/v1/users/${hackatimeId}/stats?features=projects`;
 			if (startDate) {
 				apiUrl += `&start_date=${startDate}`;
@@ -116,7 +109,7 @@ export async function getHackatimeUserId(email) {
 		try {
 			const errorBody = await response.text();
 			errorDetails = errorBody;
-		} catch (e) {
+		} catch {
 			errorDetails = 'Could not read error response';
 		}
 

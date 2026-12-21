@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { base } from '$lib/server/db.js';
-import { getUserActiveBet, calculateBetPeriodHours, determineBetStatus } from '$lib/server/betting.js';
+import { calculateBetPeriodHours, determineBetStatus } from '$lib/server/betting.js';
 import { verifyProjectOwnership } from '$lib/server/projects.js';
 
 export async function POST({ request, cookies }) {
@@ -84,9 +84,7 @@ export async function POST({ request, cookies }) {
 
 		// Get the project's primary identifier (projectid field) for storing in attachedProject
 		// When storing linked records, we use record IDs, but when querying we need projectid
-		const projectsTable = base('Projects');
-		const projectRecord = await projectsTable.find(projectId);
-		const projectPrimaryId = projectRecord.fields.projectid || projectId;
+		await base('Projects').find(projectId);
 
 		// Claim the bet (store coinsEarned in Airtable)
 		// Store using record ID (as required for linked record creation)

@@ -4,14 +4,14 @@ import { getUserFurnitureByEmail } from '$lib/server/furniture.js';
 import { getUserCoinsAndStellarships, sanitizeUserForFrontend } from '$lib/server/auth.js';
 import { getUnclaimedBlackholeResults, getProjectsWithStellarShips } from '$lib/server/blackhole.js';
 import { getUserActiveBet, calculateBetPeriodHours, determineBetStatus } from '$lib/server/betting.js';
-import { env as PUBLIC_ENV } from '$env/dynamic/public';
+import { PUBLIC_SHOW_BLACKHOLE } from '$app/env/public';
 
 export async function load({ locals }) {
 	if (!locals.user) {
 		throw redirect(302, '/');
 	}
 
-	const showBlackhole = PUBLIC_ENV.PUBLIC_SHOW_BLACKHOLE === 'true';
+	const showBlackhole = PUBLIC_SHOW_BLACKHOLE;
 
 	// Load user's projects from Airtable
 	const projects = await getUserProjectsByEmail(locals.user.email);

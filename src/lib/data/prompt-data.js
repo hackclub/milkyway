@@ -1,4 +1,4 @@
-/** @type {Record<string, {name: string, description: string, image: string, minHours: number, minStars: number, maxStars: number, primaryColor: string, secondaryColor: string, cta: string, markdownContent: string, eggImages: string[]}>} */
+/** @type {Record<string, {name: string, description: string, image: string, minHours?: number, minStars?: number, maxStars?: number, primaryColor: string, secondaryColor: string, cta: string, markdownContent: string, eggImages: string[]}>} */
 export const promptData = {
   "roulette": {
     name: 'ROULETTE',
@@ -99,7 +99,7 @@ export function getPromptData(/** @type {string} */ promptName) {
   }
   
   // Check for partial matches
-  for (const [key, data] of Object.entries(promptData)) {
+  for (const [, data] of Object.entries(promptData)) {
     if (data.name.toLowerCase().includes(normalizedName) || 
         normalizedName.includes(data.name.toLowerCase())) {
       return data;
