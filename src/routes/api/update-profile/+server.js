@@ -90,52 +90,14 @@ export async function POST({ request, cookies }) {
 			updateData.username = username.trim();
 		}
 
-		// Validate and update email if provided
-		if (email !== undefined) {
-			if (!email || email.trim() === '') {
-				return json(
-					{
-						success: false,
-						error: 'Email is required'
-					},
-					{ status: 400 }
-				);
-			}
-
-			// Basic email validation
-			const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-			if (!emailRegex.test(email.trim())) {
-				return json(
-					{
-						success: false,
-						error: 'Please enter a valid email address'
-					},
-					{ status: 400 }
-				);
-			}
-
-			// Check if email is already taken (only if different from current)
-			if (email.trim() !== user.email) {
-				const escapedEmail = escapeAirtableFormula(email.trim());
-				const existingRecords = await base('User')
-					.select({
-						filterByFormula: `{email} = "${escapedEmail}"`,
-						maxRecords: 1
-					})
-					.firstPage();
-
-				if (existingRecords.length > 0 && existingRecords[0].id !== user.recId) {
-					return json(
-						{
-							success: false,
-							error: 'Email is already taken'
-						},
-						{ status: 400 }
-					);
-				}
-			}
-
-			updateData.email = email.trim();
+		if (email !== undefined && String(email).trim() !== user.email) {
+			return json(
+				{
+					success: false,
+					error: 'Email cannot be changed'
+				},
+				{ status: 400 }
+			);
 		}
 
 		// Update bio if provided (no validation needed, just trim)
