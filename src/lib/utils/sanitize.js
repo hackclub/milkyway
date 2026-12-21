@@ -1,22 +1,6 @@
 /**
  * Sanitization utilities for user-generated content
  */
-import DOMPurify from 'isomorphic-dompurify';
-
-/**
- * Sanitize HTML content - allows basic formatting
- * @param {string} dirty - Potentially unsafe HTML
- * @returns {string} - Sanitized HTML safe for display
- */
-export function sanitizeHTML(dirty) {
-	if (!dirty || typeof dirty !== 'string') return '';
-
-	return DOMPurify.sanitize(dirty, {
-		ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'p', 'br'],
-		ALLOWED_ATTR: [],
-		KEEP_CONTENT: true
-	});
-}
 
 /**
  * Sanitize plain text - escapes all HTML entities

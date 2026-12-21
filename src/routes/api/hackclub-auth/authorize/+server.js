@@ -76,5 +76,5 @@ export async function GET({ cookies, url }) {
 	authUrl.searchParams.set('state', state);
 
 	// Redirect to Hack Club Auth
-	throw redirect(302, authUrl.toString());
+	throw redirect(302, authUrl.toString(), { external: true });
 }
