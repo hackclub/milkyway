@@ -7,6 +7,8 @@ import {
 	getMilkywaySubmissionAccess
 } from '$lib/server/milkyway-closure.js';
 
+const SESSION_TOKEN_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
 /**
  * @param {string} sessionid
  */
@@ -28,6 +30,7 @@ export async function getUserRecordBySessionId(sessionid) {
  * NEVER pass this directly to the frontend
  */
 export async function getUserInfoBySessionId(sessionid) {
+	if (typeof sessionid !== 'string' || !SESSION_TOKEN_PATTERN.test(sessionid)) return null;
 	const escapedSessionId = escapeAirtableFormula(sessionid);
 	const records = await base('User')
 		.select({
