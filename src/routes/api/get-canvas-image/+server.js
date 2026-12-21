@@ -8,9 +8,15 @@ export async function POST({ locals, request }) {
 
 	const { id } = await request.json();
 
-	const furnitureRecord = await base('Furniture').find(id);
+	if (typeof id !== 'string' || !/^rec[a-zA-Z0-9]{14}$/.test(id)) {
+		return json({ error: 'Invalid furniture id' }, { status: 400 });
+	}
 
-	if (!furnitureRecord) {
+	const furnitureRecord = await base('Furniture')
+		.find(id)
+		.catch(() => null);
+
+	if (!furnitureRecord || furnitureRecord.fields.type !== 'art_easel') {
 		return json({ error: 'Furniture not found' }, { status: 404 });
 	}
 
