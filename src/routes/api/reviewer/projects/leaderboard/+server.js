@@ -5,15 +5,16 @@ import { checkRateLimit, getClientIdentifier } from '$lib/server/security.js';
 function hasPerm(user, perm) {
 	const perms = user?.permissions;
 	if (Array.isArray(perms)) return perms.includes(perm);
-	if (typeof perms === 'string') return perms.split(',').map((p) => p.trim()).includes(perm);
+	if (typeof perms === 'string')
+		return perms
+			.split(',')
+			.map((p) => p.trim())
+			.includes(perm);
 	return false;
 }
 
 function hasLeaderboardAccess(user) {
-	return (
-		hasPerm(user, 'project reviewer') ||
-		hasPerm(user, 'admin project reviewer')
-	);
+	return hasPerm(user, 'project reviewer') || hasPerm(user, 'admin project reviewer');
 }
 
 /**
@@ -94,7 +95,9 @@ export async function GET({ locals, request, cookies, url }) {
 			const batch = reviewerIds.slice(i, i + 8);
 			if (batch.length === 0) continue;
 			const filter = batch.map((id) => `RECORD_ID() = "${id}"`).join(', ');
-			const users = await base('User').select({ filterByFormula: `OR(${filter})` }).all();
+			const users = await base('User')
+				.select({ filterByFormula: `OR(${filter})` })
+				.all();
 			for (const u of users) {
 				nameById.set(u.id, String(u.fields.username || u.fields.email || u.id));
 			}

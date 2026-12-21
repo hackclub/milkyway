@@ -78,16 +78,17 @@ export async function GET({ url, cookies }) {
 				);
 			})
 			.map((bet) => {
-			const coinsEarned = typeof bet.fields.coinsEarned === 'number' 
-				? bet.fields.coinsEarned 
-				: Math.round((bet.fields.betAmount || 0) * (bet.fields.multiplier || 1));
-			return {
-				id: bet.id,
-				coinsEarned,
-				betAmount: bet.fields.betAmount,
-				multiplier: bet.fields.multiplier
-			};
-		});
+				const coinsEarned =
+					typeof bet.fields.coinsEarned === 'number'
+						? bet.fields.coinsEarned
+						: Math.round((bet.fields.betAmount || 0) * (bet.fields.multiplier || 1));
+				return {
+					id: bet.id,
+					coinsEarned,
+					betAmount: bet.fields.betAmount,
+					multiplier: bet.fields.multiplier
+				};
+			});
 
 		const totalCoins = unrewardedBets.reduce((sum, bet) => sum + (bet.coinsEarned || 0), 0);
 

@@ -2,7 +2,11 @@ import { json } from '@sveltejs/kit';
 import { base } from '$lib/server/db.js';
 import { getUserInfoBySessionId } from '$lib/server/auth.js';
 import { verifyProjectOwnership } from '$lib/server/projects.js';
-import { checkRateLimit, getClientIdentifier, escapeAirtableFormula } from '$lib/server/security.js';
+import {
+	checkRateLimit,
+	getClientIdentifier,
+	escapeAirtableFormula
+} from '$lib/server/security.js';
 
 export async function POST({ request, cookies }) {
 	try {
@@ -86,7 +90,8 @@ export async function POST({ request, cookies }) {
 		const pendingArtHours =
 			typeof projectData.pendingArtHours === 'number' ? projectData.pendingArtHours : 0;
 		const currentTotal = hackatimeHours + approvedArtHours + pendingArtHours;
-		const paintChipsClaimed = typeof projectData.paintChipsClaimed === 'number' ? projectData.paintChipsClaimed : 0;
+		const paintChipsClaimed =
+			typeof projectData.paintChipsClaimed === 'number' ? projectData.paintChipsClaimed : 0;
 
 		// Calculate total earned (5 per hour worked)
 		const totalEarned = Math.floor(currentTotal * 5);

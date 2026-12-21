@@ -10,7 +10,7 @@ import DOMPurify from 'isomorphic-dompurify';
  */
 export function sanitizeHTML(dirty) {
 	if (!dirty || typeof dirty !== 'string') return '';
-	
+
 	return DOMPurify.sanitize(dirty, {
 		ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'p', 'br'],
 		ALLOWED_ATTR: [],
@@ -25,7 +25,7 @@ export function sanitizeHTML(dirty) {
  */
 export function sanitizeText(text) {
 	if (!text || typeof text !== 'string') return '';
-	
+
 	return text
 		.replace(/&/g, '&amp;')
 		.replace(/</g, '&lt;')
@@ -41,14 +41,16 @@ export function sanitizeText(text) {
  */
 export function sanitizeFilename(filename) {
 	if (!filename || typeof filename !== 'string') return 'file';
-	
+
 	// Remove path traversal attempts and special characters
-	return filename
-		.replace(/\.\./g, '')
-		.replace(/[/\\:*?"<>|]/g, '')
-		.replace(/[^\w\s.-]/g, '')
-		.trim()
-		.substring(0, 255) || 'file';
+	return (
+		filename
+			.replace(/\.\./g, '')
+			.replace(/[/\\:*?"<>|]/g, '')
+			.replace(/[^\w\s.-]/g, '')
+			.trim()
+			.substring(0, 255) || 'file'
+	);
 }
 
 /**
@@ -58,7 +60,7 @@ export function sanitizeFilename(filename) {
  */
 export function sanitizeURL(url) {
 	if (!url || typeof url !== 'string') return null;
-	
+
 	try {
 		const parsed = new URL(url);
 		// Only allow http and https protocols
@@ -76,4 +78,3 @@ export function sanitizeURL(url) {
 		}
 	}
 }
-

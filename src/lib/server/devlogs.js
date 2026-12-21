@@ -270,7 +270,9 @@ export async function updateStreak(userId) {
 				lastDevlogDate.getDate()
 			);
 
-			const daysDiff = Math.floor((todayStart.getTime() - lastDevlogStart.getTime()) / (1000 * 60 * 60 * 24));
+			const daysDiff = Math.floor(
+				(todayStart.getTime() - lastDevlogStart.getTime()) / (1000 * 60 * 60 * 24)
+			);
 
 			if (daysDiff === 0) {
 				// already posted today, don't update streak
@@ -350,7 +352,9 @@ export async function checkAndResetExpiredStreak(userId) {
 			lastDevlogDate.getDate()
 		);
 
-		const daysDiff = Math.floor((todayStart.getTime() - lastDevlogStart.getTime()) / (1000 * 60 * 60 * 24));
+		const daysDiff = Math.floor(
+			(todayStart.getTime() - lastDevlogStart.getTime()) / (1000 * 60 * 60 * 24)
+		);
 
 		// If more than 1 day has passed, streak is broken - reset it to 0
 		if (daysDiff > 1) {
@@ -401,7 +405,9 @@ export async function getStreakStatus(userId) {
 				lastDevlogDate.getDate()
 			);
 
-			const daysDiff = Math.floor((todayStart.getTime() - lastDevlogStart.getTime()) / (1000 * 60 * 60 * 24));
+			const daysDiff = Math.floor(
+				(todayStart.getTime() - lastDevlogStart.getTime()) / (1000 * 60 * 60 * 24)
+			);
 
 			if (daysDiff === 0) {
 				// Posted today

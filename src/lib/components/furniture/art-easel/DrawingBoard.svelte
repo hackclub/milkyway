@@ -796,8 +796,10 @@
 					isLoading = true;
 					const dataUrl = canvas.toDataURL();
 					await saveArtwork({ ...artworkData, data: dataUrl });
-				}}>Save</button
+				}}
 			>
+				Save
+			</button>
 		</div>
 	</div>
 </div>

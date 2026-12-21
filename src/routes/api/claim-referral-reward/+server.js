@@ -30,7 +30,7 @@ export async function POST({ request, locals }) {
 		const body = await request.json();
 		const item = String(body.item || '').trim();
 		const referralCount = Number(body.referralCount);
-		
+
 		// SECURITY: Validate input types and format
 		if (!item || typeof item !== 'string') {
 			return json({ error: 'Invalid item type' }, { status: 400 });
@@ -43,7 +43,12 @@ export async function POST({ request, locals }) {
 		}
 
 		// SECURITY: Validate referral count is a positive number
-		if (!referralCount || typeof referralCount !== 'number' || referralCount < 0 || !Number.isFinite(referralCount)) {
+		if (
+			!referralCount ||
+			typeof referralCount !== 'number' ||
+			referralCount < 0 ||
+			!Number.isFinite(referralCount)
+		) {
 			return json({ error: 'Invalid referral count' }, { status: 400 });
 		}
 
@@ -53,11 +58,14 @@ export async function POST({ request, locals }) {
 		// SECURITY: Verify the user actually has enough referrals (server-side check)
 		const actualReferralCount = await getReferralCountByEmail(userEmail);
 		const requiredReferrals = REWARD_TIERS[item].minReferrals;
-		
+
 		if (actualReferralCount < requiredReferrals) {
-			return json({ 
-				error: `Insufficient referrals. You have ${actualReferralCount}, but need ${requiredReferrals}` 
-			}, { status: 403 });
+			return json(
+				{
+					error: `Insufficient referrals. You have ${actualReferralCount}, but need ${requiredReferrals}`
+				},
+				{ status: 403 }
+			);
 		}
 
 		// SECURITY: Verify the referralCount matches the expected checkpoint
@@ -94,25 +102,23 @@ export async function POST({ request, locals }) {
 		let rewardDetails = null;
 
 		if (item === 'coins10') {
-
 			// Coins will need to be manually distributed
 			rewardDetails = { coins: 10, note: 'Claim recorded - coins will be distributed manually' };
 		} else if (item === 'coins30') {
-
 			// Coins will need to be manually distributed
 			rewardDetails = { coins: 30, note: 'Claim recorded - coins will be distributed manually' };
 		} else if (item === 'furniture') {
 			// SECURITY: Use a hardcoded, validated list of furniture types for this reward
 			const FURNITURE_PACK_ITEMS = ['clock_brown', 'floor_lamp', 'teddybear', 'shelf', 'fireplace'];
 			const createdFurniture = [];
-			
+
 			try {
 				for (const furnitureType of FURNITURE_PACK_ITEMS) {
 					// createFurniture already validates furniture types against VALID_FURNITURE_TYPES
 					const furniture = await createFurniture(userRecordId, { type: furnitureType });
 					createdFurniture.push(furniture);
 				}
-				
+
 				rewardDetails = { furniture: createdFurniture };
 			} catch (furnitureError) {
 				// If furniture creation fails, log the error and return a proper error response
@@ -132,7 +138,9 @@ export async function POST({ request, locals }) {
 		]);
 
 		// SECURITY: Log the claim for audit purposes (but don't expose user email in client response)
-		console.log(`Referral reward claimed: ${item} by user ${userRecordId} with ${actualReferralCount} referrals`);
+		console.log(
+			`Referral reward claimed: ${item} by user ${userRecordId} with ${actualReferralCount} referrals`
+		);
 
 		return json({ success: true, message: 'Reward claimed successfully!', rewardDetails });
 	} catch (error) {
@@ -141,4 +149,3 @@ export async function POST({ request, locals }) {
 		return json({ error: 'Failed to claim reward. Please try again later.' }, { status: 500 });
 	}
 }
-

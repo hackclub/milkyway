@@ -1,5 +1,9 @@
 import { json } from '@sveltejs/kit';
-import { getUserActiveBet, calculateBetPeriodHours, determineBetStatus } from '$lib/server/betting.js';
+import {
+	getUserActiveBet,
+	calculateBetPeriodHours,
+	determineBetStatus
+} from '$lib/server/betting.js';
 
 export async function GET({ cookies }) {
 	try {
@@ -38,16 +42,16 @@ export async function GET({ cookies }) {
 		const updateFields = {
 			hoursWorked: hoursData.totalHours
 		};
-		
+
 		if (currentStatus !== betFields.status) {
 			updateFields.status = currentStatus;
-			
+
 			// Calculate and store coinsEarned if bet is won
 			if (currentStatus === 'won') {
 				updateFields.coinsEarned = Math.round(betFields.betAmount * betFields.multiplier);
 			}
 		}
-		
+
 		// Always update hoursWorked, and status if it changed
 		if (Object.keys(updateFields).length > 1 || updateFields.hoursWorked !== undefined) {
 			await base('Bets').update(activeBet.id, updateFields);
@@ -69,7 +73,9 @@ export async function GET({ cookies }) {
 					codeHours: hoursData.codeHours,
 					artHours: hoursData.artHours
 				},
-				coinsEarned: betFields.coinsEarned || (currentStatus === 'won' ? Math.round(betFields.betAmount * betFields.multiplier) : 0),
+				coinsEarned:
+					betFields.coinsEarned ||
+					(currentStatus === 'won' ? Math.round(betFields.betAmount * betFields.multiplier) : 0),
 				attachedProject: betFields.attachedProject || null
 			}
 		});

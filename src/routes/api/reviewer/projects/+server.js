@@ -14,7 +14,10 @@ function hasPerm(user, perm) {
 	const perms = user?.permissions;
 	if (Array.isArray(perms)) return perms.includes(perm);
 	if (typeof perms === 'string') {
-		return perms.split(',').map((p) => p.trim()).includes(perm);
+		return perms
+			.split(',')
+			.map((p) => p.trim())
+			.includes(perm);
 	}
 	return false;
 }
@@ -35,8 +38,12 @@ function getCreatedMs(record) {
 function isWaitingForReview(record) {
 	const f = record.fields;
 	const notesToUser = String(f.notesToUser || '').trim();
-	const awardingResults = String(f.awardingResults || '').trim().toLowerCase();
-	return notesToUser.length === 0 && (awardingResults.length === 0 || awardingResults === 'waiting...');
+	const awardingResults = String(f.awardingResults || '')
+		.trim()
+		.toLowerCase();
+	return (
+		notesToUser.length === 0 && (awardingResults.length === 0 || awardingResults === 'waiting...')
+	);
 }
 
 function getReviewerIdAt(record, idx) {
@@ -93,7 +100,9 @@ function isApprovedSubmissionFields(f) {
 	if (f.needfix) return false;
 	if (Number(f.coinsAwarded || 0) > 0) return true;
 	if (String(f.projectAdminSubmittedAt || '').trim()) return true;
-	const ar = String(f.awardingResults || '').trim().toLowerCase();
+	const ar = String(f.awardingResults || '')
+		.trim()
+		.toLowerCase();
 	if (ar === 'done!') return true;
 	return false;
 }
@@ -121,7 +130,12 @@ function computeReviewContext(subs, currentSubmissionId) {
 	const immediatePrior = idx > 0 ? sortedAsc[idx - 1] : null;
 	const baselineHoursLogged = immediatePrior ? getYswsSubmissionHoursLogged(immediatePrior) : 0;
 
-	return { sorted, totalCoinsPreviouslyAwarded, baselineHoursLogged, priorSubmissionId: immediatePrior?.id || null };
+	return {
+		sorted,
+		totalCoinsPreviouslyAwarded,
+		baselineHoursLogged,
+		priorSubmissionId: immediatePrior?.id || null
+	};
 }
 
 async function buildProjectBundle(submission) {
@@ -161,7 +175,7 @@ async function buildProjectBundle(submission) {
 	let newHackatimeHours = 0;
 	let newArtHours = 0;
 	if (hoursSincePriorSubmission > 0 && curTotal > 0) {
-		newHackatimeHours = Math.round((hoursSincePriorSubmission * (curHt / curTotal)) * 100) / 100;
+		newHackatimeHours = Math.round(hoursSincePriorSubmission * (curHt / curTotal) * 100) / 100;
 		newArtHours = Math.round((hoursSincePriorSubmission - newHackatimeHours) * 100) / 100;
 	} else if (hoursSincePriorSubmission > 0) {
 		newArtHours = hoursSincePriorSubmission;
@@ -200,13 +214,22 @@ async function buildProjectBundle(submission) {
 			hoursLogged: getYswsSubmissionHoursLogged(submission),
 			additionalComments: {
 				notMadeBy: String(
-					pf.notMadeBy || submission.fields.notMadeBy || submission.fields['What parts were not made by you?'] || ''
+					pf.notMadeBy ||
+						submission.fields.notMadeBy ||
+						submission.fields['What parts were not made by you?'] ||
+						''
 				),
 				howToPlay: String(
-					pf.howToPlay || submission.fields.howToPlay || submission.fields['How do you play this project?'] || ''
+					pf.howToPlay ||
+						submission.fields.howToPlay ||
+						submission.fields['How do you play this project?'] ||
+						''
 				),
 				addnComments: String(
-					pf.addnComments || submission.fields.addnComments || submission.fields['Additional comments'] || ''
+					pf.addnComments ||
+						submission.fields.addnComments ||
+						submission.fields['Additional comments'] ||
+						''
 				),
 				sinceLastSubmission: String(
 					submission.fields['addnComments archive'] ||
@@ -230,7 +253,8 @@ async function buildProjectBundle(submission) {
 				typeof a.fields.approvedHours === 'number' ? Number(a.fields.approvedHours) : null,
 			description: String(a.fields.description || ''),
 			proof: String(a.fields.proof || ''),
-			image: Array.isArray(a.fields.image) && a.fields.image[0]?.url ? String(a.fields.image[0].url) : ''
+			image:
+				Array.isArray(a.fields.image) && a.fields.image[0]?.url ? String(a.fields.image[0].url) : ''
 		})),
 		previousSubmissions: reviewCtx.sorted
 			.filter((s) => s.id !== submission.id)
@@ -355,7 +379,8 @@ export async function POST({ locals, request, cookies }) {
 		const submissionId = String(body?.submissionId || '');
 		const action = String(body?.action || 'submit');
 
-		if (!submissionId) return json({ success: false, error: 'submissionId required' }, { status: 400 });
+		if (!submissionId)
+			return json({ success: false, error: 'submissionId required' }, { status: 400 });
 		if (action === 'skip') return json({ success: true });
 
 		const estimatedHours = String(body?.estimatedHoursFeel || '').trim();

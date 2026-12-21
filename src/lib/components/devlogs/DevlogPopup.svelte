@@ -226,8 +226,7 @@
 			placeholder="share what you've been working on, how you managed to overcome challenges, and any exciting updates!"
 			bind:value={description}
 			maxlength="5000"
-			rows="6"
-		></textarea>
+			rows="6"></textarea>
 		<div class="char-count">{description.length}/5000</div>
 	</div>
 
@@ -241,8 +240,10 @@
 				<a
 					href="https://hackatime.hackclub.com/my/wakatime_setup"
 					target="_blank"
-					rel="noopener noreferrer">instructions</a
+					rel="noopener noreferrer"
 				>
+					instructions
+				</a>
 			</div>
 		{:else if noProjectsFound}
 			<div class="projects-empty">
@@ -325,9 +326,9 @@
 
 	<div class="button-group">
 		<button class="secondary-btn" onclick={() => onClose()} disabled={isSubmitting}>Cancel</button>
-		<button class="primary-btn" onclick={handleSubmit} disabled={isSubmitting}
-			>Publish Devlog</button
-		>
+		<button class="primary-btn" onclick={handleSubmit} disabled={isSubmitting}>
+			Publish Devlog
+		</button>
 	</div>
 	{#if submitError}
 		<div class="submit-error">{submitError}</div>

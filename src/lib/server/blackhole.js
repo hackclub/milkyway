@@ -14,15 +14,15 @@ const SUBMISSION_COST_COINS = 10;
 
 // zod schemas
 export const blackholeSubmitSchema = z.object({
-  username: z.string().min(1, 'username is required'),
-  projectId: z.string().min(1, 'projectId is required'),
-  justification: z.string().optional()
+	username: z.string().min(1, 'username is required'),
+	projectId: z.string().min(1, 'projectId is required'),
+	justification: z.string().optional()
 });
 
 export const blackholeModerateSchema = z.object({
-  submissionId: z.string().min(1, 'submissionId is required'),
-  reviewer: z.string().min(1, 'reviewer is required'),
-  reason: z.string().optional()
+	submissionId: z.string().min(1, 'submissionId is required'),
+	reviewer: z.string().min(1, 'reviewer is required'),
+	reason: z.string().optional()
 });
 
 // retrieve functions
@@ -33,15 +33,15 @@ export const blackholeModerateSchema = z.object({
  * @returns {Promise<any>}
  */
 async function getUserbyUsername(username) {
-  const escaped = escapeAirtableFormula(username);
-  const records = await base(USER_TABLE)
-    .select({
-      view: USER_BLACKHOLE_VIEW,
-      filterByFormula: `{username} = "${escaped}"`
-    })
-    .firstPage();
+	const escaped = escapeAirtableFormula(username);
+	const records = await base(USER_TABLE)
+		.select({
+			view: USER_BLACKHOLE_VIEW,
+			filterByFormula: `{username} = "${escaped}"`
+		})
+		.firstPage();
 
-  return records[0] ?? null;
+	return records[0] ?? null;
 }
 
 /**
@@ -50,13 +50,13 @@ async function getUserbyUsername(username) {
  * @returns {Promise<any>}
  */
 async function getProjectById(projectId) {
-  try {
-    const record = await base(PROJECTS_TABLE).find(projectId);
-    return record;
-  } catch (e) {
-    console.error('Error fetching project by ID:', e);
-    return null;
-  }
+	try {
+		const record = await base(PROJECTS_TABLE).find(projectId);
+		return record;
+	} catch (e) {
+		console.error('Error fetching project by ID:', e);
+		return null;
+	}
 }
 
 /**
@@ -65,20 +65,20 @@ async function getProjectById(projectId) {
  * @param {any} userRecord}
  */
 function assertProjectOwnership(projectRecord, userRecord) {
-  const userField = projectRecord.fields.user;
+	const userField = projectRecord.fields.user;
 
-  /** @type {string[]} */
-  const projectUserIds = Array.isArray(userField)
-    ? userField.map(String)
-    : userField
-    ? [String(userField)]
-    : [];
+	/** @type {string[]} */
+	const projectUserIds = Array.isArray(userField)
+		? userField.map(String)
+		: userField
+			? [String(userField)]
+			: [];
 
-  const userId = String(userRecord.id);
+	const userId = String(userRecord.id);
 
-  if (!projectUserIds.includes(userId)) {
-    throw new Error('You do not own this project');
-  }
+	if (!projectUserIds.includes(userId)) {
+		throw new Error('You do not own this project');
+	}
 }
 
 /**
@@ -86,26 +86,26 @@ function assertProjectOwnership(projectRecord, userRecord) {
  * @param {any} record
  */
 function normalizeSubmission(record) {
-  if (!record) return null;
-  const f = record.fields ?? {};
+	if (!record) return null;
+	const f = record.fields ?? {};
 
-  return {
-    id: record.id,
-    status: f.Status ?? 'pending',
-    username: f.Username ?? null,
-    userId: Array.isArray(f.User) ? f.User[0] : null,
-    projectId: Array.isArray(f.Project) ? f.Project[0] : null,
-    coinsSpent: f.CoinsSpent ?? 0,
-    coinsBefore: f.CoinsBefore ?? null,
-    coinsAfter: f.CoinsAfter ?? null,
-    hackatimeHours: f.HackatimeHoursAtSubmission ?? null,
-    stellarshipsAtSubmission: f.StellarshipsAtSubmission ?? null,
-    reviewer: f.Reviewer ?? null,
-    reason: f.Reason ?? null,
-    justification: f.Justification ?? null,
-    claimed: f.Claimed ?? false,
-    createdTime: record._rawJson?.createdTime ?? null
-  };
+	return {
+		id: record.id,
+		status: f.Status ?? 'pending',
+		username: f.Username ?? null,
+		userId: Array.isArray(f.User) ? f.User[0] : null,
+		projectId: Array.isArray(f.Project) ? f.Project[0] : null,
+		coinsSpent: f.CoinsSpent ?? 0,
+		coinsBefore: f.CoinsBefore ?? null,
+		coinsAfter: f.CoinsAfter ?? null,
+		hackatimeHours: f.HackatimeHoursAtSubmission ?? null,
+		stellarshipsAtSubmission: f.StellarshipsAtSubmission ?? null,
+		reviewer: f.Reviewer ?? null,
+		reason: f.Reason ?? null,
+		justification: f.Justification ?? null,
+		claimed: f.Claimed ?? false,
+		createdTime: record._rawJson?.createdTime ?? null
+	};
 }
 
 /**
@@ -114,15 +114,15 @@ function normalizeSubmission(record) {
  * @param {any} projectRecord
  */
 function normalizeSubmissionWithProject(record, projectRecord) {
-  const submission = normalizeSubmission(record);
-  if (!submission) return null;
-  
-  const pf = projectRecord?.fields ?? {};
-  return {
-    ...submission,
-    projectName: pf.projectname ?? pf.Name ?? 'Unknown Project',
-    projectEgg: pf.egg ?? null
-  };
+	const submission = normalizeSubmission(record);
+	if (!submission) return null;
+
+	const pf = projectRecord?.fields ?? {};
+	return {
+		...submission,
+		projectName: pf.projectname ?? pf.Name ?? 'Unknown Project',
+		projectEgg: pf.egg ?? null
+	};
 }
 
 // core flow
@@ -132,18 +132,17 @@ function normalizeSubmissionWithProject(record, projectRecord) {
  * @returns {Promise<number>}
  */
 async function getNextSubmissionNumber() {
-  const records = await base(BLACKHOLE_TABLE)
-    .select({
-      maxRecords: 1,
-      sort: [{ field: 'submissionNumber', direction: 'desc' }]
-    })
-    .firstPage();
+	const records = await base(BLACKHOLE_TABLE)
+		.select({
+			maxRecords: 1,
+			sort: [{ field: 'submissionNumber', direction: 'desc' }]
+		})
+		.firstPage();
 
-  const last = records[0];
-  const lastNum = last?.fields?.submissionNumber ?? 0;
-  return Number(lastNum) + 1;
+	const last = records[0];
+	const lastNum = last?.fields?.submissionNumber ?? 0;
+	return Number(lastNum) + 1;
 }
-
 
 /**
  * submittin
@@ -151,80 +150,80 @@ async function getNextSubmissionNumber() {
  * @returns {Promise<any>}
  */
 export async function submitToBlackhole(rawInput) {
-  const { username, projectId, justification } = blackholeSubmitSchema.parse(rawInput);
+	const { username, projectId, justification } = blackholeSubmitSchema.parse(rawInput);
 
-  // Require justification
-  if (!justification || !justification.trim()) {
-    throw new Error('Please explain why your project deserves a stellar ship');
-  }
+	// Require justification
+	if (!justification || !justification.trim()) {
+		throw new Error('Please explain why your project deserves a stellar ship');
+	}
 
-  const user = await getUserbyUsername(username);
-  if (!user) {
-    throw new Error('User not found');
-  }
+	const user = await getUserbyUsername(username);
+	if (!user) {
+		throw new Error('User not found');
+	}
 
-  const coins = Number(user.fields.coins ?? 0);
-  const stellarships = Number(user.fields.stellarships ?? 0);
+	const coins = Number(user.fields.coins ?? 0);
+	const stellarships = Number(user.fields.stellarships ?? 0);
 
-  if (coins < SUBMISSION_COST_COINS) {
-    throw new Error(`Not enough coins (requires ${SUBMISSION_COST_COINS})`);
-  }
+	if (coins < SUBMISSION_COST_COINS) {
+		throw new Error(`Not enough coins (requires ${SUBMISSION_COST_COINS})`);
+	}
 
-  // project check
-  const project = await getProjectById(projectId);
-  if (!project) {
-    throw new Error('Project not found');
-  }
+	// project check
+	const project = await getProjectById(projectId);
+	if (!project) {
+		throw new Error('Project not found');
+	}
 
-  // ASSERT DOMINANCE
-  assertProjectOwnership(project, user);
+	// ASSERT DOMINANCE
+	assertProjectOwnership(project, user);
 
-  // Check if project has already been submitted to blackhole
-  const existingSubmissions = await base(BLACKHOLE_TABLE)
-    .select({
-      filterByFormula: `FIND("${projectId}", ARRAYJOIN({Project}, ","))`
-    })
-    .firstPage();
+	// Check if project has already been submitted to blackhole
+	const existingSubmissions = await base(BLACKHOLE_TABLE)
+		.select({
+			filterByFormula: `FIND("${projectId}", ARRAYJOIN({Project}, ","))`
+		})
+		.firstPage();
 
-  if (existingSubmissions.length > 0) {
-    throw new Error('This project has already been submitted to the black hole');
-  }
+	if (existingSubmissions.length > 0) {
+		throw new Error('This project has already been submitted to the black hole');
+	}
 
-  // Hackatime hours (for recording in submission, not a requirement)
-  const hackatimeHours = Number(project.fields.hackatimeHours ?? 0);
+	// Hackatime hours (for recording in submission, not a requirement)
+	const hackatimeHours = Number(project.fields.hackatimeHours ?? 0);
 
-  // Coin deduction
-  const coinsBefore = coins;
-  const coinsAfter = coinsBefore - SUBMISSION_COST_COINS;
+	// Coin deduction
+	const coinsBefore = coins;
+	const coinsAfter = coinsBefore - SUBMISSION_COST_COINS;
 
-  //submission number
-  const submissionNumber = await getNextSubmissionNumber();
+	//submission number
+	const submissionNumber = await getNextSubmissionNumber();
 
-  // add to blackhole table
-  try {
-    const created = await base(BLACKHOLE_TABLE).create({
-    User: [user.id],
-    Username: user.fields.username ?? username,
-    Project: [project.id],
-    Status: 'pending',
-    CoinsSpent: SUBMISSION_COST_COINS,
-    CoinsBefore: coinsBefore,
-    CoinsAfter: coinsAfter,
-    HackatimeHoursAtSubmission: hackatimeHours,
-    StellarshipsAtSubmission: stellarships,
-    submissionNumber,
-    Justification: justification ?? ''
-  });
+	// add to blackhole table
+	try {
+		const created = await base(BLACKHOLE_TABLE).create({
+			User: [user.id],
+			Username: user.fields.username ?? username,
+			Project: [project.id],
+			Status: 'pending',
+			CoinsSpent: SUBMISSION_COST_COINS,
+			CoinsBefore: coinsBefore,
+			CoinsAfter: coinsAfter,
+			HackatimeHoursAtSubmission: hackatimeHours,
+			StellarshipsAtSubmission: stellarships,
+			submissionNumber,
+			Justification: justification ?? ''
+		});
 
-  await base(USER_TABLE).update(user.id, {
-    coins: coinsAfter
-  });
+		await base(USER_TABLE).update(user.id, {
+			coins: coinsAfter
+		});
 
-  return normalizeSubmission(created);
-  } catch (e) {
-    console.error('Error creating blackhole submission or updating coins:', e);
-    throw e instanceof Error ? e : new Error('Failed to submit to the black hole');
-  }
+		return normalizeSubmission(created);
+	} catch (e) {
+		console.error('Error creating blackhole submission or updating coins:', e);
+		throw e instanceof Error ? e : new Error('Failed to submit to the black hole');
+	}
 }
 
 /**
@@ -233,15 +232,15 @@ export async function submitToBlackhole(rawInput) {
  * @returns {Promise<any[]>}
  */
 export async function getMyBlackholeSubmissions(username) {
-  const escaped = escapeAirtableFormula(username);
+	const escaped = escapeAirtableFormula(username);
 
-  const records = await base(BLACKHOLE_TABLE)
-    .select({
-      filterByFormula: `{Username} = "${escaped}"`
-    })
-    .all();
+	const records = await base(BLACKHOLE_TABLE)
+		.select({
+			filterByFormula: `{Username} = "${escaped}"`
+		})
+		.all();
 
-  return records.map(normalizeSubmission);
+	return records.map(normalizeSubmission);
 }
 
 /**
@@ -250,15 +249,15 @@ export async function getMyBlackholeSubmissions(username) {
  * @returns {Promise<any[]>}
  */
 export async function getBlackholeHistory(username) {
-  const escaped = escapeAirtableFormula(username);
+	const escaped = escapeAirtableFormula(username);
 
-  const records = await base(BLACKHOLE_TABLE)
-    .select({
-      filterByFormula: `AND({Username} = "${escaped}", {Status} != "pending")`
-    })
-    .all();
+	const records = await base(BLACKHOLE_TABLE)
+		.select({
+			filterByFormula: `AND({Username} = "${escaped}", {Status} != "pending")`
+		})
+		.all();
 
-  return records.map(normalizeSubmission);
+	return records.map(normalizeSubmission);
 }
 
 /**
@@ -266,13 +265,13 @@ export async function getBlackholeHistory(username) {
  * @returns {Promise<any[]>}
  */
 export async function getPendingBlackholeSubmissions() {
-  const records = await base(BLACKHOLE_TABLE)
-    .select({
-      filterByFormula: `{Status} = "pending"`
-    })
-    .all();
+	const records = await base(BLACKHOLE_TABLE)
+		.select({
+			filterByFormula: `{Status} = "pending"`
+		})
+		.all();
 
-  return records.map(normalizeSubmission);
+	return records.map(normalizeSubmission);
 }
 
 /**
@@ -281,16 +280,14 @@ export async function getPendingBlackholeSubmissions() {
  * @returns {Promise<any>}
  */
 export async function approveBlackholeSubmission(input) {
-  const { submissionId, reviewer } = blackholeModerateSchema
-    .omit({ reason: true })
-    .parse(input);
+	const { submissionId, reviewer } = blackholeModerateSchema.omit({ reason: true }).parse(input);
 
-  const record = await base(BLACKHOLE_TABLE).update(submissionId, {
-    Status: 'approved',
-    Reviewer: reviewer
-  });
+	const record = await base(BLACKHOLE_TABLE).update(submissionId, {
+		Status: 'approved',
+		Reviewer: reviewer
+	});
 
-  return normalizeSubmission(record);
+	return normalizeSubmission(record);
 }
 
 /**
@@ -299,17 +296,15 @@ export async function approveBlackholeSubmission(input) {
  * @returns {Promise<any>}
  */
 export async function rejectBlackholeSubmission(input) {
-  const { submissionId, reviewer, reason } = blackholeModerateSchema.parse(
-    input
-  );
+	const { submissionId, reviewer, reason } = blackholeModerateSchema.parse(input);
 
-  const record = await base(BLACKHOLE_TABLE).update(submissionId, {
-    Status: 'rejected',
-    Reviewer: reviewer,
-    Reason: reason ?? ''
-  });
+	const record = await base(BLACKHOLE_TABLE).update(submissionId, {
+		Status: 'rejected',
+		Reviewer: reviewer,
+		Reason: reason ?? ''
+	});
 
-  return normalizeSubmission(record);
+	return normalizeSubmission(record);
 }
 
 /**
@@ -318,15 +313,15 @@ export async function rejectBlackholeSubmission(input) {
  * @returns {Promise<any[]>}
  */
 export async function getUserSubmissions(userRecId) {
-  const escaped = escapeAirtableFormula(userRecId);
+	const escaped = escapeAirtableFormula(userRecId);
 
-  const records = await base(BLACKHOLE_TABLE)
-    .select({
-      filterByFormula: `FIND("${escaped}", ARRAYJOIN({User}, ","))`
-    })
-    .all();
+	const records = await base(BLACKHOLE_TABLE)
+		.select({
+			filterByFormula: `FIND("${escaped}", ARRAYJOIN({User}, ","))`
+		})
+		.all();
 
-  return records.map((r) => normalizeSubmission(r));
+	return records.map((r) => normalizeSubmission(r));
 }
 
 /**
@@ -335,39 +330,37 @@ export async function getUserSubmissions(userRecId) {
  * @returns {Promise<any[]>}
  */
 export async function getUnclaimedBlackholeResults(username) {
-  const escaped = escapeAirtableFormula(username);
+	const escaped = escapeAirtableFormula(username);
 
-  const records = await base(BLACKHOLE_TABLE)
-    .select({
-      filterByFormula: `AND(
+	const records = await base(BLACKHOLE_TABLE)
+		.select({
+			filterByFormula: `AND(
         {Username} = "${escaped}",
         OR({Status} = "approved", {Status} = "rejected"),
         NOT({Claimed})
       )`
-    })
-    .all();
+		})
+		.all();
 
-  // Get project info for each submission
-  const results = await Promise.all(
-    records.map(async (record) => {
-      const projectId = Array.isArray(record.fields.Project) 
-        ? record.fields.Project[0] 
-        : null;
-      
-      let projectRecord = null;
-      if (projectId) {
-        try {
-          projectRecord = await base(PROJECTS_TABLE).find(projectId);
-        } catch {
-          // Project may have been deleted
-        }
-      }
-      
-      return normalizeSubmissionWithProject(record, projectRecord);
-    })
-  );
+	// Get project info for each submission
+	const results = await Promise.all(
+		records.map(async (record) => {
+			const projectId = Array.isArray(record.fields.Project) ? record.fields.Project[0] : null;
 
-  return results.filter(Boolean);
+			let projectRecord = null;
+			if (projectId) {
+				try {
+					projectRecord = await base(PROJECTS_TABLE).find(projectId);
+				} catch {
+					// Project may have been deleted
+				}
+			}
+
+			return normalizeSubmissionWithProject(record, projectRecord);
+		})
+	);
+
+	return results.filter(Boolean);
 }
 
 /**
@@ -378,37 +371,37 @@ export async function getUnclaimedBlackholeResults(username) {
  * @returns {Promise<{success: boolean, stellarships?: number}>}
  */
 export async function claimStellarShip(submissionId, username) {
-  // Get the submission
-  const record = await base(BLACKHOLE_TABLE).find(submissionId);
-  
-  if (!record) {
-    throw new Error('Submission not found');
-  }
-  
-  const f = record.fields;
-  
-  // Verify ownership
-  if (f.Username !== username) {
-    throw new Error('Not your submission');
-  }
-  
-  // Verify it's approved
-  if (f.Status !== 'approved') {
-    throw new Error('Submission is not approved');
-  }
-  
-  // Verify not already claimed
-  if (f.Claimed) {
-    throw new Error('Already claimed');
-  }
-  
-  // Mark submission as claimed
-  await base(BLACKHOLE_TABLE).update(submissionId, {
-    Claimed: true
-  });
-  
-  // Stellarship count is handled by Airtable formula; nothing to return here
-  return { success: true };
+	// Get the submission
+	const record = await base(BLACKHOLE_TABLE).find(submissionId);
+
+	if (!record) {
+		throw new Error('Submission not found');
+	}
+
+	const f = record.fields;
+
+	// Verify ownership
+	if (f.Username !== username) {
+		throw new Error('Not your submission');
+	}
+
+	// Verify it's approved
+	if (f.Status !== 'approved') {
+		throw new Error('Submission is not approved');
+	}
+
+	// Verify not already claimed
+	if (f.Claimed) {
+		throw new Error('Already claimed');
+	}
+
+	// Mark submission as claimed
+	await base(BLACKHOLE_TABLE).update(submissionId, {
+		Claimed: true
+	});
+
+	// Stellarship count is handled by Airtable formula; nothing to return here
+	return { success: true };
 }
 
 /**
@@ -418,36 +411,36 @@ export async function claimStellarShip(submissionId, username) {
  * @returns {Promise<{success: boolean}>}
  */
 export async function dismissBlackholeResult(submissionId, username) {
-  // Get the submission
-  const record = await base(BLACKHOLE_TABLE).find(submissionId);
-  
-  if (!record) {
-    throw new Error('Submission not found');
-  }
-  
-  const f = record.fields;
-  
-  // Verify ownership
-  if (f.Username !== username) {
-    throw new Error('Not your submission');
-  }
-  
-  // Verify it's approved or rejected (not pending)
-  if (f.Status === 'pending') {
-    throw new Error('Submission is still pending');
-  }
-  
-  // Verify not already claimed
-  if (f.Claimed) {
-    throw new Error('Already dismissed');
-  }
-  
-  // Mark submission as claimed/dismissed
-  await base(BLACKHOLE_TABLE).update(submissionId, {
-    Claimed: true
-  });
-  
-  return { success: true };
+	// Get the submission
+	const record = await base(BLACKHOLE_TABLE).find(submissionId);
+
+	if (!record) {
+		throw new Error('Submission not found');
+	}
+
+	const f = record.fields;
+
+	// Verify ownership
+	if (f.Username !== username) {
+		throw new Error('Not your submission');
+	}
+
+	// Verify it's approved or rejected (not pending)
+	if (f.Status === 'pending') {
+		throw new Error('Submission is still pending');
+	}
+
+	// Verify not already claimed
+	if (f.Claimed) {
+		throw new Error('Already dismissed');
+	}
+
+	// Mark submission as claimed/dismissed
+	await base(BLACKHOLE_TABLE).update(submissionId, {
+		Claimed: true
+	});
+
+	return { success: true };
 }
 
 /**
@@ -457,36 +450,34 @@ export async function dismissBlackholeResult(submissionId, username) {
  * @returns {Promise<Set<string>>} Set of project IDs that have stellar ships
  */
 export async function getProjectsWithStellarShips(projectIds) {
-  if (!projectIds || projectIds.length === 0) {
-    return new Set();
-  }
-  
-  // Create formula to find approved submissions for these projects
-  const projectIdChecks = projectIds.map(id => `FIND("${id}", ARRAYJOIN({Project}, ","))`);
-  const formula = `AND({Status} = "approved", OR(${projectIdChecks.join(', ')}))`;
-  
-  try {
-    const records = await base(BLACKHOLE_TABLE)
-      .select({
-        filterByFormula: formula
-      })
-      .all();
-    
-    const stellarShipProjectIds = new Set();
-    for (const record of records) {
-      const projectId = Array.isArray(record.fields.Project) 
-        ? record.fields.Project[0] 
-        : null;
-      if (projectId) {
-        stellarShipProjectIds.add(projectId);
-      }
-    }
-    
-    return stellarShipProjectIds;
-  } catch (e) {
-    console.error('Error fetching stellar ship projects:', e);
-    return new Set();
-  }
+	if (!projectIds || projectIds.length === 0) {
+		return new Set();
+	}
+
+	// Create formula to find approved submissions for these projects
+	const projectIdChecks = projectIds.map((id) => `FIND("${id}", ARRAYJOIN({Project}, ","))`);
+	const formula = `AND({Status} = "approved", OR(${projectIdChecks.join(', ')}))`;
+
+	try {
+		const records = await base(BLACKHOLE_TABLE)
+			.select({
+				filterByFormula: formula
+			})
+			.all();
+
+		const stellarShipProjectIds = new Set();
+		for (const record of records) {
+			const projectId = Array.isArray(record.fields.Project) ? record.fields.Project[0] : null;
+			if (projectId) {
+				stellarShipProjectIds.add(projectId);
+			}
+		}
+
+		return stellarShipProjectIds;
+	} catch (e) {
+		console.error('Error fetching stellar ship projects:', e);
+		return new Set();
+	}
 }
 
 /**
@@ -495,54 +486,54 @@ export async function getProjectsWithStellarShips(projectIds) {
  * @returns {Promise<Array<{projectName: string, username: string, shipURL: string}>>}
  */
 export async function getAllApprovedStellarShips() {
-  try {
-    const records = await base(BLACKHOLE_TABLE)
-      .select({
-        filterByFormula: `{Status} = "approved"`
-      })
-      .all();
-    
-    const stellarShips = await Promise.all(
-      records.map(async (record) => {
-        // Only extract username from submission record (public data)
-        const username = String(record.fields.Username || '').trim();
-        if (!username) return null;
-        
-        const projectId = Array.isArray(record.fields.Project) 
-          ? record.fields.Project[0] 
-          : null;
-        
-        if (!projectId) return null;
-        
-        try {
-          const projectRecord = await base(PROJECTS_TABLE).find(projectId);
-          
-          // Only extract public fields: projectName and shipURL
-          const projectName = String(projectRecord.fields.projectname || projectRecord.fields.Name || 'Unknown Project').trim();
-          const shipURL = String(projectRecord.fields.shipURL || '').trim();
-          
-          // Only return if it has a shipURL (required for display)
-          if (!shipURL) {
-            return null;
-          }
-          
-          // Explicitly return only these three public fields
-          return {
-            projectName,
-            username,
-            shipURL
-          };
-        } catch (e) {
-          console.error('Error fetching project for stellar ship:', e);
-          return null;
-        }
-      })
-    );
-    
-    // Filter out any null values and return only valid entries
-    return stellarShips.filter((ship) => ship !== null && ship !== undefined);
-  } catch (e) {
-    console.error('Error fetching all approved stellar ships:', e);
-    return [];
-  }
+	try {
+		const records = await base(BLACKHOLE_TABLE)
+			.select({
+				filterByFormula: `{Status} = "approved"`
+			})
+			.all();
+
+		const stellarShips = await Promise.all(
+			records.map(async (record) => {
+				// Only extract username from submission record (public data)
+				const username = String(record.fields.Username || '').trim();
+				if (!username) return null;
+
+				const projectId = Array.isArray(record.fields.Project) ? record.fields.Project[0] : null;
+
+				if (!projectId) return null;
+
+				try {
+					const projectRecord = await base(PROJECTS_TABLE).find(projectId);
+
+					// Only extract public fields: projectName and shipURL
+					const projectName = String(
+						projectRecord.fields.projectname || projectRecord.fields.Name || 'Unknown Project'
+					).trim();
+					const shipURL = String(projectRecord.fields.shipURL || '').trim();
+
+					// Only return if it has a shipURL (required for display)
+					if (!shipURL) {
+						return null;
+					}
+
+					// Explicitly return only these three public fields
+					return {
+						projectName,
+						username,
+						shipURL
+					};
+				} catch (e) {
+					console.error('Error fetching project for stellar ship:', e);
+					return null;
+				}
+			})
+		);
+
+		// Filter out any null values and return only valid entries
+		return stellarShips.filter((ship) => ship !== null && ship !== undefined);
+	} catch (e) {
+		console.error('Error fetching all approved stellar ships:', e);
+		return [];
+	}
 }

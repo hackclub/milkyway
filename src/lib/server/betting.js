@@ -15,7 +15,12 @@ import { getUserProjectsByEmail } from './projects.js';
 export async function calculateHoursInRange(userEmail, startDate, endDate) {
 	try {
 		// Validate dates
-		if (!(startDate instanceof Date) || !(endDate instanceof Date) || isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+		if (
+			!(startDate instanceof Date) ||
+			!(endDate instanceof Date) ||
+			isNaN(startDate.getTime()) ||
+			isNaN(endDate.getTime())
+		) {
 			throw new Error('Invalid date range provided');
 		}
 		if (startDate > endDate) {
@@ -28,16 +33,17 @@ export async function calculateHoursInRange(userEmail, startDate, endDate) {
 
 		// Get user's projects
 		const userProjects = await getUserProjectsByEmail(userEmail);
-		const projectIds = userProjects.map(p => p.id);
+		const projectIds = userProjects.map((p) => p.id);
 
 		// Collect all unique Hackatime project names from user's projects
 		const hackatimeProjectNames = new Set();
 		for (const project of userProjects) {
-			const hackatimeProjects = typeof project.hackatimeProjects === 'string'
-				? project.hackatimeProjects.split(', ').filter(n => n.trim())
-				: Array.isArray(project.hackatimeProjects)
-					? project.hackatimeProjects.filter(n => n && n.trim())
-					: [];
+			const hackatimeProjects =
+				typeof project.hackatimeProjects === 'string'
+					? project.hackatimeProjects.split(', ').filter((n) => n.trim())
+					: Array.isArray(project.hackatimeProjects)
+						? project.hackatimeProjects.filter((n) => n && n.trim())
+						: [];
 
 			for (const name of hackatimeProjects) {
 				hackatimeProjectNames.add(name);
@@ -49,7 +55,7 @@ export async function calculateHoursInRange(userEmail, startDate, endDate) {
 		try {
 			const hackatimeUserId = await getHackatimeUserId(userEmail);
 			const hackatimeData = await fetchStatsByUserId(hackatimeUserId, startDateStr, endDateStr);
-			
+
 			if (hackatimeData && hackatimeData.data && hackatimeData.data.projects) {
 				// Sum hours only for projects that match user's hackatime project names
 				for (const htProject of hackatimeData.data.projects) {
@@ -87,15 +93,16 @@ export async function calculateHoursInRange(userEmail, startDate, endDate) {
 					.all();
 
 				// Filter to only artlogs linked to user's projects
-				const artlogRecords = allArtlogRecords.filter(record => {
+				const artlogRecords = allArtlogRecords.filter((record) => {
 					const linkedProjectIds = record.fields.Projects || [];
-					return linkedProjectIds.some(pid => projectIds.includes(pid));
+					return linkedProjectIds.some((pid) => projectIds.includes(pid));
 				});
 
 				for (const record of artlogRecords) {
 					const hours = typeof record.fields.hours === 'number' ? record.fields.hours : 0;
-					const approvedHours = typeof record.fields.approvedHours === 'number' ? record.fields.approvedHours : null;
-					
+					const approvedHours =
+						typeof record.fields.approvedHours === 'number' ? record.fields.approvedHours : null;
+
 					// Only count approved or pending artlogs
 					// approved: approvedHours === hours (or approvedHours > 0 for decreased but still approved)
 					// pending: approvedHours is null/undefined
@@ -196,7 +203,7 @@ export async function getUserActiveBet(userEmail) {
 				AND({status} = "won", IS_BEFORE(NOW(), {expiryDate}))
 			)
 		)`;
-		
+
 		const records = await base('Bets')
 			.select({
 				filterByFormula: filterFormula
@@ -267,7 +274,7 @@ export function determineBetStatus(bet, hoursWorked, now = new Date()) {
 export async function getUserBetHistory(userEmail) {
 	try {
 		const escapedEmail = escapeAirtableFormula(userEmail);
-		
+
 		// Query Bets table using FIND with ARRAYJOIN for linked record field
 		// NOTE: Even though the user field is stored as an array of record IDs in Airtable,
 		// when using ARRAYJOIN in a formula, Airtable resolves linked records to their

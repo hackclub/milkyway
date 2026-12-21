@@ -262,7 +262,10 @@ export async function POST({ request, cookies }) {
 				return json(
 					{
 						success: false,
-						error: { message: 'You must authenticate with Hack Club before shipping projects. Go to Profile Settings to verify your identity.' }
+						error: {
+							message:
+								'You must authenticate with Hack Club before shipping projects. Go to Profile Settings to verify your identity.'
+						}
 					},
 					{ status: 403 }
 				);
@@ -525,11 +528,11 @@ export async function POST({ request, cookies }) {
 				typeof projectData.hackatimeHours === 'number' ? projectData.hackatimeHours : 0;
 			const coinsPerHour = 8; // Default rate, could be adjusted based on project quality
 			const coinsEarned = Math.round(hoursWorked * coinsPerHour);
-			
+
 			// Track hoursAtFirstShip for paint chip rewards (only on first ship)
 			const existingHoursAtFirstShip = projectData.hoursAtFirstShip;
 			const isFirstShip = !existingHoursAtFirstShip || existingHoursAtFirstShip === 0;
-			
+
 			if (isFirstShip) {
 				// Calculate total hours (code + art) at first ship
 				const artHours = typeof projectData.artHours === 'number' ? projectData.artHours : 0;
@@ -650,7 +653,7 @@ export async function POST({ request, cookies }) {
 				const userUpdateFields = {};
 				const currentCoins =
 					typeof userRecord.fields.coins === 'number' ? userRecord.fields.coins : 0;
-				
+
 				userUpdateFields.coins = currentCoins + coinsEarned + betCoinsEarned;
 
 				const approvedStreakUpdates = calculateApprovedStreakUpdates(userRecord, streakDevlogs);

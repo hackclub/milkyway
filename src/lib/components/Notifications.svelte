@@ -66,7 +66,10 @@
 		// Username links in bold: **username** -> clickable link
 		// This must be done BEFORE processing general bold markdown
 		// The regex /\*\*([a-zA-Z0-9_-]+)\*\*/g finds usernames wrapped in **
-		htmlText = htmlText.replace(/\*\*([a-zA-Z0-9_-]+)\*\*/g, '<strong><a href="&#x2F;u&#x2F;$1" class="username-link">$1</a></strong>');
+		htmlText = htmlText.replace(
+			/\*\*([a-zA-Z0-9_-]+)\*\*/g,
+			'<strong><a href="&#x2F;u&#x2F;$1" class="username-link">$1</a></strong>'
+		);
 
 		// Strikethrough: ~~text~~ -> <del>text</del> (or <s>text</s>)
 		// The regex /~~(.*?)~~/g finds all instances of text wrapped in double tildes.

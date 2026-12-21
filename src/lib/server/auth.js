@@ -2,7 +2,10 @@ import crypto from 'crypto';
 
 import { base } from '$lib/server/db.js';
 import { escapeAirtableFormula } from '$lib/server/security.js';
-import { getMilkywayExtensionRaw, getMilkywaySubmissionAccess } from '$lib/server/milkyway-closure.js';
+import {
+	getMilkywayExtensionRaw,
+	getMilkywaySubmissionAccess
+} from '$lib/server/milkyway-closure.js';
 
 /**
  * @param {string} sessionid

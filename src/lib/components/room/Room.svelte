@@ -893,8 +893,10 @@
 				onclick={(e) => {
 					e.stopPropagation();
 					isCreateOpen = !isCreateOpen;
-				}}>you don't have any projects yet. create something new?</button
+				}}
 			>
+				you don't have any projects yet. create something new?
+			</button>
 		{/if}
 	{/if}
 
@@ -1051,14 +1053,14 @@
 </div>
 
 {#if devlogs}
-<div class="devlogs">
-	<Devlogs {devlogs} username={user?.username} {currentUser} />
-</div>
+	<div class="devlogs">
+		<Devlogs {devlogs} username={user?.username} {currentUser} />
+	</div>
 {/if}
 {#if notifications && notifications.length > 0}
-<div class="notifications">
-	<Notifications {notifications} />
-</div>
+	<div class="notifications">
+		<Notifications {notifications} />
+	</div>
 {/if}
 
 <style>

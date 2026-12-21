@@ -7,7 +7,10 @@ import { notifyUser } from '$lib/server/notifications.js';
 export async function POST({ request, locals }) {
 	try {
 		if (!locals.user) {
-			return json({ success: false, error: 'Not authenticated. Please log in to place sticky notes.' }, { status: 401 });
+			return json(
+				{ success: false, error: 'Not authenticated. Please log in to place sticky notes.' },
+				{ status: 401 }
+			);
 		}
 
 		const { targetUsername, x, y, flipped } = await request.json();

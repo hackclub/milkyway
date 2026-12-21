@@ -332,8 +332,9 @@
 											<span class="hours-project">
 												spent {formatHours(devlog.hours)} working on:
 												{#each devlog.projects as project, i (i)}
-													<span class="project-name">{getProjectDisplayName(project)}</span
-													>{#if i < devlog.projects.length - 1},
+													<span class="project-name">
+														{getProjectDisplayName(project)}
+													</span>{#if i < devlog.projects.length - 1},
 													{/if}
 												{/each}
 											</span>
@@ -359,9 +360,9 @@
 										{#if attachment.type?.startsWith('image/')}
 											<img src={attachment.url} alt="Devlog attachment" class="attachment-image" />
 										{:else if attachment.type?.startsWith('video/')}
-											<video src={attachment.url} controls class="attachment-video"
-												><track kind="captions" /></video
-											>
+											<video src={attachment.url} controls class="attachment-video">
+												<track kind="captions" />
+											</video>
 										{/if}
 									{/each}
 								</div>

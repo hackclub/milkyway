@@ -29,7 +29,11 @@ export async function POST({ request, cookies }) {
 
 		// Verify bet belongs to user
 		const betUserField = betRecord.fields.user;
-		const betUserIds = Array.isArray(betUserField) ? betUserField : betUserField ? [String(betUserField)] : [];
+		const betUserIds = Array.isArray(betUserField)
+			? betUserField
+			: betUserField
+				? [String(betUserField)]
+				: [];
 		if (!betUserIds.includes(userInfo.recId)) {
 			return json({ success: false, error: 'Bet does not belong to user' }, { status: 403 });
 		}
@@ -76,7 +80,10 @@ export async function POST({ request, cookies }) {
 			return json({ success: false, error: 'Bet already claimed' }, { status: 400 });
 		}
 		if (refreshedBet.fields.status !== 'won' && refreshedBet.fields.status !== 'active') {
-			return json({ success: false, error: `Bet status is ${refreshedBet.fields.status}, cannot claim` }, { status: 400 });
+			return json(
+				{ success: false, error: `Bet status is ${refreshedBet.fields.status}, cannot claim` },
+				{ status: 400 }
+			);
 		}
 
 		// Calculate coins earned

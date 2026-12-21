@@ -11,11 +11,14 @@ import { sanitizeErrorMessage } from '$lib/server/security.js';
 export async function POST({ locals, request }) {
 	try {
 		if (!locals.user) {
-			return json({ 
-				success: false,
-				error: 'Unauthorized',
-				dailyStats: null 
-			}, { status: 401 });
+			return json(
+				{
+					success: false,
+					error: 'Unauthorized',
+					dailyStats: null
+				},
+				{ status: 401 }
+			);
 		}
 
 		const email = locals.user.email;
@@ -29,17 +32,18 @@ export async function POST({ locals, request }) {
 
 		// Get user's projects
 		const userProjects = await getUserProjectsByEmail(email);
-		
+
 		// Collect all unique Hackatime project names from user's projects
 		const hackatimeProjectNames = new Set();
-		const userProjectIds = new Set(userProjects.map(p => p.id));
+		const userProjectIds = new Set(userProjects.map((p) => p.id));
 
 		for (const project of userProjects) {
-			const hackatimeProjects = typeof project.hackatimeProjects === 'string'
-				? project.hackatimeProjects.split(', ').filter(n => n.trim())
-				: Array.isArray(project.hackatimeProjects)
-					? project.hackatimeProjects.filter(n => n && n.trim())
-					: [];
+			const hackatimeProjects =
+				typeof project.hackatimeProjects === 'string'
+					? project.hackatimeProjects.split(', ').filter((n) => n.trim())
+					: Array.isArray(project.hackatimeProjects)
+						? project.hackatimeProjects.filter((n) => n && n.trim())
+						: [];
 
 			for (const name of hackatimeProjects) {
 				hackatimeProjectNames.add(name);
@@ -64,14 +68,14 @@ export async function POST({ locals, request }) {
 			});
 			const localDateStr = formatter.format(date);
 			const [year, month, day] = localDateStr.split('-').map(Number);
-			
+
 			// Create a date string for midnight in the user's timezone
 			// We'll use a trick: create a date that represents noon in UTC, format it in the TZ,
 			// then work backwards to find midnight
-			
+
 			// Create UTC date for noon of this date (to avoid DST edge cases)
 			const utcNoon = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
-			
+
 			// Format UTC noon in user's timezone to see what time it is there
 			const tzNoonFormatter = new Intl.DateTimeFormat('en-US', {
 				timeZone: tz,
@@ -80,19 +84,19 @@ export async function POST({ locals, request }) {
 				hour12: false
 			});
 			const tzNoonParts = tzNoonFormatter.formatToParts(utcNoon);
-			const tzNoonHour = parseInt(tzNoonParts.find(p => p.type === 'hour')?.value || '12');
-			const tzNoonMinute = parseInt(tzNoonParts.find(p => p.type === 'minute')?.value || '0');
-			
+			const tzNoonHour = parseInt(tzNoonParts.find((p) => p.type === 'hour')?.value || '12');
+			const tzNoonMinute = parseInt(tzNoonParts.find((p) => p.type === 'minute')?.value || '0');
+
 			// Calculate offset: if UTC noon is 12:00 in TZ, offset is 0
 			// If UTC noon is 13:00 in TZ, TZ is 1 hour ahead, so offset is -1 hour
 			const offsetFromNoon = (tzNoonHour - 12) * 60 + tzNoonMinute; // minutes
 			const offsetMs = offsetFromNoon * 60 * 1000;
-			
+
 			// Midnight in user's TZ = UTC noon - 12 hours - offset
-			const startUTC = new Date(utcNoon.getTime() - (12 * 60 * 60 * 1000) - offsetMs);
+			const startUTC = new Date(utcNoon.getTime() - 12 * 60 * 60 * 1000 - offsetMs);
 			// End of day = start + 24 hours - 1ms
-			const endUTC = new Date(startUTC.getTime() + (24 * 60 * 60 * 1000) - 1);
-			
+			const endUTC = new Date(startUTC.getTime() + 24 * 60 * 60 * 1000 - 1);
+
 			return {
 				startUTC: startUTC.toISOString(),
 				endUTC: endUTC.toISOString(),
@@ -107,12 +111,12 @@ export async function POST({ locals, request }) {
 			const date = new Date(now);
 			date.setDate(date.getDate() - i);
 			const boundaries = getDayBoundariesInUTC(date, timezone);
-			
+
 			// Calculate next day's start for the end date (query from start of day to start of next day)
 			const nextDay = new Date(date);
 			nextDay.setDate(nextDay.getDate() + 1);
 			const nextDayBoundaries = getDayBoundariesInUTC(nextDay, timezone);
-			
+
 			dates.push({
 				dateStr: boundaries.dateStr, // YYYY-MM-DD in user's timezone
 				startDate: boundaries.dateStr, // Start date for Hackatime query
@@ -125,7 +129,7 @@ export async function POST({ locals, request }) {
 		// OPTIMIZATION: Fetch all artlogs for the week in one query, then filter by day in memory
 		const weekStartUTC = dates[0].startUTC;
 		const weekEndUTC = dates[dates.length - 1].endUTC;
-		
+
 		let allArtlogs = [];
 		try {
 			const artlogRecords = await base('Artlog')
@@ -136,9 +140,9 @@ export async function POST({ locals, request }) {
 					)`
 				})
 				.all();
-			
+
 			// Process artlogs and group by day
-			allArtlogs = artlogRecords.map(record => ({
+			allArtlogs = artlogRecords.map((record) => ({
 				id: record.id,
 				created: new Date(record.fields.Created),
 				hours: typeof record.fields.hours === 'number' ? record.fields.hours : 0,
@@ -164,14 +168,18 @@ export async function POST({ locals, request }) {
 
 				// Fetch Hackatime data for this day (query from start of day to start of next day)
 				try {
-					const hackatimeData = await fetchStatsByUserId(hackatimeUserId, dayInfo.startDate, dayInfo.endDate);
-					
+					const hackatimeData = await fetchStatsByUserId(
+						hackatimeUserId,
+						dayInfo.startDate,
+						dayInfo.endDate
+					);
+
 					if (hackatimeData && hackatimeData.data && hackatimeData.data.projects) {
 						// Sum hours only for projects that match user's hackatime project names
 						for (const htProject of hackatimeData.data.projects) {
 							const isMatch = hackatimeProjectNames.has(htProject.name);
 							const hours = htProject.total_seconds / 3600;
-							
+
 							if (isMatch) {
 								codeHours += hours;
 								// Track project breakdown
@@ -182,13 +190,16 @@ export async function POST({ locals, request }) {
 					}
 				} catch (hackatimeError) {
 					// If Hackatime fails for this day, just continue with 0 code hours
-					console.error(`[get-weekly-stats] Failed to fetch Hackatime data for ${dayInfo.dateStr}:`, hackatimeError);
+					console.error(
+						`[get-weekly-stats] Failed to fetch Hackatime data for ${dayInfo.dateStr}:`,
+						hackatimeError
+					);
 				}
 
 				// Filter artlogs for this day from the pre-fetched list (optimization: no extra queries)
 				const dayStartUTC = new Date(dayInfo.startUTC);
 				const dayEndUTC = new Date(dayInfo.endUTC);
-				
+
 				for (const artlog of allArtlogs) {
 					if (artlog.created >= dayStartUTC && artlog.created < dayEndUTC) {
 						// Check if this artlog is linked to any of the user's projects
@@ -232,9 +243,12 @@ export async function POST({ locals, request }) {
 		});
 	} catch (error) {
 		console.error('Error in get-weekly-stats API:', error);
-		return json({
-			error: 'Failed to fetch weekly stats',
-			details: sanitizeErrorMessage(error, 'Unknown error')
-		}, { status: 500 });
+		return json(
+			{
+				error: 'Failed to fetch weekly stats',
+				details: sanitizeErrorMessage(error, 'Unknown error')
+			},
+			{ status: 500 }
+		);
 	}
 }

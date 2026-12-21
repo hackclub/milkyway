@@ -2,7 +2,9 @@
 	let { data } = $props();
 	let copyButtonText = $state('copy link');
 	let claimingStates = $state(/** @type {Record<string, string>} */ ({}));
-	let lastClaimedReward = $state(/** @type {null | { item: string, details: any, checkpoint: any }} */ (null));
+	let lastClaimedReward = $state(
+		/** @type {null | { item: string, details: any, checkpoint: any }} */ (null)
+	);
 	let hoveredCheckpoint = $state(/** @type {any} */ (null));
 	const checkpoints = [
 		{
@@ -59,7 +61,7 @@
 	async function claimReward(/** @type {any} */ checkpoint) {
 		try {
 			claimingStates[checkpoint.claimableItem] = 'claiming';
-			
+
 			const response = await fetch('/api/claim-referral-reward', {
 				method: 'POST',
 				headers: {
@@ -74,7 +76,7 @@
 			if (response.ok) {
 				const result = await response.json();
 				claimingStates[checkpoint.claimableItem] = 'claimed';
-				
+
 				// Also add to the data.claimedItems array
 				if (!data.claimedItems.includes(checkpoint.claimableItem)) {
 					data.claimedItems.push(checkpoint.claimableItem);
@@ -109,42 +111,49 @@
 
 	function getClaimButtonText(/** @type {any} */ checkpoint) {
 		if (!checkpoint.claimableItem) return null;
-		
-		if (claimingStates[checkpoint.claimableItem] === 'claimed' || 
-			data.claimedItems?.includes(checkpoint.claimableItem)) {
+
+		if (
+			claimingStates[checkpoint.claimableItem] === 'claimed' ||
+			data.claimedItems?.includes(checkpoint.claimableItem)
+		) {
 			// For coins and furniture, show "claimed!"
-			if (checkpoint.claimableItem.startsWith('coins') || checkpoint.claimableItem === 'furniture') {
+			if (
+				checkpoint.claimableItem.startsWith('coins') ||
+				checkpoint.claimableItem === 'furniture'
+			) {
 				return 'claimed!';
 			}
 			return 'claimed - coming soon!';
 		}
-		
+
 		if (claimingStates[checkpoint.claimableItem] === 'claiming') {
 			return 'claiming...';
 		}
-		
+
 		return 'claim reward';
 	}
 
 	function isClaimButtonDisabled(/** @type {any} */ checkpoint) {
 		if (!checkpoint.claimableItem) return true;
-		
+
 		// Disabled if already claimed
-		if (data.claimedItems?.includes(checkpoint.claimableItem) || 
-			claimingStates[checkpoint.claimableItem] === 'claimed') {
+		if (
+			data.claimedItems?.includes(checkpoint.claimableItem) ||
+			claimingStates[checkpoint.claimableItem] === 'claimed'
+		) {
 			return true;
 		}
-		
+
 		// Disabled if currently claiming
 		if (claimingStates[checkpoint.claimableItem] === 'claiming') {
 			return true;
 		}
-		
+
 		// Disabled if not enough referrals
 		if ((data.referralCount ?? 0) < checkpoint.referralCount) {
 			return true;
 		}
-		
+
 		return false;
 	}
 	// Calculate the index of the checkpoint the player is between based on referralCount
@@ -253,8 +262,10 @@
 				style:color="white"
 				style:margin-left="20px"
 				style:margin-top="20px"
-				style:text-decoration="none">← back</a
+				style:text-decoration="none"
 			>
+				← back
+			</a>
 		</p>
 		<div
 			class="mimi-container"
@@ -266,13 +277,13 @@
 			<img src="/referrals/mimi.png" alt="Mimi character" style:width="15vh" class="mimi" />
 		</div>
 		{#each checkpoints as checkpoint, index}
-			<div 
-				class="checkpoint" 
+			<div
+				class="checkpoint"
 				style:--index={index}
 				role="button"
 				tabindex="0"
-				onmouseenter={() => checkpoint.furnitureItems ? hoveredCheckpoint = checkpoint : null}
-				onmouseleave={() => hoveredCheckpoint = null}
+				onmouseenter={() => (checkpoint.furnitureItems ? (hoveredCheckpoint = checkpoint) : null)}
+				onmouseleave={() => (hoveredCheckpoint = null)}
 			>
 				<div class="textbox" style:padding-top="4vh">
 					<p>{checkpoint.referralCount} referrals</p>
@@ -294,7 +305,8 @@
 				{#if checkpoint.claimableItem}
 					<button
 						class="claim-button"
-						class:claimed={data.claimedItems?.includes(checkpoint.claimableItem) || claimingStates[checkpoint.claimableItem] === 'claimed'}
+						class:claimed={data.claimedItems?.includes(checkpoint.claimableItem) ||
+							claimingStates[checkpoint.claimableItem] === 'claimed'}
 						disabled={isClaimButtonDisabled(checkpoint)}
 						onclick={() => claimReward(checkpoint)}
 					>

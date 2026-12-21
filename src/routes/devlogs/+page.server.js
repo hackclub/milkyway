@@ -17,20 +17,35 @@ export async function load({ url, locals }) {
 			const userIds = record.fields.user || [];
 			const userId = Array.isArray(userIds) && userIds.length > 0 ? userIds[0] : null;
 			const projectIdsRaw = record.fields.projectIds;
-			const projectIds = typeof projectIdsRaw === 'string'
-				? projectIdsRaw.split(',').map((id) => id.trim()).filter(Boolean)
-				: [];
+			const projectIds =
+				typeof projectIdsRaw === 'string'
+					? projectIdsRaw
+							.split(',')
+							.map((id) => id.trim())
+							.filter(Boolean)
+					: [];
 			let comments = [];
 			if (record.fields.comments && typeof record.fields.comments === 'string') {
-				try { comments = JSON.parse(record.fields.comments); } catch { comments = []; }
+				try {
+					comments = JSON.parse(record.fields.comments);
+				} catch {
+					comments = [];
+				}
 				if (!Array.isArray(comments)) comments = [];
 			}
 			let likes = [];
 			if (record.fields.likes && typeof record.fields.likes === 'string') {
-				try { likes = JSON.parse(record.fields.likes); } catch { likes = []; }
+				try {
+					likes = JSON.parse(record.fields.likes);
+				} catch {
+					likes = [];
+				}
 				if (!Array.isArray(likes)) likes = [];
 			}
-			const created = record.fields.Created && typeof record.fields.Created === 'string' ? new Date(record.fields.Created) : null;
+			const created =
+				record.fields.Created && typeof record.fields.Created === 'string'
+					? new Date(record.fields.Created)
+					: null;
 			return {
 				id: record.id,
 				userId,
@@ -56,16 +71,30 @@ export async function load({ url, locals }) {
 		}
 		switch (sort) {
 			case 'top-likes':
-				filtered.sort((a, b) => b.likesCount - a.likesCount || (b.created?.getTime() || 0) - (a.created?.getTime() || 0));
+				filtered.sort(
+					(a, b) =>
+						b.likesCount - a.likesCount || (b.created?.getTime() || 0) - (a.created?.getTime() || 0)
+				);
 				break;
 			case 'top-comments':
-				filtered.sort((a, b) => b.commentsCount - a.commentsCount || (b.created?.getTime() || 0) - (a.created?.getTime() || 0));
+				filtered.sort(
+					(a, b) =>
+						b.commentsCount - a.commentsCount ||
+						(b.created?.getTime() || 0) - (a.created?.getTime() || 0)
+				);
 				break;
 			case 'likes-week':
-				filtered.sort((a, b) => b.likesCount - a.likesCount || (b.created?.getTime() || 0) - (a.created?.getTime() || 0));
+				filtered.sort(
+					(a, b) =>
+						b.likesCount - a.likesCount || (b.created?.getTime() || 0) - (a.created?.getTime() || 0)
+				);
 				break;
 			case 'comments-week':
-				filtered.sort((a, b) => b.commentsCount - a.commentsCount || (b.created?.getTime() || 0) - (a.created?.getTime() || 0));
+				filtered.sort(
+					(a, b) =>
+						b.commentsCount - a.commentsCount ||
+						(b.created?.getTime() || 0) - (a.created?.getTime() || 0)
+				);
 				break;
 			case 'newest':
 			default:
@@ -84,7 +113,10 @@ export async function load({ url, locals }) {
 					userMap.set(uid, {
 						username: userRec.fields.username || 'Anonymous',
 						githubUsername: userRec.fields.githubUsername || '',
-						devlogStreak: typeof userRec.fields.devlogStreak === 'number' ? userRec.fields.devlogStreak : (userRec.fields.devlogStreak || 0)
+						devlogStreak:
+							typeof userRec.fields.devlogStreak === 'number'
+								? userRec.fields.devlogStreak
+								: userRec.fields.devlogStreak || 0
 					});
 				}
 			} catch (e) {
@@ -108,14 +140,18 @@ export async function load({ url, locals }) {
 			}
 		}
 		const enriched = paged.map((d) => {
-			const userInfo = userMap.get(d.userId) || { username: 'Anonymous', githubUsername: '', devlogStreak: 0 };
+			const userInfo = userMap.get(d.userId) || {
+				username: 'Anonymous',
+				githubUsername: '',
+				devlogStreak: 0
+			};
 			const projectMeta = (d.projectIds || []).map((pid) => {
 				const meta = projectMap.get(pid) || { name: pid, githubURL: '', shipURL: '' };
-				
+
 				// Sanitize and validate URLs
 				const safeGithubURL = meta.githubURL ? sanitizeURL(meta.githubURL) : '';
 				const safeShipURL = meta.shipURL ? sanitizeURL(meta.shipURL) : '';
-				
+
 				return {
 					...meta,
 					githubURL: safeGithubURL || '',

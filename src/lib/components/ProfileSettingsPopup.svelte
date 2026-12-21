@@ -82,18 +82,18 @@
 	async function fetchHackclubAuthStatus() {
 		isLoadingHackclubAuth = true;
 		hackclubAuthError = '';
-		
+
 		try {
 			const response = await fetch('/api/hackclub-auth/status', {
 				credentials: 'include'
 			});
-			
+
 			if (!response.ok) {
 				throw new Error('Failed to fetch Hack Club auth status');
 			}
-			
+
 			const data = await response.json();
-			
+
 			if (data.success) {
 				hackclubAuthStatus = {
 					isAuthenticated: data.isAuthenticated,
@@ -197,7 +197,7 @@
 			sessionError = '';
 			// Fetch Hack Club auth status
 			hackclubAuthStatus = null;
-			
+
 			// Check for hackclub_auth_error in URL parameters FIRST (before fetchHackclubAuthStatus clears it)
 			let hasUrlError = false;
 			if (typeof window !== 'undefined') {
@@ -208,11 +208,12 @@
 					hasUrlError = true;
 					// Clear the error parameter from URL
 					urlParams.delete('hackclub_auth_error');
-					const newUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+					const newUrl =
+						window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
 					window.history.replaceState({}, '', newUrl);
 				}
 			}
-			
+
 			// Only reset error and fetch status if there's no error from URL
 			if (!hasUrlError) {
 				hackclubAuthError = '';
@@ -289,8 +290,7 @@
 							bind:value={doingWell}
 							placeholder="what do you like about the program/platform?"
 							rows="3"
-							disabled={isSubmitting}
-						></textarea>
+							disabled={isSubmitting}></textarea>
 					</div>
 
 					<!-- How can we improve? -->
@@ -301,8 +301,7 @@
 							bind:value={improve}
 							placeholder="what else can we add to make this better?"
 							rows="3"
-							disabled={isSubmitting}
-						></textarea>
+							disabled={isSubmitting}></textarea>
 					</div>
 
 					{#if errorMessage}
@@ -328,7 +327,8 @@
 				<div class="section">
 					<h4>Identity Verification</h4>
 					<p class="section-description">
-						Verify your identity with Hack Club to ship projects. This is required before you can submit any projects.
+						Verify your identity with Hack Club to ship projects. This is required before you can
+						submit any projects.
 					</p>
 
 					{#if isLoadingHackclubAuth}
@@ -351,11 +351,17 @@
 						</div>
 					{:else}
 						<div class="hackclub-unauthenticated">
-							<p class="auth-prompt">
-								You haven't verified your identity yet!
-							</p>
+							<p class="auth-prompt">You haven't verified your identity yet!</p>
 							<button class="hackclub-auth-btn" onclick={initiateHackclubAuth}>
-								<img src="/hackclub-flag.svg" alt="Hack Club" class="hackclub-icon" onerror={(e) => { if (e.currentTarget instanceof HTMLElement) e.currentTarget.style.display='none'; }} />
+								<img
+									src="/hackclub-flag.svg"
+									alt="Hack Club"
+									class="hackclub-icon"
+									onerror={(e) => {
+										if (e.currentTarget instanceof HTMLElement)
+											e.currentTarget.style.display = 'none';
+									}}
+								/>
 								Verify with Hack Club Auth
 							</button>
 						</div>
@@ -366,7 +372,12 @@
 							<span>{hackclubAuthError}</span>
 							{#if hackclubAuthError.includes('get verified') || hackclubAuthError.includes('verified')}
 								<br />
-								<a href="https://auth.hackclub.com/" target="_blank" rel="noopener noreferrer" class="hackclub-error-link">
+								<a
+									href="https://auth.hackclub.com/"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="hackclub-error-link"
+								>
 									Go to Hack Club Auth →
 								</a>
 							{/if}

@@ -118,8 +118,7 @@
 						placeholder="write a comment..."
 						maxlength={MAX_COMMENT_LENGTH}
 						disabled={isSubmitting}
-						class="comment-input"
-					></textarea>
+						class="comment-input"></textarea>
 					<div class="comment-actions">
 						<span class="char-count" class:warning={remainingChars < 50}>
 							{remainingChars}

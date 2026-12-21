@@ -35,11 +35,13 @@
 		<div class="mw-note" role="status" aria-live="polite">
 			<h3 class="mw-note__title">milkyway has ended!</h3>
 			<p class="mw-note__text">
-				you can't make new projects or ship anymore, but you can still spend your coins in the shop and get
-				payouts from reviews.
+				you can't make new projects or ship anymore, but you can still spend your coins in the shop
+				and get payouts from reviews.
 			</p>
 			{#if milkywayExtensionDeadline}
-				<p class="mw-note__text mw-note__muted">(your extension was through {deadlineLabel}, utc.)</p>
+				<p class="mw-note__text mw-note__muted">
+					(your extension was through {deadlineLabel}, utc.)
+				</p>
 			{/if}
 			<p class="mw-note__dm mw-note__dm--tooltip">
 				<Tooltip text={extensionHelpText} position="bottom">

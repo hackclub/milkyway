@@ -76,8 +76,7 @@
 		log.error = '';
 
 		const originalHours = Number(log.hours || 0);
-		let approvedHours =
-			action === 'reject' ? 0 : Number(log.approvedHoursInput ?? 0);
+		let approvedHours = action === 'reject' ? 0 : Number(log.approvedHoursInput ?? 0);
 
 		if (!Number.isFinite(approvedHours) || approvedHours < 0) {
 			log.error = 'approved hours must be a non-negative number';
@@ -93,12 +92,8 @@
 		const isDecrease = approvedHours < originalHours;
 		const noteRequired = isReject || isDecrease;
 
-		if (
-			noteRequired &&
-			(!log.reviewNote || String(log.reviewNote).trim().length === 0)
-		) {
-			log.error =
-				'please add a note when rejecting or decreasing approved hours.';
+		if (noteRequired && (!log.reviewNote || String(log.reviewNote).trim().length === 0)) {
+			log.error = 'please add a note when rejecting or decreasing approved hours.';
 			return;
 		}
 
@@ -120,10 +115,7 @@
 			const result = await res.json();
 
 			if (!res.ok || !result.success) {
-				const message =
-					result?.error?.message ||
-					result?.error ||
-					'failed to save review';
+				const message = result?.error?.message || result?.error || 'failed to save review';
 				log.error = message;
 				return;
 			}
@@ -154,8 +146,8 @@
 	<section class="header">
 		<h1>artlog reviews</h1>
 		<p class="subtitle">
-			approve hours for artlogs. when rejecting or decreasing hours, please leave a short
-			note explaining why.
+			approve hours for artlogs. when rejecting or decreasing hours, please leave a short note
+			explaining why.
 		</p>
 
 		<div class="stats-row">
@@ -227,12 +219,7 @@
 
 							{#if log.proof}
 								<div class="proof-block">
-									<a
-										href={log.proof}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="proof-link"
-									>
+									<a href={log.proof} target="_blank" rel="noopener noreferrer" class="proof-link">
 										open proof link →
 									</a>
 
@@ -299,9 +286,9 @@
 					<div class="review-section">
 						<div class="review-row">
 							<div class="field">
-								<label for={"approved-" + log.id}>approved hours</label>
+								<label for={'approved-' + log.id}>approved hours</label>
 								<input
-									id={"approved-" + log.id}
+									id={'approved-' + log.id}
 									type="number"
 									min="0"
 									max={log.hours}
@@ -315,14 +302,14 @@
 						</div>
 
 						<div class="field">
-							<label for={"note-" + log.id}>
+							<label for={'note-' + log.id}>
 								review note
 								{#if needsNote(log)}
 									<span class="required-note">(required for reject / decrease)</span>
 								{/if}
 							</label>
 							<textarea
-								id={"note-" + log.id}
+								id={'note-' + log.id}
 								rows="3"
 								bind:value={log.reviewNote}
 								placeholder="short explanation for the artist (eg. &quot;timelapse doesn't show full duration&quot; or &quot;hours seem high for the visible work&quot;)"
@@ -793,4 +780,3 @@
 		}
 	}
 </style>
-

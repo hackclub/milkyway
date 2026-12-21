@@ -5,9 +5,9 @@ import { createDevlog, getTodayDevlogs } from '$lib/server/devlogs.js';
 import { getUserProjectsByEmail } from '$lib/server/projects.js';
 import { fetchTodayProjects } from '$lib/server/hackatime.js';
 import { base } from '$lib/server/db.js';
-import { 
-	validateTitle, 
-	validateDescription, 
+import {
+	validateTitle,
+	validateDescription,
 	validateFileDeep,
 	MAX_ATTACHMENTS
 } from '$lib/server/validation.js';

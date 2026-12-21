@@ -62,7 +62,7 @@ export async function fetchProjects(email, date, startDate = null, endDate = nul
 				method: 'GET',
 				headers
 			});
-			
+
 			if (!projectData.ok) {
 				const errorText = await projectData.text();
 				console.error('[hackatime] Stats API error:', {
@@ -121,7 +121,7 @@ export async function getHackatimeUserId(email) {
 
 		throw new Error(`HTTP error! status: ${response.status} - ${errorDetails}`);
 	}
-	
+
 	const data = await response.json();
 	return data.user_id;
 }
@@ -150,7 +150,7 @@ export async function fetchStatsByUserId(hackatimeId, startDate, endDate) {
 		method: 'GET',
 		headers
 	});
-	
+
 	if (!projectData.ok) {
 		const errorText = await projectData.text();
 		console.error('[hackatime] Stats API error:', {

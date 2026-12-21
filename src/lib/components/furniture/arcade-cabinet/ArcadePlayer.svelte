@@ -27,8 +27,10 @@
 			onclick={() => {
 				iframeElement.requestFullscreen();
 			}}
-			class="fullscreen-control">⛶</button
+			class="fullscreen-control"
 		>
+			⛶
+		</button>
 	</div>
 	<div class="game-container">
 		<iframe

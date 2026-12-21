@@ -14,7 +14,10 @@ function userHasArtlogReviewerPermission(user) {
 	}
 
 	if (typeof perms === 'string') {
-		return perms.split(',').map((p) => p.trim()).includes('artlog reviewer');
+		return perms
+			.split(',')
+			.map((p) => p.trim())
+			.includes('artlog reviewer');
 	}
 
 	return false;
@@ -58,8 +61,7 @@ export async function load({ locals }) {
 			const f = record.fields;
 			const hasApprovedHours = typeof f.approvedHours === 'number';
 			const approvedByField = f.approvedBy;
-			const hasApprovedByArray =
-				Array.isArray(approvedByField) && approvedByField.length > 0;
+			const hasApprovedByArray = Array.isArray(approvedByField) && approvedByField.length > 0;
 
 			if (hasApprovedHours || hasApprovedByArray) {
 				reviewedCount += 1;
@@ -103,10 +105,7 @@ export async function load({ locals }) {
 		if (projectIds.size > 0) {
 			const projectIdArray = Array.from(projectIds);
 			const projectFilter = projectIdArray
-				.map(
-					/** @param {string} id */ (id) =>
-						`RECORD_ID() = "${escapeAirtableFormula(id)}"`
-				)
+				.map(/** @param {string} id */ (id) => `RECORD_ID() = "${escapeAirtableFormula(id)}"`)
 				.join(', ');
 
 			const projectRecords = await base('Projects')
@@ -133,10 +132,7 @@ export async function load({ locals }) {
 			if (userIds.size > 0) {
 				const userIdArray = Array.from(userIds);
 				const userFilter = userIdArray
-					.map(
-						/** @param {string} id */ (id) =>
-							`RECORD_ID() = "${escapeAirtableFormula(id)}"`
-					)
+					.map(/** @param {string} id */ (id) => `RECORD_ID() = "${escapeAirtableFormula(id)}"`)
 					.join(', ');
 
 				const userRecords = await base('User')
@@ -195,10 +191,8 @@ export async function load({ locals }) {
 					username = String(userRecord.fields.username || '');
 				}
 
-				const hackatimeHours =
-					typeof pf.hackatimeHours === 'number' ? pf.hackatimeHours : 0;
-				const artHours =
-					typeof pf.artHours === 'number' ? pf.artHours : 0;
+				const hackatimeHours = typeof pf.hackatimeHours === 'number' ? pf.hackatimeHours : 0;
+				const artHours = typeof pf.artHours === 'number' ? pf.artHours : 0;
 
 				projectInfo = {
 					id: projRecord.id,
@@ -210,8 +204,7 @@ export async function load({ locals }) {
 				};
 			}
 
-			const hours =
-				typeof f.hours === 'number' ? f.hours : Number(f.hours) || 0;
+			const hours = typeof f.hours === 'number' ? f.hours : Number(f.hours) || 0;
 
 			return {
 				id: record.id,
@@ -257,4 +250,3 @@ function shuffleArray(array) {
 	}
 	return result;
 }
-

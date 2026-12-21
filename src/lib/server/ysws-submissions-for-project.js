@@ -47,9 +47,7 @@ export async function fetchYswsSubmissionsForProject(projectId, projectFields, o
 	const linkedIds = getYswsSubmissionIdsFromProject(projectFields);
 	for (let i = 0; i < linkedIds.length; i += 8) {
 		const batch = linkedIds.slice(i, i + 8);
-		const orPart = batch
-			.map((id) => `RECORD_ID()="${escapeAirtableFormula(id)}"`)
-			.join(', ');
+		const orPart = batch.map((id) => `RECORD_ID()="${escapeAirtableFormula(id)}"`).join(', ');
 		try {
 			const batchRecords = await base('YSWS Project Submission')
 				.select({ filterByFormula: `OR(${orPart})` })

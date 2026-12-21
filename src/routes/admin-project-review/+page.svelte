@@ -16,15 +16,20 @@
 	let leaderboardError = $state('');
 	let leaderboard = $state<Array<{ reviewerId: string; username: string; reviews: number }>>([]);
 
-	let formById = $state<Record<string, {
-		coinsAwarded: number;
-		notesToUser: string;
-		needFix: boolean;
-		dbHours: number | '';
-		dbJustification: string;
-		success: string;
-		error: string;
-	}>>({});
+	let formById = $state<
+		Record<
+			string,
+			{
+				coinsAwarded: number;
+				notesToUser: string;
+				needFix: boolean;
+				dbHours: number | '';
+				dbJustification: string;
+				success: string;
+				error: string;
+			}
+		>
+	>({});
 
 	function normalizeUrl(url: string) {
 		const raw = String(url || '').trim();
@@ -118,8 +123,7 @@
 					coinsAwarded: Number(formById[projectId].coinsAwarded || 0),
 					notesToUser: formById[projectId].notesToUser,
 					needFix: !!formById[projectId].needFix,
-					dbHours:
-						formById[projectId].dbHours === '' ? null : Number(formById[projectId].dbHours),
+					dbHours: formById[projectId].dbHours === '' ? null : Number(formById[projectId].dbHours),
 					dbJustification: formById[projectId].dbJustification
 				})
 			});
@@ -178,7 +182,11 @@
 	</section>
 
 	<section class="card">
-		<button type="button" class="dropdown-toggle" onclick={() => (leaderboardOpen = !leaderboardOpen)}>
+		<button
+			type="button"
+			class="dropdown-toggle"
+			onclick={() => (leaderboardOpen = !leaderboardOpen)}
+		>
 			{leaderboardOpen ? '▼ reviewer leaderboard' : '▶ reviewer leaderboard'}
 		</button>
 		{#if leaderboardOpen}
@@ -255,9 +263,18 @@
 				</div>
 				<p><strong>submitter email:</strong> {project.user?.email || '—'}</p>
 				<div class="submission-comments">
-					<p><strong>not made by submitter:</strong> {project.submission?.additionalComments?.notMadeBy || '—'}</p>
-					<p><strong>how to play:</strong> {project.submission?.additionalComments?.howToPlay || '—'}</p>
-					<p><strong>since last submission:</strong> {project.submission?.additionalComments?.sinceLastSubmission || '—'}</p>
+					<p>
+						<strong>not made by submitter:</strong>
+						{project.submission?.additionalComments?.notMadeBy || '—'}
+					</p>
+					<p>
+						<strong>how to play:</strong>
+						{project.submission?.additionalComments?.howToPlay || '—'}
+					</p>
+					<p>
+						<strong>since last submission:</strong>
+						{project.submission?.additionalComments?.sinceLastSubmission || '—'}
+					</p>
 				</div>
 				<div class="hackatime-names">
 					<strong>linked hackatime project names:</strong>
@@ -273,14 +290,30 @@
 				</div>
 				<div class="links">
 					{#if project.project.shipURL}
-						<a href={normalizeUrl(project.project.shipURL)} target="_blank" rel="noopener noreferrer">{project.project.shipURL}</a>
+						<a
+							href={normalizeUrl(project.project.shipURL)}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{project.project.shipURL}
+						</a>
 					{/if}
 					{#if project.project.githubURL}
-						<a href={normalizeUrl(project.project.githubURL)} target="_blank" rel="noopener noreferrer">{project.project.githubURL}</a>
+						<a
+							href={normalizeUrl(project.project.githubURL)}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{project.project.githubURL}
+						</a>
 					{/if}
 					{#if project.user.profileUrl}<a href={project.user.profileUrl}>view profile</a>{/if}
 				</div>
-				{#if project.project.image}<img class="shot" src={project.project.image} alt="project screenshot" />{/if}
+				{#if project.project.image}<img
+						class="shot"
+						src={project.project.image}
+						alt="project screenshot"
+					/>{/if}
 			</section>
 
 			<section class="card">
@@ -309,14 +342,20 @@
 				{:else}
 					{#each project.artlogs as a}
 						<div class="mini">
-							<div>{a.hours}h logged {#if a.approvedHours !== null}· {a.approvedHours}h approved{/if}</div>
+							<div>
+								{a.hours}h logged {#if a.approvedHours !== null}· {a.approvedHours}h approved{/if}
+							</div>
 							<div>{a.description || 'no description'}</div>
 							<div class="links">
 								{#if a.proof}
-									<a href={normalizeUrl(a.proof)} target="_blank" rel="noopener noreferrer">proof</a>
+									<a href={normalizeUrl(a.proof)} target="_blank" rel="noopener noreferrer">
+										proof
+									</a>
 								{/if}
 								{#if a.image}
-									<a href={normalizeUrl(a.image)} target="_blank" rel="noopener noreferrer">image</a>
+									<a href={normalizeUrl(a.image)} target="_blank" rel="noopener noreferrer">
+										image
+									</a>
 								{/if}
 							</div>
 						</div>
@@ -338,7 +377,9 @@
 								aria-expanded={!!expandedPrior[s.id]}
 							>
 								<div class="prior-top">
-									<span class="prior-chevron" aria-hidden="true">{expandedPrior[s.id] ? '▼' : '▶'}</span>
+									<span class="prior-chevron" aria-hidden="true">
+										{expandedPrior[s.id] ? '▼' : '▶'}
+									</span>
 									<div class="prior-stats">
 										<span class="prior-date">{s.created || s.id}</span>
 										<span><strong>{Number(s.hoursLogged ?? 0)}h</strong> at submit</span>
@@ -351,7 +392,8 @@
 									<p><strong>final feedback (notes to user)</strong></p>
 									<pre class="prior-pre">{s.notesToUser?.trim() || '—'}</pre>
 									<p><strong>since last / what changed</strong></p>
-									<pre class="prior-pre">{s.sinceLastSubmission || 'not provided on that submission row'}</pre>
+									<pre class="prior-pre">{s.sinceLastSubmission ||
+											'not provided on that submission row'}</pre>
 									<p class="prior-meta">awardingResults: {s.awardingResults || '—'} · id: {s.id}</p>
 								</div>
 							{/if}
@@ -395,16 +437,23 @@
 					<textarea
 						rows="3"
 						bind:value={formById[project.id].dbJustification}
-						disabled={formById[project.id].needFix}
-					></textarea>
+						disabled={formById[project.id].needFix}></textarea>
 				</label>
 				{#if formById[project.id].success}<p class="ok">{formById[project.id].success}</p>{/if}
 				{#if formById[project.id].error}<p class="bad">{formById[project.id].error}</p>{/if}
 				<div class="actions">
-					<button type="button" onclick={() => skipProject(project.id)} disabled={!!submittingById[project.id]}>
+					<button
+						type="button"
+						onclick={() => skipProject(project.id)}
+						disabled={!!submittingById[project.id]}
+					>
 						skip and go to next
 					</button>
-					<button type="button" onclick={() => finishProject(project.id)} disabled={!!submittingById[project.id]}>
+					<button
+						type="button"
+						onclick={() => finishProject(project.id)}
+						disabled={!!submittingById[project.id]}
+					>
 						{submittingById[project.id] ? 'saving...' : 'finish project'}
 					</button>
 				</div>
@@ -414,7 +463,12 @@
 </main>
 
 <style>
-	.page { max-width: 900px; margin: 0 auto; padding: 20px 12px 40px; color: #222; }
+	.page {
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 20px 12px 40px;
+		color: #222;
+	}
 	.stats-row {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -427,13 +481,42 @@
 		padding: 10px 12px;
 		background: #fafafa;
 	}
-	.stat-label { font-size: 0.75rem; color: #666; text-transform: lowercase; }
-	.stat-value { font-size: 1.25rem; font-weight: 700; color: #222; }
-	.subtitle { color: #666; margin-top: -6px; }
-	.card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 12px 0; background: #fff; }
-	.error { color: #a00; }
-	.links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-	.shot { margin-top: 10px; max-width: 100%; border: 1px solid #ddd; border-radius: 6px; }
+	.stat-label {
+		font-size: 0.75rem;
+		color: #666;
+		text-transform: lowercase;
+	}
+	.stat-value {
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: #222;
+	}
+	.subtitle {
+		color: #666;
+		margin-top: -6px;
+	}
+	.card {
+		border: 1px solid #ddd;
+		border-radius: 8px;
+		padding: 12px;
+		margin: 12px 0;
+		background: #fff;
+	}
+	.error {
+		color: #a00;
+	}
+	.links {
+		display: flex;
+		gap: 10px;
+		flex-wrap: wrap;
+		margin-top: 8px;
+	}
+	.shot {
+		margin-top: 10px;
+		max-width: 100%;
+		border: 1px solid #ddd;
+		border-radius: 6px;
+	}
 	.hours-grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -469,7 +552,12 @@
 	.submission-comments p {
 		margin: 6px 0;
 	}
-	.prior-block { border: 1px solid #e5e5e5; border-radius: 8px; margin: 10px 0; overflow: hidden; }
+	.prior-block {
+		border: 1px solid #e5e5e5;
+		border-radius: 8px;
+		margin: 10px 0;
+		overflow: hidden;
+	}
 	.prior-summary {
 		width: 100%;
 		text-align: left;
@@ -483,23 +571,39 @@
 		font: inherit;
 		color: inherit;
 	}
-	.prior-summary:hover { background: #f0f0f0; }
-	.prior-top { display: flex; align-items: flex-start; gap: 8px; }
-	.prior-chevron { color: #888; font-size: 0.75rem; flex-shrink: 0; margin-top: 2px; }
+	.prior-summary:hover {
+		background: #f0f0f0;
+	}
+	.prior-top {
+		display: flex;
+		align-items: flex-start;
+		gap: 8px;
+	}
+	.prior-chevron {
+		color: #888;
+		font-size: 0.75rem;
+		flex-shrink: 0;
+		margin-top: 2px;
+	}
 	.prior-stats {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 8px 14px;
 		font-size: 0.9rem;
 	}
-	.prior-date { color: #666; font-size: 0.8rem; }
+	.prior-date {
+		color: #666;
+		font-size: 0.8rem;
+	}
 	.prior-details {
 		padding: 0 12px 12px 12px;
 		border-top: 1px solid #eee;
 		background: #fff;
 		font-size: 0.88rem;
 	}
-	.prior-details p { margin: 10px 0 4px 0; }
+	.prior-details p {
+		margin: 10px 0 4px 0;
+	}
 	.prior-pre {
 		margin: 0 0 8px 0;
 		white-space: pre-wrap;
@@ -510,11 +614,35 @@
 		border-radius: 6px;
 		border: 1px solid #eee;
 	}
-	.prior-meta { font-size: 0.78rem; color: #888; margin-top: 8px !important; }
-	.mini { padding: 8px; border: 1px solid #eee; border-radius: 6px; margin: 8px 0; }
-	textarea, input[type='number'] { width: 100%; box-sizing: border-box; margin-top: 6px; margin-bottom: 10px; }
-	.actions { display: flex; gap: 8px; flex-wrap: wrap; }
-	.check { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+	.prior-meta {
+		font-size: 0.78rem;
+		color: #888;
+		margin-top: 8px !important;
+	}
+	.mini {
+		padding: 8px;
+		border: 1px solid #eee;
+		border-radius: 6px;
+		margin: 8px 0;
+	}
+	textarea,
+	input[type='number'] {
+		width: 100%;
+		box-sizing: border-box;
+		margin-top: 6px;
+		margin-bottom: 10px;
+	}
+	.actions {
+		display: flex;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	.check {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		margin: 8px 0;
+	}
 	.dropdown-toggle {
 		border: 0;
 		padding: 0;
@@ -524,7 +652,9 @@
 		font-size: 0.85rem;
 		color: #555;
 	}
-	.leaderboard-panel { margin-top: 10px; }
+	.leaderboard-panel {
+		margin-top: 10px;
+	}
 	.leaderboard-controls {
 		display: flex;
 		align-items: center;
@@ -545,12 +675,31 @@
 		border-radius: 6px;
 		background: #fff;
 	}
-	.rank { color: #666; }
-	.name { font-weight: 600; }
-	.count { color: #333; }
-	.ok { color: #0a7; }
-	.bad { color: #a00; }
-	.hackatime-names { margin-top: 8px; font-size: 0.9rem; }
-	.hackatime-names ul { margin: 6px 0 0 1.2rem; padding: 0; }
-	.muted { color: #777; font-style: italic; }
+	.rank {
+		color: #666;
+	}
+	.name {
+		font-weight: 600;
+	}
+	.count {
+		color: #333;
+	}
+	.ok {
+		color: #0a7;
+	}
+	.bad {
+		color: #a00;
+	}
+	.hackatime-names {
+		margin-top: 8px;
+		font-size: 0.9rem;
+	}
+	.hackatime-names ul {
+		margin: 6px 0 0 1.2rem;
+		padding: 0;
+	}
+	.muted {
+		color: #777;
+		font-style: italic;
+	}
 </style>

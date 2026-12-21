@@ -208,7 +208,11 @@
 	</section>
 
 	<section class="card">
-		<button type="button" class="dropdown-toggle" onclick={() => (leaderboardOpen = !leaderboardOpen)}>
+		<button
+			type="button"
+			class="dropdown-toggle"
+			onclick={() => (leaderboardOpen = !leaderboardOpen)}
+		>
 			{leaderboardOpen ? '▼ reviewer leaderboard' : '▶ reviewer leaderboard'}
 		</button>
 		{#if leaderboardOpen}
@@ -257,7 +261,14 @@
 			no pending projects for you right now (or you skipped everything in this session).
 			{#if skippedIds.length > 0}
 				<p class="hint">
-					<button type="button" class="linkish" onclick={() => { skippedIds = []; loadNext(); }}>
+					<button
+						type="button"
+						class="linkish"
+						onclick={() => {
+							skippedIds = [];
+							loadNext();
+						}}
+					>
 						clear skipped and reload
 					</button>
 				</p>
@@ -277,7 +288,11 @@
 					</a>
 				{/if}
 				{#if project.project.githubURL}
-					<a href={normalizeUrl(project.project.githubURL)} target="_blank" rel="noopener noreferrer">
+					<a
+						href={normalizeUrl(project.project.githubURL)}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						{project.project.githubURL}
 					</a>
 				{/if}
@@ -287,26 +302,38 @@
 				<div class="hour-card">
 					<div class="hour-label">code</div>
 					<div class="hour-total">{project.project.hackatimeHours}h</div>
-					<div class="hour-new">+{Number(project.project.newHackatimeHoursSinceLastApproved || 0)}h since last ship</div>
+					<div class="hour-new">
+						+{Number(project.project.newHackatimeHoursSinceLastApproved || 0)}h since last ship
+					</div>
 				</div>
 				<div class="hour-card">
 					<div class="hour-label">art</div>
 					<div class="hour-total">{project.project.artHours}h</div>
-					<div class="hour-new">+{Number(project.project.newArtHoursSinceLastApproved || 0)}h since last ship</div>
+					<div class="hour-new">
+						+{Number(project.project.newArtHoursSinceLastApproved || 0)}h since last ship
+					</div>
 				</div>
 				<div class="hour-card total">
 					<div class="hour-label">total</div>
 					<div class="hour-total">{project.project.totalHours}h</div>
-					<div class="hour-new">+{Number(project.project.newTotalHoursSinceLastApproved || 0)}h since last ship</div>
+					<div class="hour-new">
+						+{Number(project.project.newTotalHoursSinceLastApproved || 0)}h since last ship
+					</div>
 				</div>
 			</div>
 		</section>
 
 		<section class="card">
 			<h3>submission comments</h3>
-			<p><strong>not made by submitter:</strong> {project.submission.additionalComments.notMadeBy || '—'}</p>
+			<p>
+				<strong>not made by submitter:</strong>
+				{project.submission.additionalComments.notMadeBy || '—'}
+			</p>
 			<p><strong>how to play:</strong> {project.submission.additionalComments.howToPlay || '—'}</p>
-			<p><strong>since last submission:</strong> {project.submission.additionalComments.sinceLastSubmission || '—'}</p>
+			<p>
+				<strong>since last submission:</strong>
+				{project.submission.additionalComments.sinceLastSubmission || '—'}
+			</p>
 		</section>
 
 		<section class="card">
@@ -316,7 +343,9 @@
 			{:else}
 				{#each project.artlogs as a}
 					<div class="mini">
-						<div>{a.hours}h logged {#if a.approvedHours !== null}· {a.approvedHours}h approved{/if}</div>
+						<div>
+							{a.hours}h logged {#if a.approvedHours !== null}· {a.approvedHours}h approved{/if}
+						</div>
 						<div>{a.description || 'no description'}</div>
 						<div class="links">
 							{#if a.proof}
@@ -336,10 +365,12 @@
 			<p class="hint">
 				newest first.
 				{#if priorSubmissionTotals.count > 0}
-					{priorSubmissionTotals.count} previous submission{priorSubmissionTotals.count === 1 ? '' : 's'},
+					{priorSubmissionTotals.count} previous submission{priorSubmissionTotals.count === 1
+						? ''
+						: 's'},
 					{priorSubmissionTotals.hours}h previously logged (at submit),
-					{priorSubmissionTotals.coins} total coins previously earned.
-					Click a row to expand final feedback and what they changed.
+					{priorSubmissionTotals.coins} total coins previously earned. Click a row to expand final feedback
+					and what they changed.
 				{/if}
 			</p>
 			{#if !Array.isArray(project.previousSubmissions) || project.previousSubmissions.length === 0}
@@ -354,7 +385,9 @@
 							aria-expanded={!!expandedPrior[s.id]}
 						>
 							<div class="prior-top">
-								<span class="prior-chevron" aria-hidden="true">{expandedPrior[s.id] ? '▼' : '▶'}</span>
+								<span class="prior-chevron" aria-hidden="true">
+									{expandedPrior[s.id] ? '▼' : '▶'}
+								</span>
 								<div class="prior-stats">
 									<span class="prior-date">{s.created || s.id}</span>
 									<span><strong>{Number(s.hoursLogged ?? 0)}h</strong> at submit</span>
@@ -373,7 +406,11 @@
 								<p><strong>since last / what changed</strong></p>
 								<div class="prior-kv">
 									<div>
-										<p>{s.sinceLastSubmission || s.addnComments || 'not provided on that submission row'}</p>
+										<p>
+											{s.sinceLastSubmission ||
+												s.addnComments ||
+												'not provided on that submission row'}
+										</p>
 									</div>
 								</div>
 								<p class="prior-meta">awardingResults: {s.awardingResults || '—'} · id: {s.id}</p>
@@ -394,11 +431,15 @@
 						<div>{p.name}</div>
 						<div class="links">
 							{#if p.shipURL}
-								<a href={normalizeUrl(p.shipURL)} target="_blank" rel="noopener noreferrer">{p.shipURL}</a>
+								<a href={normalizeUrl(p.shipURL)} target="_blank" rel="noopener noreferrer">
+									{p.shipURL}
+								</a>
 							{/if}
-							<br/>
+							<br />
 							{#if p.githubURL}
-								<a href={normalizeUrl(p.githubURL)} target="_blank" rel="noopener noreferrer">{p.githubURL}</a>
+								<a href={normalizeUrl(p.githubURL)} target="_blank" rel="noopener noreferrer">
+									{p.githubURL}
+								</a>
 							{/if}
 						</div>
 					</div>
@@ -411,15 +452,18 @@
 			<label>
 				1) overall assessment (hours + quality)
 				<div class="field-desc">
-					this project now shows {project.project.hackatimeHours} hackatime hours and {project.project.artHours}
-					art hours ({project.project.newTotalHoursSinceLastApproved || 0}h new since last ship). does that feel accurate, why/why not? describe the gameplay
-					depth, amount of playable content, and overall feel. mention if it feels over-assisted by ai, copied, or
-					not aligned with reported effort.
+					this project now shows {project.project.hackatimeHours} hackatime hours and {project
+						.project.artHours}
+					art hours ({project.project.newTotalHoursSinceLastApproved || 0}h new since last ship).
+					does that feel accurate, why/why not? describe the gameplay depth, amount of playable
+					content, and overall feel. mention if it feels over-assisted by ai, copied, or not aligned
+					with reported effort.
 				</div>
 				<div class="field-desc warning">
 					before approving coins, verify:
 					<br />
-					- github link works and is roughly around ~1 commit/hour (or otherwise clearly demonstrates real work)
+					- github link works and is roughly around ~1 commit/hour (or otherwise clearly demonstrates
+					real work)
 					<br />
 					- gameplay/itch link works and has a playable web build or downloadable build (win/mac/linux)
 					<br />
@@ -430,30 +474,36 @@
 			<label>
 				2) amount of coins to award
 				<div class="field-desc">
-					use 0 if you want to reject this submission at reviewer stage. prioritize whether the amount of hours spent is evident, and how "this is a real game" it feels.
+					use 0 if you want to reject this submission at reviewer stage. prioritize whether the
+					amount of hours spent is evident, and how "this is a real game" it feels.
 				</div>
 				<input type="number" min="0" step="1" bind:value={coinsAward} />
 			</label>
 			<p class="hint">
-				they need {coinsNeededForFullRate(project)} more coins to reach full 10 coins/hr for this project (after
-				~{project.project.totalCoinsPreviouslyAwarded ?? 0} already awarded on older submissions and the amount you
-				enter above).
-				put 0 to reject.
+				they need {coinsNeededForFullRate(project)} more coins to reach full 10 coins/hr for this project
+				(after ~{project.project.totalCoinsPreviouslyAwarded ?? 0} already awarded on older submissions
+				and the amount you enter above). put 0 to reject.
 			</p>
 			<label>
 				3) improvement feedback
 				<div class="field-desc">
-					give specific feedback or comments that will be given to the hack clubber. what was cool about this game, what was fun, what was lacking and could be worked on more? any ideas for future improvement? leave this blank if rejecting project and reason is already stated.</div>
+					give specific feedback or comments that will be given to the hack clubber. what was cool
+					about this game, what was fun, what was lacking and could be worked on more? any ideas for
+					future improvement? leave this blank if rejecting project and reason is already stated.
+				</div>
 				<textarea rows="4" bind:value={feedback}></textarea>
 			</label>
 			<label class="check">
 				<input type="checkbox" bind:checked={suspicious} />
-				4) kinda suspicious (possible plagiarism / fraud hours / high ai usage). feel free to mark this liberally!
+				4) kinda suspicious (possible plagiarism / fraud hours / high ai usage). feel free to mark this
+				liberally!
 			</label>
 			{#if success}<p class="ok">{success}</p>{/if}
 			{#if error}<p class="bad">{error}</p>{/if}
 			<div class="actions">
-				<button type="button" onclick={skipProject} disabled={submitting}>skip project and go to next</button>
+				<button type="button" onclick={skipProject} disabled={submitting}>
+					skip project and go to next
+				</button>
 				<button type="button" onclick={submitAndNext} disabled={submitting}>
 					{submitting ? 'submitting...' : 'submit'}
 				</button>
@@ -463,7 +513,12 @@
 </main>
 
 <style>
-	.page { max-width: 900px; margin: 0 auto; padding: 20px 12px 40px; color: #222; }
+	.page {
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 20px 12px 40px;
+		color: #222;
+	}
 	.stats-row {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -476,8 +531,16 @@
 		padding: 10px 12px;
 		background: #fafafa;
 	}
-	.stat-label { font-size: 0.75rem; color: #666; text-transform: lowercase; }
-	.stat-value { font-size: 1.25rem; font-weight: 700; color: #222; }
+	.stat-label {
+		font-size: 0.75rem;
+		color: #666;
+		text-transform: lowercase;
+	}
+	.stat-value {
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: #222;
+	}
 	.linkish {
 		background: none;
 		border: none;
@@ -496,7 +559,9 @@
 		font-size: 0.85rem;
 		color: #555;
 	}
-	.leaderboard-panel { margin-top: 10px; }
+	.leaderboard-panel {
+		margin-top: 10px;
+	}
 	.leaderboard-controls {
 		display: flex;
 		align-items: center;
@@ -517,12 +582,29 @@
 		border-radius: 6px;
 		background: #fff;
 	}
-	.rank { color: #666; }
-	.name { font-weight: 600; }
-	.count { color: #333; }
-	.subtitle { color: #666; margin-top: -6px; }
-	.card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 12px 0; background: #fff; }
-	.error { color: #a00; }
+	.rank {
+		color: #666;
+	}
+	.name {
+		font-weight: 600;
+	}
+	.count {
+		color: #333;
+	}
+	.subtitle {
+		color: #666;
+		margin-top: -6px;
+	}
+	.card {
+		border: 1px solid #ddd;
+		border-radius: 8px;
+		padding: 12px;
+		margin: 12px 0;
+		background: #fff;
+	}
+	.error {
+		color: #a00;
+	}
 	.hours-grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -555,8 +637,16 @@
 		color: #0a6b2d;
 		margin-top: 4px;
 	}
-	.muted { color: #777; font-size: 0.9rem; }
-	.prior-block { border: 1px solid #e5e5e5; border-radius: 8px; margin: 10px 0; overflow: hidden; }
+	.muted {
+		color: #777;
+		font-size: 0.9rem;
+	}
+	.prior-block {
+		border: 1px solid #e5e5e5;
+		border-radius: 8px;
+		margin: 10px 0;
+		overflow: hidden;
+	}
 	.prior-summary {
 		width: 100%;
 		text-align: left;
@@ -570,16 +660,30 @@
 		font: inherit;
 		color: inherit;
 	}
-	.prior-summary:hover { background: #f0f0f0; }
-	.prior-top { display: flex; align-items: flex-start; gap: 8px; }
-	.prior-chevron { color: #888; font-size: 0.75rem; flex-shrink: 0; margin-top: 2px; }
+	.prior-summary:hover {
+		background: #f0f0f0;
+	}
+	.prior-top {
+		display: flex;
+		align-items: flex-start;
+		gap: 8px;
+	}
+	.prior-chevron {
+		color: #888;
+		font-size: 0.75rem;
+		flex-shrink: 0;
+		margin-top: 2px;
+	}
 	.prior-stats {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 8px 14px;
 		font-size: 0.9rem;
 	}
-	.prior-date { color: #666; font-size: 0.8rem; }
+	.prior-date {
+		color: #666;
+		font-size: 0.8rem;
+	}
 	.prior-notes-preview {
 		font-size: 0.85rem;
 		color: #444;
@@ -592,7 +696,9 @@
 		background: #fff;
 		font-size: 0.88rem;
 	}
-	.prior-details p { margin: 10px 0 4px 0; }
+	.prior-details p {
+		margin: 10px 0 4px 0;
+	}
 	.prior-pre {
 		margin: 0 0 8px 0;
 		white-space: pre-wrap;
@@ -603,17 +709,72 @@
 		border-radius: 6px;
 		border: 1px solid #eee;
 	}
-	.prior-kv { display: flex; flex-direction: column; gap: 10px; }
-	.prior-meta { font-size: 0.78rem; color: #888; margin-top: 8px !important; }
-	.links { display: flex; flex-flow: column;gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-	.shot { margin-top: 10px; max-width: 100%; border: 1px solid #ddd; border-radius: 6px; }
-	.mini { padding: 8px; border: 1px solid #eee; border-radius: 6px; margin: 8px 0; }
-	textarea, input[type='number'] { width: 100%; box-sizing: border-box; margin-top: 6px; margin-bottom: 10px; }
-	.hint { font-size: 0.85rem; color: #666; margin-top: -4px; }
-	.field-desc { margin-top: 6px; margin-bottom: 6px; font-size: 0.86rem; color: #555; line-height: 1.35; }
-	.field-desc.warning { color: #7a3a00; }
-	.check { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
-	.actions { display: flex; gap: 8px; flex-wrap: wrap; }
-	.ok { color: #0a7; }
-	.bad { color: #a00; }
+	.prior-kv {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+	.prior-meta {
+		font-size: 0.78rem;
+		color: #888;
+		margin-top: 8px !important;
+	}
+	.links {
+		display: flex;
+		flex-flow: column;
+		gap: 10px;
+		flex-wrap: wrap;
+		margin-top: 8px;
+	}
+	.shot {
+		margin-top: 10px;
+		max-width: 100%;
+		border: 1px solid #ddd;
+		border-radius: 6px;
+	}
+	.mini {
+		padding: 8px;
+		border: 1px solid #eee;
+		border-radius: 6px;
+		margin: 8px 0;
+	}
+	textarea,
+	input[type='number'] {
+		width: 100%;
+		box-sizing: border-box;
+		margin-top: 6px;
+		margin-bottom: 10px;
+	}
+	.hint {
+		font-size: 0.85rem;
+		color: #666;
+		margin-top: -4px;
+	}
+	.field-desc {
+		margin-top: 6px;
+		margin-bottom: 6px;
+		font-size: 0.86rem;
+		color: #555;
+		line-height: 1.35;
+	}
+	.field-desc.warning {
+		color: #7a3a00;
+	}
+	.check {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		margin: 8px 0;
+	}
+	.actions {
+		display: flex;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	.ok {
+		color: #0a7;
+	}
+	.bad {
+		color: #a00;
+	}
 </style>

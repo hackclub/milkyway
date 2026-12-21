@@ -26,10 +26,10 @@
 	onMount(() => {
 		// Check if desktop (width > 768px)
 		isDesktop = window.innerWidth > 768;
-		
+
 		// Check if user has seen intro before
 		const hasSeenIntro = localStorage.getItem('milkyway_intro_seen');
-		
+
 		if (isDesktop && !hasSeenIntro) {
 			introStage = 'black-screen';
 		} else {
@@ -43,7 +43,7 @@
 			// Store referrer in localStorage to persist through the signup flow
 			localStorage.setItem('milkyway_referrer', referrerUsername);
 		}
-		
+
 		// Parse utm_source parameter from URL
 		const utmSource = urlParams.get('utm_source');
 		if (utmSource) {
@@ -87,32 +87,38 @@
 	// FAQ data
 	const faqData = [
 		{
-			question: "What is Milkyway?",
-			answer: "Milkyway is a centralized shop for gamedev projects — and you can also build a little digital house! Make games to earn coins and spend in the shop to buy cool prizes."
+			question: 'What is Milkyway?',
+			answer:
+				'Milkyway is a centralized shop for gamedev projects — and you can also build a little digital house! Make games to earn coins and spend in the shop to buy cool prizes.'
 		},
 		{
-			question: "What is Overglade?",
-			answer: "Overglade is a game jam in a game that is happening in Singapore in January. You can purchase a ticket to Overglade in the Milkyway shop (which includes all accommodation and food), and you can also purchase additional flight stipends. For more information, visit the Overglade website at overglade.hackclub.com!"
+			question: 'What is Overglade?',
+			answer:
+				'Overglade is a game jam in a game that is happening in Singapore in January. You can purchase a ticket to Overglade in the Milkyway shop (which includes all accommodation and food), and you can also purchase additional flight stipends. For more information, visit the Overglade website at overglade.hackclub.com!'
 		},
 		{
-			question: "Am I eligible to participate?",
-			answer: "You are eligible to participate in Milkyway and Overglade if you are 18 years old or younger. You will need to verify your identity before being able to purchase items in the shop."
+			question: 'Am I eligible to participate?',
+			answer:
+				'You are eligible to participate in Milkyway and Overglade if you are 18 years old or younger. You will need to verify your identity before being able to purchase items in the shop.'
 		},
 		{
-			question: "How much does it cost?",
-			answer: "Milkyway is completely free to participate in!"
+			question: 'How much does it cost?',
+			answer: 'Milkyway is completely free to participate in!'
 		},
 		{
-			question: "How do I earn coins in Milkyway?",
-			answer: "Earn coins by submitting your game projects. The number of coins that you receive from each project is dependent on the number of hours and effort spent building it — after submission, you will get feedback on your project, and you can earn even more coins by working on the feedback recieved."
+			question: 'How do I earn coins in Milkyway?',
+			answer:
+				'Earn coins by submitting your game projects. The number of coins that you receive from each project is dependent on the number of hours and effort spent building it — after submission, you will get feedback on your project, and you can earn even more coins by working on the feedback recieved.'
 		},
 		{
-			question: "Who is running this?",
-			answer: "Milkyway is a part of Hack Club, a 501(c)(3) nonprofit organization. Milkyway is mainly run by Tongyu!"
+			question: 'Who is running this?',
+			answer:
+				'Milkyway is a part of Hack Club, a 501(c)(3) nonprofit organization. Milkyway is mainly run by Tongyu!'
 		},
 		{
 			question: "Can I still participate if I'm a beginner?",
-			answer: "Absolutely! Feel free to ask questions in the #milkyway Slack channel, and we'll do our best to help. The various challenges in Milkyway are also designed to challenge you and improve your gamedev skills."
+			answer:
+				"Absolutely! Feel free to ask questions in the #milkyway Slack channel, and we'll do our best to help. The various challenges in Milkyway are also designed to challenge you and improve your gamedev skills."
 		}
 	];
 
@@ -128,14 +134,14 @@
 		return new Promise((fulfil, reject) => {
 			// Get referrer from localStorage if available
 			const referrerUsername = localStorage.getItem('milkyway_referrer');
-			
+
 			// Get utm_source from localStorage if available
 			const utmSource = localStorage.getItem('milkyway_utm_source');
-			
+
 			fetch('/api/send-otp', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ 
+				body: JSON.stringify({
 					email,
 					referrer: referrerUsername, // Include referrer in the request
 					utm_source: utmSource // Include utm_source in the request
@@ -184,14 +190,20 @@
 <svelte:head>
 	<title>Milkyway</title>
 	<meta property="og:title" content="Milkyway" />
-	<meta property="og:description" content="Make games, build houses, get amazing rewards like a trip to Singapore!" />
+	<meta
+		property="og:description"
+		content="Make games, build houses, get amazing rewards like a trip to Singapore!"
+	/>
 	<meta property="og:image" content="/ogimg.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta property="og:type" content="website" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="Milkyway" />
-	<meta name="twitter:description" content="Make games, build houses, get amazing rewards like a trip to Singapore!" />
+	<meta
+		name="twitter:description"
+		content="Make games, build houses, get amazing rewards like a trip to Singapore!"
+	/>
 
 	<meta name="theme-color" content="#73ACE0" />
 </svelte:head>
@@ -200,15 +212,23 @@
 {#if introStage !== 'complete'}
 	<!-- Black screen with blinking text -->
 	{#if introStage === 'black-screen'}
-		<div 
-			class="intro-overlay black-screen" 
+		<div
+			class="intro-overlay black-screen"
 			onclick={handleBlackScreenClick}
 			onkeydown={(e) => e.key === 'Enter' && handleBlackScreenClick()}
 			role="button"
 			tabindex="0"
 		>
 			<div class="blinking-text">milkyway?</div>
-			<button class="skip-intro-button" onclick={(e) => { e.stopPropagation(); skipIntro(); }}>skip intro</button>
+			<button
+				class="skip-intro-button"
+				onclick={(e) => {
+					e.stopPropagation();
+					skipIntro();
+				}}
+			>
+				skip intro
+			</button>
 		</div>
 	{/if}
 
@@ -242,7 +262,8 @@
 				placeholder="enter email to begin"
 				onclick={() => (sendOTPPromise = sendOTP())}
 				onkeydown={(e) => e.key === 'Enter' && (sendOTPPromise = sendOTP())}
-				>send otp
+			>
+				send otp
 			</ShortTextInput>
 		{:else}
 			{#await sendOTPPromise}
@@ -256,7 +277,8 @@
 						placeholder="input otp (check email!)"
 						onclick={() => (checkOTPPromise = checkOTP())}
 						onkeydown={(e) => e.key === 'Enter' && (sendOTPPromise = sendOTP())}
-						>submit otp
+					>
+						submit otp
 					</ShortTextInput>
 				{:else}
 					{#await checkOTPPromise}
@@ -269,7 +291,8 @@
 							placeholder="input otp (check email!)"
 							onclick={() => (checkOTPPromise = checkOTP())}
 							onkeydown={(e) => e.key === 'Enter' && (sendOTPPromise = sendOTP())}
-							>submit otp
+						>
+							submit otp
 						</ShortTextInput>
 
 						<p style="color: white;">checking error occured: {error}</p>
@@ -280,7 +303,8 @@
 					bind:value={email}
 					placeholder="enter email to begin"
 					onclick={() => (sendOTPPromise = sendOTP())}
-					>send otp
+				>
+					send otp
 				</ShortTextInput>
 
 				<p style="color: white;">sending otp error occured: {error}</p>
@@ -290,22 +314,14 @@
 
 	<div class="sample-room">
 		<img src="landing/sample room.png" class="room-bg" />
-		<img
-			src="landing/stickynote.png"
-			class="room-stickynote"
-
-		/>
+		<img src="landing/stickynote.png" class="room-stickynote" />
 
 		<div class="room-stickynote-info" class:visible={showStickynoteInfo}>
 			<p style="color: white;">hey ur game so cool!</p>
 			<p style="color: white;">~ anonymous</p>
 		</div>
 
-		<img
-			src="landing/cat.png"
-			class="room-cat"
-
-		/>
+		<img src="landing/cat.png" class="room-cat" />
 
 		<div class="room-cat-info" class:visible={showCatInfo}>
 			<p style="color: white;">insert image</p>
@@ -322,15 +338,17 @@
 	</div>
 
 	<div class="prizes-row">
-		
 		<img src="prizes/nyt.png" alt="New York Times prize" class="prize-image" />
 		<img src="prizes/stickers_filled.png" alt="Stickers filled prize" class="prize-image" />
-		
-		<img src="prizes/overglade_ticket.png" alt="Tickets to Overglade" class="prize-image overglade" />
-		
+
+		<img
+			src="prizes/overglade_ticket.png"
+			alt="Tickets to Overglade"
+			class="prize-image overglade"
+		/>
+
 		<img src="prizes/fangamer.png" alt="Fangamer prize" class="prize-image" />
 		<img src="prizes/switch.png" alt="Nintendo Switch prize" class="prize-image" />
-		
 	</div>
 
 	<div class="faq-section">
@@ -338,14 +356,11 @@
 		<div class="faq-list">
 			{#each faqData as item, index}
 				<div class="faq-item">
-					<button 
-						class="faq-question" 
-						onclick={() => toggleFaqItem(index)}
-					>
+					<button class="faq-question" onclick={() => toggleFaqItem(index)}>
 						<span>{item.question}</span>
 						<span class="faq-arrow" class:expanded={expandedFaqItem === index}>▼</span>
 					</button>
-					
+
 					{#if expandedFaqItem === index}
 						<div class="faq-answer">
 							<p>{item.answer}</p>
@@ -358,13 +373,17 @@
 
 	<footer>
 		<p>made with ❤️ by tongyu</p>
-		<p>with help from: cisco (intro animation audio), jay (additional programming), kai ling (overglade ticket art)</p>
-		<p><button class="replay-intro-button" onclick={replayIntro}>wanna re-watch the intro?</button></p>
+		<p>
+			with help from: cisco (intro animation audio), jay (additional programming), kai ling
+			(overglade ticket art)
+		</p>
+		<p>
+			<button class="replay-intro-button" onclick={replayIntro}>wanna re-watch the intro?</button>
+		</p>
 	</footer>
 </main>
 
 <style>
-
 	footer {
 		width: 100%;
 		text-align: center;
@@ -436,10 +455,12 @@
 	}
 
 	@keyframes blink {
-		0%, 75% {
+		0%,
+		75% {
 			opacity: 1;
 		}
-		76%, 100% {
+		76%,
+		100% {
 			opacity: 0;
 		}
 	}
@@ -532,8 +553,6 @@
 	.room-stickynote {
 		transition: filter 0.2s;
 	}
-
-
 
 	.room-cat-info {
 		position: absolute;
@@ -646,7 +665,6 @@
 		height: 23vw;
 	}
 
-
 	.prize-image:first-child {
 		margin-left: 0;
 		animation-delay: 0s;
@@ -669,7 +687,8 @@
 	}
 
 	@keyframes bounce {
-		0%, 100% {
+		0%,
+		100% {
 			transform: translateY(0);
 		}
 		50% {
@@ -678,7 +697,6 @@
 	}
 
 	.faq-section {
-		
 		margin: 40px 20px;
 		padding: 32px;
 		text-align: center;
@@ -699,7 +717,6 @@
 	}
 
 	.faq-item {
-
 		margin-bottom: 0;
 	}
 
@@ -731,7 +748,7 @@
 	.faq-arrow {
 		transition: transform 0.2s;
 		font-size: 14px;
-		color: #435B89;
+		color: #435b89;
 		margin-left: 12px;
 		flex-shrink: 0;
 	}
@@ -754,6 +771,6 @@
 	}
 
 	.login-inputs :global(button) {
-    	cursor: pointer;
+		cursor: pointer;
 	}
 </style>

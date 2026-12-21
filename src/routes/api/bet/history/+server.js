@@ -17,7 +17,7 @@ export async function GET({ cookies }) {
 
 		const bets = await getUserBetHistory(userInfo.email);
 
-		const betHistory = bets.map(bet => ({
+		const betHistory = bets.map((bet) => ({
 			id: bet.id,
 			betAmount: bet.fields.betAmount,
 			hoursGoal: bet.fields.hoursGoal,

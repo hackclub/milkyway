@@ -101,7 +101,7 @@
 	 * @param {number} delta - Change in layer (+1 or -1)
 	 */
 	async function changeLayer(delta) {
-		const newLayer = Math.max( (furnitureInfo.layer || 0) + delta, 0);
+		const newLayer = Math.max((furnitureInfo.layer || 0) + delta, 0);
 		const oldLayer = furnitureInfo.layer;
 		furnitureInfo.layer = newLayer;
 
@@ -210,7 +210,7 @@
 		: ''}"
 	style:--x={x}
 	style:--y={y}
-	style:--z={400+(furnitureInfo.layer || 0) * 700 + Math.round(y)}
+	style:--z={400 + (furnitureInfo.layer || 0) * 700 + Math.round(y)}
 	onclick={(e) => {
 		e.stopPropagation();
 		if (isRoomEditing && onSelect) onSelect();
@@ -417,24 +417,24 @@
 	}
 
 	.layer-up-btn:hover {
-		background: #4CAF50;
-		border-color: #4CAF50;
+		background: #4caf50;
+		border-color: #4caf50;
 		color: white;
 	}
 
 	.layer-down-btn:hover {
-		background: #2196F3;
-		border-color: #2196F3;
+		background: #2196f3;
+		border-color: #2196f3;
 		color: white;
 	}
 
 	.layer-display {
 		padding: 4px 8px;
-		background: rgba(0,0,0,0.05);
+		background: rgba(0, 0, 0, 0.05);
 		border-radius: 12px;
 		font-size: 0.9em;
 		color: var(--orange);
-		border: 1px solid rgba(0,0,0,0.06);
+		border: 1px solid rgba(0, 0, 0, 0.06);
 	}
 
 	.delete-furniture-btn:hover {

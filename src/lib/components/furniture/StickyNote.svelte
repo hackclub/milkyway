@@ -161,7 +161,7 @@
 			<div class="saving-message">{saveStatus}</div>
 		</div>
 	{/if}
-	
+
 	{#if isEditing}
 		<div class="sticky-note-edit">
 			<h3>Write your message!!</h3>
@@ -170,9 +170,7 @@
 			<div class="char-count">{message.length}/200</div>
 			<div class="edit-buttons">
 				<button class="cancel-btn" onclick={handleCancel} disabled={isSaving}> Cancel </button>
-				<button class="save-btn" onclick={saveNote} disabled={isSaving}>
-					Save Note
-				</button>
+				<button class="save-btn" onclick={saveNote} disabled={isSaving}> Save Note </button>
 			</div>
 		</div>
 	{:else}

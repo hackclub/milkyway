@@ -1,51 +1,52 @@
 <script>
 	let { showPopup, onClose, user } = $props();
-	
+
 	/** @type {string | null} */
 	let selectedOption = $state(null);
 	let isSubmitting = $state(false);
 	let responseMessage = $state('');
 	let isProbablyResponse = $state(false);
-	
+
 	// Map UI options to Airtable values
 	const optionMap = {
-		'i\'m planning to!': 'probably',
+		"i'm planning to!": 'probably',
 		'maybe, working on it!': 'maybe',
 		'probably not!': 'probably not',
-        "i don't know yet": 'idk'
+		"i don't know yet": 'idk'
 	};
-	
+
 	const options = [
-		'i\'m planning to!',
+		"i'm planning to!",
 		'maybe, working on it!',
 		'probably not!',
 		"i don't know yet"
 	];
-	
+
 	/**
 	 * @param {string} option
 	 */
 	function handleRadioChange(option) {
 		// Don't prevent changes if submitting - user should be able to change selection
 		// Only the "okay!" button will be disabled during submission
-		
+
 		selectedOption = option;
-		
+
 		// Set response message based on selection
-		if (option === 'i\'m planning to!') {
+		if (option === "i'm planning to!") {
 			responseMessage = "awesome, can't wait to see you there!";
 			isProbablyResponse = true;
 		} else {
-			responseMessage = "if your parents are uncertain, dm tongyu for a one-on-one call to help convince them :)\nif you're worried about visa, singapore visas get approved really easily — dm tongyu for more information!";
+			responseMessage =
+				"if your parents are uncertain, dm tongyu for a one-on-one call to help convince them :)\nif you're worried about visa, singapore visas get approved really easily — dm tongyu for more information!";
 			isProbablyResponse = false;
 		}
 	}
-	
+
 	async function handleOkay() {
 		if (!selectedOption || isSubmitting) return;
-		
+
 		isSubmitting = true;
-		
+
 		try {
 			/** @type {string} */
 			const airtableValue = optionMap[/** @type {keyof typeof optionMap} */ (selectedOption)];
@@ -58,9 +59,9 @@
 					overglade: airtableValue
 				})
 			});
-			
+
 			const result = await response.json();
-			
+
 			if (result.success) {
 				onClose();
 			} else {
@@ -76,7 +77,7 @@
 			isSubmitting = false;
 		}
 	}
-	
+
 	function handleClose() {
 		// Only allow closing if they've answered (selectedOption is set)
 		if (selectedOption && !isSubmitting) {
@@ -86,15 +87,15 @@
 </script>
 
 {#if showPopup}
-	<div 
-		class="popup-overlay" 
+	<div
+		class="popup-overlay"
 		onclick={selectedOption ? handleClose : undefined}
 		onkeydown={(e) => selectedOption && e.key === 'Escape' && handleClose()}
 		role="dialog"
 		aria-modal="true"
 		tabindex="-1"
 	>
-		<div 
+		<div
 			class="popup-content"
 			onclick={(e) => e.stopPropagation()}
 			onkeydown={(e) => e.stopPropagation()}
@@ -104,45 +105,45 @@
 			<div class="popup-inner">
 				<h3>quick survey: are you coming to overglade?</h3>
 				<p class="subtitle">this is not a binding answer :)</p>
-			
-			<div class="radio-container">
-				{#each options as option}
-					<label class="radio-label">
-						<input
-							type="radio"
-							name="overglade"
-							value={option}
-							checked={selectedOption === option}
-							onchange={() => handleRadioChange(option)}
-							class="radio-input"
-						/>
-						<span class="radio-text">{option}</span>
-					</label>
-				{/each}
-			</div>
-			
-			{#if selectedOption}
-				<div class="response-container">
-					{#if isProbablyResponse}
-						<p class="response-text">{responseMessage}</p>
-					{:else}
-						{@const lines = responseMessage.split('\n')}
-						{#each lines as line}
-							<p class="response-text">{line}</p>
-						{/each}
-					{/if}
+
+				<div class="radio-container">
+					{#each options as option}
+						<label class="radio-label">
+							<input
+								type="radio"
+								name="overglade"
+								value={option}
+								checked={selectedOption === option}
+								onchange={() => handleRadioChange(option)}
+								class="radio-input"
+							/>
+							<span class="radio-text">{option}</span>
+						</label>
+					{/each}
 				</div>
-			{/if}
-			
-			<div class="okay-button-container">
-				<button 
-					class="okay-button" 
-					onclick={handleOkay}
-					disabled={!selectedOption || isSubmitting}
-				>
-					{isSubmitting ? 'saving...' : 'okay!'}
-				</button>
-			</div>
+
+				{#if selectedOption}
+					<div class="response-container">
+						{#if isProbablyResponse}
+							<p class="response-text">{responseMessage}</p>
+						{:else}
+							{@const lines = responseMessage.split('\n')}
+							{#each lines as line}
+								<p class="response-text">{line}</p>
+							{/each}
+						{/if}
+					</div>
+				{/if}
+
+				<div class="okay-button-container">
+					<button
+						class="okay-button"
+						onclick={handleOkay}
+						disabled={!selectedOption || isSubmitting}
+					>
+						{isSubmitting ? 'saving...' : 'okay!'}
+					</button>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -163,8 +164,8 @@
 	}
 
 	.popup-content {
-		background-color: #FBF2BF;
-		border: 2px solid #F7C881;
+		background-color: #fbf2bf;
+		border: 2px solid #f7c881;
 		border-radius: 8px;
 		padding: 0;
 		position: relative;
@@ -231,7 +232,7 @@
 		width: 18px;
 		height: 18px;
 		cursor: pointer;
-		accent-color: #F7C881;
+		accent-color: #f7c881;
 		flex-shrink: 0;
 	}
 
@@ -271,8 +272,8 @@
 	}
 
 	.okay-button {
-		background-color: #F7C881;
-		border: 2px solid #F7C881;
+		background-color: #f7c881;
+		border: 2px solid #f7c881;
 		border-radius: 6px;
 		padding: 8px 24px;
 		color: #2c3e50;

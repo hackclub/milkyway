@@ -10,7 +10,10 @@ function userHasArtlogReviewerPermission(user) {
 	}
 
 	if (typeof perms === 'string') {
-		return perms.split(',').map((p) => p.trim()).includes('artlog reviewer');
+		return perms
+			.split(',')
+			.map((p) => p.trim())
+			.includes('artlog reviewer');
 	}
 
 	return false;
@@ -163,4 +166,3 @@ export async function POST({ request, locals, cookies }) {
 		);
 	}
 }
-

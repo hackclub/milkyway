@@ -1,17 +1,14 @@
 /** @type {Record<string, {name: string, description: string, image: string, minHours?: number, minStars?: number, maxStars?: number, primaryColor: string, secondaryColor: string, cta: string, markdownContent: string, eggImages: string[]}>} */
 export const promptData = {
-  "roulette": {
-    name: 'ROULETTE',
-    description: 'Spin three wheels & let fate decide the contents of your game!',
-    image: '/prompts/roulette.png',
-    primaryColor: '#ED738B',
-    secondaryColor: 'black',
-    cta: 'SPIN WHEELS!',
-    eggImages: [
-      '/projects/roulette_egg1.png',
-      '/projects/roulette_egg2.png'
-    ],
-    markdownContent: `
+	roulette: {
+		name: 'ROULETTE',
+		description: 'Spin three wheels & let fate decide the contents of your game!',
+		image: '/prompts/roulette.png',
+		primaryColor: '#ED738B',
+		secondaryColor: 'black',
+		cta: 'SPIN WHEELS!',
+		eggImages: ['/projects/roulette_egg1.png', '/projects/roulette_egg2.png'],
+		markdownContent: `
 
   You've spun the wheels. Now, you have to follow through!
 
@@ -19,19 +16,16 @@ export const promptData = {
 
   Your game does not have to be 100% true to the results of the wheels as long as you try to incorporate them as much as you can.
 `
-  },
-  "sparkle": {
-    name: 'SPARKLE',
-    description: 'Take a simple game, and make it as polished and juicy as you can!',
-    image: '/prompts/sparkle.png',
-    primaryColor: '#bf9a0d',
-    secondaryColor: '#f2eac2',
-    cta: 'MAKE SPARKLES!',
-    eggImages: [
-      '/projects/sparkle_egg1.png',
-      '/projects/sparkle_egg2.png'
-    ],
-    markdownContent: `
+	},
+	sparkle: {
+		name: 'SPARKLE',
+		description: 'Take a simple game, and make it as polished and juicy as you can!',
+		image: '/prompts/sparkle.png',
+		primaryColor: '#bf9a0d',
+		secondaryColor: '#f2eac2',
+		cta: 'MAKE SPARKLES!',
+		eggImages: ['/projects/sparkle_egg1.png', '/projects/sparkle_egg2.png'],
+		markdownContent: `
 
 This is a challenge that builds your gamedev skillset. Take a simple game concept and make it absolutely shine :)
 
@@ -61,19 +55,16 @@ You can also think of your favorite game and look for the little details that ma
 
 Coins awarded will be based on how long your project took and how well-made it is.
 `
-  },
-  "new": {
-    name: 'CUSTOM PROJECT',
-    description: 'Or: make your own! Any game you want!',
-    image: '/prompts/yourown.png',
-    primaryColor: 'black',
-    secondaryColor: 'white',
-    cta: 'SOMETHING NEW!',
-    eggImages: [
-      '/projects/new_egg1.png',
-      '/projects/new_egg2.png'
-    ],
-    markdownContent: `
+	},
+	new: {
+		name: 'CUSTOM PROJECT',
+		description: 'Or: make your own! Any game you want!',
+		image: '/prompts/yourown.png',
+		primaryColor: 'black',
+		secondaryColor: 'white',
+		cta: 'SOMETHING NEW!',
+		eggImages: ['/projects/new_egg1.png', '/projects/new_egg2.png'],
+		markdownContent: `
     
 This is a catch-all custom project! You can make any game you want beyond the Milkyway challenge prompts.
 
@@ -84,78 +75,84 @@ Coins will be awarded based on how long you have spent developing your project a
 Need help getting started? Come say hi in the #milkyway slack channel!
 
 `
-  }
+	}
 };
 
 // Helper function to get prompt data by name (case insensitive)
 export function getPromptData(/** @type {string} */ promptName) {
-  if (!promptName) return null;
-  
-  const normalizedName = promptName.toLowerCase();
-  
-  // Check for exact matches first
-  if (promptData[normalizedName]) {
-    return promptData[normalizedName];
-  }
-  
-  // Check for partial matches
-  for (const [, data] of Object.entries(promptData)) {
-    if (data.name.toLowerCase().includes(normalizedName) || 
-        normalizedName.includes(data.name.toLowerCase())) {
-      return data;
-    }
-  }
-  
-  return null;
+	if (!promptName) return null;
+
+	const normalizedName = promptName.toLowerCase();
+
+	// Check for exact matches first
+	if (promptData[normalizedName]) {
+		return promptData[normalizedName];
+	}
+
+	// Check for partial matches
+	for (const [, data] of Object.entries(promptData)) {
+		if (
+			data.name.toLowerCase().includes(normalizedName) ||
+			normalizedName.includes(data.name.toLowerCase())
+		) {
+			return data;
+		}
+	}
+
+	return null;
 }
 
 // Helper function to get a random egg image for a prompt
 export function getRandomEggImage(/** @type {string} */ promptName) {
-  const prompt = getPromptData(promptName);
-  if (!prompt || !prompt.eggImages || prompt.eggImages.length === 0) {
-    return '/projects/sparkle_egg1.png'; // fallback
-  }
-  
-  const randomIndex = Math.floor(Math.random() * prompt.eggImages.length);
-  return prompt.eggImages[randomIndex];
+	const prompt = getPromptData(promptName);
+	if (!prompt || !prompt.eggImages || prompt.eggImages.length === 0) {
+		return '/projects/sparkle_egg1.png'; // fallback
+	}
+
+	const randomIndex = Math.floor(Math.random() * prompt.eggImages.length);
+	return prompt.eggImages[randomIndex];
 }
 
 // Helper function to map egg images to their corresponding creature images
 export function getCreatureImageFromEgg(/** @type {string} */ eggImagePath) {
-  if (!eggImagePath) return '/projects/new_creature1.png'; // fallback
-  
-  // Map egg images to creature images
-  const eggToCreatureMap = /** @type {Record<string, string>} */ ({
-    '/projects/new_egg1.png': '/projects/new_creature1.png',
-    '/projects/new_egg2.png': '/projects/new_creature2.png',
-    '/projects/sparkle_egg1.png': '/projects/sparkle_creature1.png',
-    '/projects/sparkle_egg2.png': '/projects/sparkle_creature2.png',
-    '/projects/roulette_egg1.png': '/projects/roulette_creature1.png', // Temporary fallback until roulette creatures are ready
-    '/projects/roulette_egg2.png': '/projects/roulette_creature2.png'  // Temporary fallback until roulette creatures are ready
-  });
-  
-  // Also handle cases where the path might not start with '/projects/'
-  const normalizedPath = eggImagePath.startsWith('/projects/') ? eggImagePath : `/projects/${eggImagePath}`;
-  
-  return eggToCreatureMap[normalizedPath] || '/projects/new_creature1.png'; // fallback
+	if (!eggImagePath) return '/projects/new_creature1.png'; // fallback
+
+	// Map egg images to creature images
+	const eggToCreatureMap = /** @type {Record<string, string>} */ ({
+		'/projects/new_egg1.png': '/projects/new_creature1.png',
+		'/projects/new_egg2.png': '/projects/new_creature2.png',
+		'/projects/sparkle_egg1.png': '/projects/sparkle_creature1.png',
+		'/projects/sparkle_egg2.png': '/projects/sparkle_creature2.png',
+		'/projects/roulette_egg1.png': '/projects/roulette_creature1.png', // Temporary fallback until roulette creatures are ready
+		'/projects/roulette_egg2.png': '/projects/roulette_creature2.png' // Temporary fallback until roulette creatures are ready
+	});
+
+	// Also handle cases where the path might not start with '/projects/'
+	const normalizedPath = eggImagePath.startsWith('/projects/')
+		? eggImagePath
+		: `/projects/${eggImagePath}`;
+
+	return eggToCreatureMap[normalizedPath] || '/projects/new_creature1.png'; // fallback
 }
 
 // Helper function to get the appropriate SVG shape based on the creature image
 export function getCreatureShapeFromCreature(/** @type {string} */ creatureImagePath) {
-  if (!creatureImagePath) return '/projects/egg_shape.svg'; // fallback
-  
-  // Map creature images to their corresponding SVG shapes
-  const creatureToShapeMap = /** @type {Record<string, string>} */ ({
-    '/projects/new_creature1.png': '/projects/new_creature_shape.svg',
-    '/projects/new_creature2.png': '/projects/new_creature_shape.svg',
-    '/projects/sparkle_creature1.png': '/projects/sparkle_creature_shape.svg',
-    '/projects/sparkle_creature2.png': '/projects/sparkle_creature_shape.svg',
-    '/projects/roulette_creature1.png': '/projects/roulette_creature_shape.svg',
-    '/projects/roulette_creature2.png': '/projects/roulette_creature_shape.svg'
-  });
-  
-  // Also handle cases where the path might not start with '/projects/'
-  const normalizedPath = creatureImagePath.startsWith('/projects/') ? creatureImagePath : `/projects/${creatureImagePath}`;
-  
-  return creatureToShapeMap[normalizedPath] || '/projects/egg_shape.svg'; // fallback
+	if (!creatureImagePath) return '/projects/egg_shape.svg'; // fallback
+
+	// Map creature images to their corresponding SVG shapes
+	const creatureToShapeMap = /** @type {Record<string, string>} */ ({
+		'/projects/new_creature1.png': '/projects/new_creature_shape.svg',
+		'/projects/new_creature2.png': '/projects/new_creature_shape.svg',
+		'/projects/sparkle_creature1.png': '/projects/sparkle_creature_shape.svg',
+		'/projects/sparkle_creature2.png': '/projects/sparkle_creature_shape.svg',
+		'/projects/roulette_creature1.png': '/projects/roulette_creature_shape.svg',
+		'/projects/roulette_creature2.png': '/projects/roulette_creature_shape.svg'
+	});
+
+	// Also handle cases where the path might not start with '/projects/'
+	const normalizedPath = creatureImagePath.startsWith('/projects/')
+		? creatureImagePath
+		: `/projects/${creatureImagePath}`;
+
+	return creatureToShapeMap[normalizedPath] || '/projects/egg_shape.svg'; // fallback
 }

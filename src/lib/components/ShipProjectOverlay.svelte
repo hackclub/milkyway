@@ -18,10 +18,10 @@
 	let isHatching = $state(false);
 	let pendingHours = $state<any>(null);
 	let isLoadingPendingHours = $state(false);
-	
+
 	// Bet reward state
 	let betCoinsEarned = $state(0);
-	let flyingCoins = $state<Array<{id: number, x: number, y: number}>>([]);
+	let flyingCoins = $state<Array<{ id: number; x: number; y: number }>>([]);
 	let isClaimingBetCoins = $state(false);
 
 	// Check if this is a re-ship (project already submitted)
@@ -159,7 +159,7 @@
 	// Create flying coins animation
 	function createFlyingCoins(count: number) {
 		const coinsToCreate = Math.min(count, 10); // Max 10 coins for performance
-		const newCoins: Array<{id: number, x: number, y: number}> = [];
+		const newCoins: Array<{ id: number; x: number; y: number }> = [];
 		for (let i = 0; i < coinsToCreate; i++) {
 			newCoins.push({
 				id: Date.now() + i,
@@ -168,28 +168,30 @@
 			});
 		}
 		flyingCoins = [...flyingCoins, ...newCoins];
-		
+
 		// Remove coins after animation completes
 		setTimeout(() => {
-			flyingCoins = flyingCoins.filter(c => !newCoins.find(nc => nc.id === c.id));
+			flyingCoins = flyingCoins.filter((c) => !newCoins.find((nc) => nc.id === c.id));
 		}, 1000);
 	}
 
 	// Claim bet coins
 	async function claimBetCoins() {
 		if (isClaimingBetCoins || betCoinsEarned === 0) return;
-		
+
 		try {
 			isClaimingBetCoins = true;
-			
+
 			// Create flying coins animation
 			createFlyingCoins(betCoinsEarned);
-			
+
 			// Dispatch event to update coins counter
-			window.dispatchEvent(new CustomEvent('coins-updated', { 
-				detail: { amount: betCoinsEarned } 
-			}));
-			
+			window.dispatchEvent(
+				new CustomEvent('coins-updated', {
+					detail: { amount: betCoinsEarned }
+				})
+			);
+
 			// Wait for animation, then refresh page
 			setTimeout(() => {
 				window.location.reload();
@@ -540,9 +542,9 @@
 							</div>
 							<div class="info-item">
 								<span class="info-label">Description:</span>
-								<span class="info-value"
-									>{projectInfo?.description || 'No description provided'}</span
-								>
+								<span class="info-value">
+									{projectInfo?.description || 'No description provided'}
+								</span>
 							</div>
 							<div class="info-item">
 								<span class="info-label">Hours:</span>
@@ -552,7 +554,7 @@
 									{#if (projectInfo?.pendingArtHours || 0) > 0}
 										<br />
 										<span class="hours-note">
-											+ {(projectInfo?.pendingArtHours || 0)}h art still pending review
+											+ {projectInfo?.pendingArtHours || 0}h art still pending review
 										</span>
 									{/if}
 								</span>
@@ -562,9 +564,9 @@
 									<span class="info-label">Pending Hours:</span>
 									<span class="info-value pending-hours-value">
 										{pendingHours.total} hrs
-										<span class="hours-breakdown"
-											>({pendingHours.codeHours} code, {pendingHours.artHours} art)</span
-										>
+										<span class="hours-breakdown">
+											({pendingHours.codeHours} code, {pendingHours.artHours} art)
+										</span>
 									</span>
 									<p class="pending-hours-note">
 										these hours will count towards your tamagotchi after shipping!
@@ -670,8 +672,7 @@
 								bind:value={additionalComments}
 								placeholder={isReShip
 									? 'what improvements or features did you add since your last submission...'
-									: "anything else you'd like to share about your project..."}
-							></textarea>
+									: "anything else you'd like to share about your project..."}></textarea>
 						</div>
 					</div>
 
@@ -759,18 +760,14 @@
 					<img src="/bet/mimo.png" alt="Mimo" class="mimo-image-large" />
 					<h2 class="bet-reward-title">congrats, here are your coins!</h2>
 					<p class="bet-reward-amount">{betCoinsEarned} coins from mimo's bet</p>
-					<button 
-						class="claim-coins-btn" 
-						onclick={claimBetCoins}
-						disabled={isClaimingBetCoins}
-					>
+					<button class="claim-coins-btn" onclick={claimBetCoins} disabled={isClaimingBetCoins}>
 						{isClaimingBetCoins ? 'claiming...' : 'claim coins'}
 					</button>
 					<!-- Flying coins animation -->
 					{#each flyingCoins as coin (coin.id)}
-						<img 
-							src="/coin.png" 
-							alt="" 
+						<img
+							src="/coin.png"
+							alt=""
 							class="flying-coin"
 							style="--offset-x: {coin.x}px; --offset-y: {coin.y}px;"
 						/>
@@ -1282,79 +1279,79 @@
 	}
 
 	/* Bet Reward Styles */
-.bet-reward-container {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 24px;
-	padding: 40px 20px;
-}
-
-.mimo-image-large {
-	width: 120px;
-	height: auto;
-	margin-bottom: 8px;
-}
-
-.bet-reward-title {
-	font-size: 2em;
-	margin: 0;
-	color: white;
-	font-weight: 600;
-}
-
-.bet-reward-amount {
-	font-size: 1.5em;
-	margin: 0;
-	color: #FDF0D0;
-	font-weight: 500;
-}
-
-.claim-coins-btn {
-	padding: 12px 32px;
-	background: #FDF0D0;
-	border: none;
-	border-radius: 8px;
-	color: #000;
-	font-size: 1.1em;
-	font-weight: bold;
-	font-family: inherit;
-	cursor: pointer;
-	margin-top: 8px;
-}
-
-.claim-coins-btn:hover:not(:disabled) {
-	background: #fff;
-}
-
-.claim-coins-btn:disabled {
-	opacity: 0.7;
-	cursor: not-allowed;
-}
-
-/* Flying coins animation */
-.flying-coin {
-	position: fixed;
-	width: 24px;
-	height: 24px;
-	pointer-events: none;
-	z-index: 999999;
-	animation: flyCoinsToTopLeft 1s ease-out forwards;
-	transform: translate(var(--offset-x), var(--offset-y));
-}
-
-@keyframes flyCoinsToTopLeft {
-	0% {
-		opacity: 1;
-		transform: translate(var(--offset-x), var(--offset-y)) scale(1);
+	.bet-reward-container {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 24px;
+		padding: 40px 20px;
 	}
-	100% {
-		opacity: 0;
-		transform: translate(calc(-80vw + var(--offset-x)), calc(-80vh + var(--offset-y))) scale(0.5);
-	}
-}
 
-/* Re-ship Success Styles */
+	.mimo-image-large {
+		width: 120px;
+		height: auto;
+		margin-bottom: 8px;
+	}
+
+	.bet-reward-title {
+		font-size: 2em;
+		margin: 0;
+		color: white;
+		font-weight: 600;
+	}
+
+	.bet-reward-amount {
+		font-size: 1.5em;
+		margin: 0;
+		color: #fdf0d0;
+		font-weight: 500;
+	}
+
+	.claim-coins-btn {
+		padding: 12px 32px;
+		background: #fdf0d0;
+		border: none;
+		border-radius: 8px;
+		color: #000;
+		font-size: 1.1em;
+		font-weight: bold;
+		font-family: inherit;
+		cursor: pointer;
+		margin-top: 8px;
+	}
+
+	.claim-coins-btn:hover:not(:disabled) {
+		background: #fff;
+	}
+
+	.claim-coins-btn:disabled {
+		opacity: 0.7;
+		cursor: not-allowed;
+	}
+
+	/* Flying coins animation */
+	.flying-coin {
+		position: fixed;
+		width: 24px;
+		height: 24px;
+		pointer-events: none;
+		z-index: 999999;
+		animation: flyCoinsToTopLeft 1s ease-out forwards;
+		transform: translate(var(--offset-x), var(--offset-y));
+	}
+
+	@keyframes flyCoinsToTopLeft {
+		0% {
+			opacity: 1;
+			transform: translate(var(--offset-x), var(--offset-y)) scale(1);
+		}
+		100% {
+			opacity: 0;
+			transform: translate(calc(-80vw + var(--offset-x)), calc(-80vh + var(--offset-y))) scale(0.5);
+		}
+	}
+
+	/* Re-ship Success Styles */
 	.reship-success-container {
 		text-align: center;
 		color: white;

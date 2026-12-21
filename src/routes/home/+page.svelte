@@ -29,7 +29,7 @@
 	let paintchips = $state(data.paintchips || 0);
 	let showOnboarding = $state(!data.hasOnboarded);
 	let user = $state(data.user); // Create separate state for user data
-	
+
 	// Debt state
 	let debt = $state(Number(data.user?.debt) || 0);
 	let debtNote = $state(data.user?.debtNote || '');
@@ -48,7 +48,7 @@
 	let showBetIntro = $state(false);
 	let currentBet = $state(data.currentBet || null);
 	let showOvergladePopup = $state(!data.user?.overglade);
-	
+
 	// Blackhole results state
 	let unclaimedBlackholeResults = $state(data.unclaimedBlackholeResults || []);
 	let stellarShipProjectIds = $state(new Set(data.stellarShipProjectIds || []));
@@ -56,7 +56,7 @@
 	let selectedBlackholeResult = $state(/** @type {any} */ (null));
 	let isClaimingBlackhole = $state(false);
 	let isCreatureFading = $state(false);
-	
+
 	// Flying stellar ship animation
 	/** @type {Array<{id: number, x: number, y: number}>} */
 	let flyingStellarShips = $state([]);
@@ -270,11 +270,11 @@
 		const endDate = new Date(currentBet.endDate);
 		const now = new Date();
 		const diff = endDate.getTime() - now.getTime();
-		
+
 		if (diff <= 0) return { totalHours: 0 };
-		
+
 		const totalHours = diff / (1000 * 60 * 60);
-		
+
 		return { totalHours };
 	}
 
@@ -296,16 +296,17 @@
 
 	// Calculate time remaining to claim (for won bets)
 	function getClaimTimeRemaining() {
-		if (!currentBet || currentBet.status !== 'won' || !currentBet.expiryDate) return { hours: 0, minutes: 0 };
+		if (!currentBet || currentBet.status !== 'won' || !currentBet.expiryDate)
+			return { hours: 0, minutes: 0 };
 		const expiry = new Date(currentBet.expiryDate);
 		const now = new Date();
 		const diff = expiry.getTime() - now.getTime();
-		
+
 		if (diff <= 0) return { hours: 0, minutes: 0 };
-		
+
 		const hours = Math.floor(diff / (1000 * 60 * 60));
 		const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-		
+
 		return { hours, minutes };
 	}
 
@@ -340,18 +341,18 @@
 			window.removeEventListener('coins-updated', handleCoinsUpdate);
 		};
 	});
-	
+
 	// Blackhole result handling
 	function openBlackholeResult(result) {
 		selectedBlackholeResult = result;
 		showBlackholePopup = true;
 	}
-	
+
 	function closeBlackholePopup() {
 		showBlackholePopup = false;
 		selectedBlackholeResult = null;
 	}
-	
+
 	// Create flying stellar ship animation
 	function createFlyingStellarShips() {
 		const newShips = [];
@@ -363,16 +364,16 @@
 			});
 		}
 		flyingStellarShips = [...flyingStellarShips, ...newShips];
-		
+
 		// Remove ships after animation completes
 		setTimeout(() => {
-			flyingStellarShips = flyingStellarShips.filter(s => !newShips.find(ns => ns.id === s.id));
+			flyingStellarShips = flyingStellarShips.filter((s) => !newShips.find((ns) => ns.id === s.id));
 		}, 1000);
 	}
-	
+
 	async function claimStellarShip() {
 		if (!selectedBlackholeResult || isClaimingBlackhole) return;
-		
+
 		isClaimingBlackhole = true;
 		try {
 			const response = await fetch('/api/blackhole/claim', {
@@ -383,16 +384,16 @@
 					action: 'claim'
 				})
 			});
-			
+
 			const result = await response.json();
-			
+
 			if (result.success) {
 				// Create flying animation
 				createFlyingStellarShips();
-				
+
 				// Start fading the creature
 				isCreatureFading = true;
-				
+
 				// Close popup and remove from list after fade animation
 				setTimeout(() => {
 					unclaimedBlackholeResults = unclaimedBlackholeResults.filter(
@@ -400,8 +401,8 @@
 					);
 					isCreatureFading = false;
 					closeBlackholePopup();
-				// Refresh to pull updated stellarship count from Airtable formula
-				window.location.reload();
+					// Refresh to pull updated stellarship count from Airtable formula
+					window.location.reload();
 				}, 600);
 			} else {
 				console.error('Failed to claim stellar ship:', result);
@@ -412,10 +413,10 @@
 			isClaimingBlackhole = false;
 		}
 	}
-	
+
 	async function dismissBlackholeResult() {
 		if (!selectedBlackholeResult || isClaimingBlackhole) return;
-		
+
 		isClaimingBlackhole = true;
 		try {
 			const response = await fetch('/api/blackhole/claim', {
@@ -426,13 +427,13 @@
 					action: 'dismiss'
 				})
 			});
-			
+
 			const result = await response.json();
-			
+
 			if (result.success) {
 				// Start fading the creature
 				isCreatureFading = true;
-				
+
 				// Remove from list after fade animation
 				setTimeout(() => {
 					unclaimedBlackholeResults = unclaimedBlackholeResults.filter(
@@ -450,7 +451,7 @@
 			isClaimingBlackhole = false;
 		}
 	}
-	
+
 	// Get egg source with fallback
 	function getEggSrc(egg) {
 		if (!egg) return '/projects/sparkle_egg1.png';
@@ -460,16 +461,16 @@
 	// Pay debt function
 	async function payDebt() {
 		if (isPayingDebt || debt <= 0 || coins <= 0) return;
-		
+
 		isPayingDebt = true;
 		try {
 			const response = await fetch('/api/pay-debt', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' }
 			});
-			
+
 			const result = await response.json();
-			
+
 			if (result.success) {
 				// Update local state
 				coins = result.newCoins;
@@ -541,11 +542,7 @@
 			<div class="debt-content">
 				<p class="debt-title">you are in debt for {debt} coins for:</p>
 				<p class="debt-note">{debtNote || 'unknown reason'}</p>
-				<button 
-					class="pay-debt-button" 
-					onclick={payDebt}
-					disabled={isPayingDebt || coins <= 0}
-				>
+				<button class="pay-debt-button" onclick={payDebt} disabled={isPayingDebt || coins <= 0}>
 					{#if isPayingDebt}
 						paying...
 					{:else if coins <= 0}
@@ -575,27 +572,35 @@
 		<a href="/blackhole" class="blackhole-link" aria-label="Enter the Black Hole">
 			<img src="/blackhole.png" alt="Black Hole" />
 		</a>
-		
+
 		<!-- Creature peeking from blackhole with result -->
 		{#if unclaimedBlackholeResults.length > 0 && !isCreatureFading}
 			{@const result = unclaimedBlackholeResults[0]}
-			<button 
-				class="blackhole-creature-peek" 
+			<button
+				class="blackhole-creature-peek"
 				onclick={() => openBlackholeResult(result)}
 				aria-label="View blackhole result"
 			>
-				<img src={getEggSrc(result.projectEgg)} alt={result.projectName} class="peek-creature-img" />
+				<img
+					src={getEggSrc(result.projectEgg)}
+					alt={result.projectName}
+					class="peek-creature-img"
+				/>
 				<span class="peek-exclamation">!</span>
 			</button>
 		{/if}
-		
+
 		<!-- Fading creature when claimed/dismissed -->
 		{#if isCreatureFading && selectedBlackholeResult}
 			<div class="blackhole-creature-peek fading">
-				<img src={getEggSrc(selectedBlackholeResult.projectEgg)} alt={selectedBlackholeResult.projectName || 'project'} class="peek-creature-img" />
+				<img
+					src={getEggSrc(selectedBlackholeResult.projectEgg)}
+					alt={selectedBlackholeResult.projectName || 'project'}
+					class="peek-creature-img"
+				/>
 			</div>
 		{/if}
-		
+
 		<!-- Blackhole result popup (no overlay, just side panel) -->
 		{#if showBlackholePopup && selectedBlackholeResult}
 			<div class="blackhole-popup">
@@ -609,24 +614,29 @@
 							{selectedBlackholeResult.projectName} was rejected from the black hole :(
 						</p>
 					{/if}
-					
+
 					{#if selectedBlackholeResult.reason}
 						<p class="blackhole-popup-reason">{selectedBlackholeResult.reason}</p>
 					{/if}
-					
+
 					<div class="blackhole-popup-actions">
 						{#if selectedBlackholeResult.status === 'approved'}
-							<button 
-								class="blackhole-claim-btn" 
+							<button
+								class="blackhole-claim-btn"
 								onclick={claimStellarShip}
 								disabled={isClaimingBlackhole}
 							>
-								<img src="/stellarship.png" alt="" aria-hidden="true" class="blackhole-claim-icon" />
+								<img
+									src="/stellarship.png"
+									alt=""
+									aria-hidden="true"
+									class="blackhole-claim-icon"
+								/>
 								{isClaimingBlackhole ? 'claiming...' : 'claim stellar ship'}
 							</button>
 						{:else}
-							<button 
-								class="blackhole-dismiss-btn" 
+							<button
+								class="blackhole-dismiss-btn"
 								onclick={dismissBlackholeResult}
 								disabled={isClaimingBlackhole}
 							>
@@ -637,12 +647,12 @@
 				</div>
 			</div>
 		{/if}
-		
+
 		<!-- Flying stellar ships animation -->
 		{#each flyingStellarShips as ship (ship.id)}
-			<img 
-				src="/stellarship.png" 
-				alt="" 
+			<img
+				src="/stellarship.png"
+				alt=""
 				class="flying-stellar-ship"
 				style="--offset-x: {ship.x}px; --offset-y: {ship.y}px;"
 			/>
@@ -673,7 +683,9 @@
 			onOpenRouletteSpin={openRouletteSpinHandler}
 			onDeleteProject={() => {}}
 			onShipProject={handleShipProject}
-			onPaintChipsClaimed={(chips) => { paintchips += chips; }}
+			onPaintChipsClaimed={(chips) => {
+				paintchips += chips;
+			}}
 			variant={user?.wallVariant}
 			{stellarShipProjectIds}
 			milkywaySubmissionClosed={!!user?.milkywaySubmissionClosed}
@@ -719,7 +731,8 @@
 				<div class="bet-tooltip">
 					<div class="bet-progress-section">
 						<div class="bet-progress-label">
-							{(Number(currentBet.hoursWorked) || 0).toFixed(1)} / {Number(currentBet.hoursGoal) || 0} hours
+							{(Number(currentBet.hoursWorked) || 0).toFixed(1)} / {Number(currentBet.hoursGoal) ||
+								0} hours
 						</div>
 						<div class="bet-progress-bar">
 							<div class="bet-progress-fill" style="width: {betProgress}%"></div>
@@ -736,21 +749,26 @@
 				{@const claimTime = getClaimTimeRemaining()}
 				<div class="bet-tooltip">
 					<div class="bet-claim-message">
-						you won the bet! click to claim {Number(currentBet.coinsEarned) || 0} coins within {claimTime.hours > 0 ? `${claimTime.hours}h ` : ''}{claimTime.minutes}m
+						you won the bet! click to claim {Number(currentBet.coinsEarned) || 0} coins within {claimTime.hours >
+						0
+							? `${claimTime.hours}h `
+							: ''}{claimTime.minutes}m
 					</div>
 				</div>
 			{:else if currentBet && (currentBet.status === 'lost' || currentBet.status === 'expired')}
 				<div class="bet-tooltip">
 					<div class="bet-lost-message">
 						{#if currentBet.status === 'lost'}
-							bet ended, you had {(Number(currentBet.hoursWorked) || 0).toFixed(1)} out of {Number(currentBet.hoursGoal) || 0} hours. place a new bet to try again!
+							bet ended, you had {(Number(currentBet.hoursWorked) || 0).toFixed(1)} out of {Number(
+								currentBet.hoursGoal
+							) || 0} hours. place a new bet to try again!
 						{:else}
 							bet expired — you didn't claim in time. place a new bet to try again!
 						{/if}
 					</div>
 				</div>
 			{/if}
-			<button 
+			<button
 				class="bet-button"
 				class:disabled={currentBet && currentBet.status === 'active'}
 				disabled={currentBet && currentBet.status === 'active'}
@@ -769,22 +787,22 @@
 					// For lost/expired/claimed bets, or no bet, show intro
 					showBetIntro = true;
 				}}
-				aria-label={currentBet && currentBet.status === 'active' ? 'Active bet in progress' : currentBet && currentBet.status === 'won' ? 'Claim your bet reward' : 'Open betting'}
+				aria-label={currentBet && currentBet.status === 'active'
+					? 'Active bet in progress'
+					: currentBet && currentBet.status === 'won'
+						? 'Claim your bet reward'
+						: 'Open betting'}
 			>
-				<img 
-					src="/bet/mimo.png" 
-					alt="Bet" 
-					class="bet-image"
-				/>
+				<img src="/bet/mimo.png" alt="Bet" class="bet-image" />
 			</button>
 		</div>
 	</div>
 
-	<Bet showPopup={showBetIntro} onClose={() => showBetIntro = false} />
+	<Bet showPopup={showBetIntro} onClose={() => (showBetIntro = false)} />
 
-	<OvergladePopup 
-		showPopup={showOvergladePopup} 
-		onClose={() => showOvergladePopup = false}
+	<OvergladePopup
+		showPopup={showOvergladePopup}
+		onClose={() => (showOvergladePopup = false)}
 		{user}
 	/>
 </main>
@@ -938,7 +956,8 @@
 	}
 
 	@keyframes exclamationPulse {
-		0%, 100% {
+		0%,
+		100% {
 			transform: scale(1);
 		}
 		50% {
@@ -1002,7 +1021,8 @@
 		transform: none;
 	}
 
-	.blackhole-dismiss-btn:hover:not(:disabled), .blackhole-claim-btn:hover:not(:disabled) {
+	.blackhole-dismiss-btn:hover:not(:disabled),
+	.blackhole-claim-btn:hover:not(:disabled) {
 		background: #e67e00;
 	}
 
@@ -1048,7 +1068,8 @@
 		}
 		100% {
 			opacity: 0;
-			transform: translate(calc(-70vw + var(--offset-x, 0)), calc(-30vh + var(--offset-y, 0))) scale(0.5);
+			transform: translate(calc(-70vw + var(--offset-x, 0)), calc(-30vh + var(--offset-y, 0)))
+				scale(0.5);
 		}
 	}
 
@@ -1103,7 +1124,7 @@
 	}
 
 	.bet-button:focus {
-		outline: 2px solid #F7C881;
+		outline: 2px solid #f7c881;
 	}
 
 	.bet-tooltip {
@@ -1120,7 +1141,9 @@
 		pointer-events: none;
 		opacity: 0;
 		visibility: hidden;
-		transition: opacity 0.2s, visibility 0.2s;
+		transition:
+			opacity 0.2s,
+			visibility 0.2s;
 	}
 
 	.bet-button-wrapper:hover .bet-tooltip {
@@ -1129,7 +1152,7 @@
 	}
 
 	.bet-tooltip::after {
-		content: "";
+		content: '';
 		position: absolute;
 		top: 100%;
 		left: 50%;
@@ -1145,7 +1168,7 @@
 
 	.bet-progress-label {
 		font-size: 14px;
-		color: #FDF0D0;
+		color: #fdf0d0;
 		margin-bottom: 6px;
 		text-align: center;
 	}
@@ -1160,7 +1183,7 @@
 
 	.bet-progress-fill {
 		height: 100%;
-		background: #FDF0D0;
+		background: #fdf0d0;
 	}
 
 	.bet-time-remaining {
@@ -1172,14 +1195,14 @@
 
 	.bet-earnings-reminder {
 		font-size: 12px;
-		color: #FDF0D0;
+		color: #fdf0d0;
 		text-align: center;
 		font-weight: bold;
 	}
 
 	.bet-claim-message {
 		font-size: 14px;
-		color: #FDF0D0;
+		color: #fdf0d0;
 		text-align: center;
 		font-weight: bold;
 		padding: 8px 0;
@@ -1232,7 +1255,9 @@
 		padding: 8px 16px;
 		color: #333;
 		cursor: pointer;
-		transition: background-color 0.2s, color 0.2s;
+		transition:
+			background-color 0.2s,
+			color 0.2s;
 	}
 
 	.pay-debt-button:hover:not(:disabled) {

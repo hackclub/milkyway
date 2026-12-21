@@ -44,7 +44,7 @@ export async function load({ params, locals, url }) {
 		console.log('Fetching projects and furniture for user:', userEmail);
 		const projects = await getUserProjectsByEmail(userEmail);
 		const furniture = await getUserFurnitureByEmail(userEmail);
-		
+
 		// Get which projects have stellar ships
 		const projectIds = projects.map((/** @type {any} */ p) => p.id);
 		const stellarShipSet = await getProjectsWithStellarShips(projectIds);

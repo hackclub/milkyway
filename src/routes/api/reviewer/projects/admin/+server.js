@@ -1,6 +1,10 @@
 import { json } from '@sveltejs/kit';
 import { base } from '$lib/server/db.js';
-import { checkRateLimit, escapeAirtableFormula, getClientIdentifier } from '$lib/server/security.js';
+import {
+	checkRateLimit,
+	escapeAirtableFormula,
+	getClientIdentifier
+} from '$lib/server/security.js';
 import {
 	fetchYswsSubmissionsForProject,
 	getYswsSubmissionHoursLogged
@@ -10,7 +14,10 @@ function hasPerm(user, perm) {
 	const perms = user?.permissions;
 	if (Array.isArray(perms)) return perms.includes(perm);
 	if (typeof perms === 'string') {
-		return perms.split(',').map((p) => p.trim()).includes(perm);
+		return perms
+			.split(',')
+			.map((p) => p.trim())
+			.includes(perm);
 	}
 	return false;
 }
@@ -31,10 +38,7 @@ function isAdminFinalized(record) {
 	const notesToUser = String(f.notesToUser || '').trim();
 	const hasAdminTimestamp = String(f.projectAdminSubmittedAt || '').trim().length > 0;
 	return (
-		notesToUser.length > 0 ||
-		Number(f.coinsAwarded || 0) > 0 ||
-		!!f.needfix ||
-		hasAdminTimestamp
+		notesToUser.length > 0 || Number(f.coinsAwarded || 0) > 0 || !!f.needfix || hasAdminTimestamp
 	);
 }
 
@@ -56,7 +60,10 @@ function parseHackatimeProjectNames(raw) {
 	}
 	const s = String(raw).trim();
 	if (!s) return [];
-	return s.split(/,\s*/).map((x) => x.trim()).filter(Boolean);
+	return s
+		.split(/,\s*/)
+		.map((x) => x.trim())
+		.filter(Boolean);
 }
 
 function pickLatestPerProject(records) {
@@ -112,7 +119,7 @@ async function buildAdminBundle(submission) {
 	let newHackatimeHours = 0;
 	let newArtHours = 0;
 	if (hoursSincePriorSubmission > 0 && curTotal > 0) {
-		newHackatimeHours = Math.round((hoursSincePriorSubmission * (curHt / curTotal)) * 100) / 100;
+		newHackatimeHours = Math.round(hoursSincePriorSubmission * (curHt / curTotal) * 100) / 100;
 		newArtHours = Math.round((hoursSincePriorSubmission - newHackatimeHours) * 100) / 100;
 	} else if (hoursSincePriorSubmission > 0) {
 		newArtHours = hoursSincePriorSubmission;
@@ -139,10 +146,16 @@ async function buildAdminBundle(submission) {
 		submission: {
 			additionalComments: {
 				notMadeBy: String(
-					pf.notMadeBy || submission.fields.notMadeBy || submission.fields['What parts were not made by you?'] || ''
+					pf.notMadeBy ||
+						submission.fields.notMadeBy ||
+						submission.fields['What parts were not made by you?'] ||
+						''
 				),
 				howToPlay: String(
-					pf.howToPlay || submission.fields.howToPlay || submission.fields['How do you play this project?'] || ''
+					pf.howToPlay ||
+						submission.fields.howToPlay ||
+						submission.fields['How do you play this project?'] ||
+						''
 				),
 				sinceLastSubmission: String(
 					submission.fields['addnComments archive'] ||
@@ -183,7 +196,8 @@ async function buildAdminBundle(submission) {
 				typeof a.fields.approvedHours === 'number' ? Number(a.fields.approvedHours) : null,
 			description: String(a.fields.description || ''),
 			proof: String(a.fields.proof || ''),
-			image: Array.isArray(a.fields.image) && a.fields.image[0]?.url ? String(a.fields.image[0].url) : ''
+			image:
+				Array.isArray(a.fields.image) && a.fields.image[0]?.url ? String(a.fields.image[0].url) : ''
 		})),
 		previousSubmissions: previousSubs
 			.filter((s) => s.id !== submission.id)
@@ -279,7 +293,8 @@ export async function POST({ locals, request, cookies }) {
 		const body = await request.json();
 		const submissionId = String(body?.submissionId || '');
 		const action = String(body?.action || 'finish');
-		if (!submissionId) return json({ success: false, error: 'submissionId required' }, { status: 400 });
+		if (!submissionId)
+			return json({ success: false, error: 'submissionId required' }, { status: 400 });
 		if (action === 'skip') return json({ success: true });
 
 		const needFix = !!body?.needFix;
@@ -287,14 +302,18 @@ export async function POST({ locals, request, cookies }) {
 		const notesToUser = String(body?.notesToUser || '').trim();
 		const dbJustification = String(body?.dbJustification || '').trim();
 		const dbHoursRaw = body?.dbHours;
-		const hasDbHours = dbHoursRaw !== null && dbHoursRaw !== undefined && String(dbHoursRaw).trim() !== '';
+		const hasDbHours =
+			dbHoursRaw !== null && dbHoursRaw !== undefined && String(dbHoursRaw).trim() !== '';
 		const dbHours = hasDbHours ? Number(dbHoursRaw) : null;
 
 		if (!Number.isFinite(coinsAwarded) || coinsAwarded < 0) {
 			return json({ success: false, error: 'coinsAwarded must be non-negative' }, { status: 400 });
 		}
 		if (hasDbHours && (!Number.isFinite(dbHours) || Number(dbHours) < 0)) {
-			return json({ success: false, error: 'dbHours must be a non-negative number' }, { status: 400 });
+			return json(
+				{ success: false, error: 'dbHours must be a non-negative number' },
+				{ status: 400 }
+			);
 		}
 		if (!notesToUser) {
 			return json({ success: false, error: 'feedback is required' }, { status: 400 });

@@ -3,7 +3,15 @@ import { base } from '$lib/server/db.js';
 import { escapeAirtableFormula } from '$lib/server/security.js';
 
 // Valid reward types for validation
-const VALID_REWARD_TYPES = ['sticker', 'stickersheet', 'hoodie', 'pin', 'coins10', 'coins30', 'furniture'];
+const VALID_REWARD_TYPES = [
+	'sticker',
+	'stickersheet',
+	'hoodie',
+	'pin',
+	'coins10',
+	'coins30',
+	'furniture'
+];
 
 /**
  * Get all claimed rewards for the current user
@@ -47,4 +55,3 @@ export async function GET({ locals }) {
 		return json({ error: 'Failed to fetch claimed rewards' }, { status: 500 });
 	}
 }
-

@@ -2,8 +2,15 @@ import { redirect } from '@sveltejs/kit';
 import { getUserProjectsByEmail } from '$lib/server/projects.js';
 import { getUserFurnitureByEmail } from '$lib/server/furniture.js';
 import { getUserCoinsAndStellarships, sanitizeUserForFrontend } from '$lib/server/auth.js';
-import { getUnclaimedBlackholeResults, getProjectsWithStellarShips } from '$lib/server/blackhole.js';
-import { getUserActiveBet, calculateBetPeriodHours, determineBetStatus } from '$lib/server/betting.js';
+import {
+	getUnclaimedBlackholeResults,
+	getProjectsWithStellarShips
+} from '$lib/server/blackhole.js';
+import {
+	getUserActiveBet,
+	calculateBetPeriodHours,
+	determineBetStatus
+} from '$lib/server/betting.js';
 import { PUBLIC_SHOW_BLACKHOLE } from '$app/env/public';
 
 export async function load({ locals }) {
@@ -30,11 +37,11 @@ export async function load({ locals }) {
 	let unclaimedBlackholeResults = [];
 	/** @type {string[]} */
 	let stellarShipProjectIds = [];
-	
+
 	if (showBlackhole && locals.user.username) {
 		try {
 			unclaimedBlackholeResults = await getUnclaimedBlackholeResults(locals.user.username);
-			
+
 			// Get which projects have stellar ships (approved in blackhole)
 			const projectIds = projects.map((/** @type {any} */ p) => p.id);
 			const stellarShipSet = await getProjectsWithStellarShips(projectIds);
@@ -67,16 +74,16 @@ export async function load({ locals }) {
 			const updateFields = {
 				hoursWorked: hoursData.totalHours
 			};
-			
+
 			if (currentStatus !== betFields.status) {
 				updateFields.status = currentStatus;
-				
+
 				// Calculate and store coinsEarned if bet is won
 				if (currentStatus === 'won') {
 					updateFields.coinsEarned = Math.round(betFields.betAmount * betFields.multiplier);
 				}
 			}
-			
+
 			await base('Bets').update(activeBet.id, updateFields);
 
 			currentBet = {
@@ -93,7 +100,11 @@ export async function load({ locals }) {
 					codeHours: Number(hoursData.codeHours) || 0,
 					artHours: Number(hoursData.artHours) || 0
 				},
-				coinsEarned: Number(betFields.coinsEarned) || (currentStatus === 'won' ? Math.round(Number(betFields.betAmount) * Number(betFields.multiplier)) : 0),
+				coinsEarned:
+					Number(betFields.coinsEarned) ||
+					(currentStatus === 'won'
+						? Math.round(Number(betFields.betAmount) * Number(betFields.multiplier))
+						: 0),
 				attachedProject: betFields.attachedProject || null
 			};
 		}

@@ -16,7 +16,7 @@ export async function POST({ request, cookies }) {
 					error: { message: 'Authentication required' }
 				},
 				{ status: 401 }
-				);
+			);
 		}
 
 		// Rate limiting: 30 re-review requests per minute per client
@@ -112,8 +112,7 @@ export async function POST({ request, cookies }) {
 
 		// Only allow re-review for rejected or decreased artlogs
 		const hours = typeof f.hours === 'number' ? f.hours : Number(f.hours) || 0;
-		const approvedHours =
-			typeof f.approvedHours === 'number' ? f.approvedHours : null;
+		const approvedHours = typeof f.approvedHours === 'number' ? f.approvedHours : null;
 
 		if (
 			approvedHours === null ||
@@ -145,9 +144,7 @@ export async function POST({ request, cookies }) {
 				const reviewerRec = await base('User').find(reviewerId);
 				// @ts-ignore dynamic Airtable fields
 				const reviewerName = reviewerRec.fields.username || reviewerRec.fields.email;
-				reviewerLabel = reviewerName
-					? `${reviewerName} (${reviewerId})`
-					: reviewerId;
+				reviewerLabel = reviewerName ? `${reviewerName} (${reviewerId})` : reviewerId;
 			} catch {
 				reviewerLabel = reviewerId;
 			}

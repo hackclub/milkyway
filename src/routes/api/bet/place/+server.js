@@ -19,8 +19,16 @@ export async function POST({ request, cookies }) {
 		const { betAmount, hoursGoal } = await request.json();
 
 		// Validate inputs
-		if (!betAmount || typeof betAmount !== 'number' || betAmount < 1 || !Number.isInteger(betAmount)) {
-			return json({ success: false, error: 'Invalid bet amount (must be a positive integer)' }, { status: 400 });
+		if (
+			!betAmount ||
+			typeof betAmount !== 'number' ||
+			betAmount < 1 ||
+			!Number.isInteger(betAmount)
+		) {
+			return json(
+				{ success: false, error: 'Invalid bet amount (must be a positive integer)' },
+				{ status: 400 }
+			);
 		}
 
 		if (![5, 10, 25].includes(hoursGoal)) {
@@ -72,7 +80,7 @@ export async function POST({ request, cookies }) {
 		// Calculate dates (all with time and timezone)
 		const now = new Date();
 		const startDate = new Date(now);
-		
+
 		const endDate = new Date(startDate);
 		endDate.setDate(endDate.getDate() + 7); // 7 days after startDate, same time
 

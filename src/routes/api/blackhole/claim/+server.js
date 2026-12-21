@@ -45,4 +45,3 @@ export async function POST({ request, locals }) {
 		throw error(400, msg);
 	}
 }
-

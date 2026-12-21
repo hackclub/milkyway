@@ -415,8 +415,7 @@
 							<label>Content:</label>
 							<textarea
 								value={selectedComponent.content}
-								oninput={(e) => updateComponent('content', e.currentTarget.value)}
-							></textarea>
+								oninput={(e) => updateComponent('content', e.currentTarget.value)}></textarea>
 						</div>
 						<div class="property-group">
 							<label>Font Size:</label>
