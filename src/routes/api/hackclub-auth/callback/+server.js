@@ -1,6 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { base } from '$lib/server/db.js';
 import { getUserInfoBySessionId } from '$lib/server/auth.js';
+import { escapeAirtableFormula } from '$lib/server/security.js';
 
 const HACKCLUB_TOKEN_URL = 'https://auth.hackclub.com/oauth/token';
 const HACKCLUB_USERINFO_URL = 'https://auth.hackclub.com/oauth/userinfo';
@@ -186,6 +187,20 @@ export async function GET({ url, cookies }) {
 					encodeURIComponent(
 						'Please get verified and add an address in your Hack Club profile before linking again'
 					)
+			);
+		}
+
+		const alreadyLinked = await base('User')
+			.select({
+				filterByFormula: `AND({hackclub_id} = "${escapeAirtableFormula(String(userInfo.sub))}", RECORD_ID() != "${user.recId}")`,
+				maxRecords: 1
+			})
+			.firstPage();
+		if (alreadyLinked.length > 0) {
+			throw redirect(
+				302,
+				'/home?hackclub_auth_error=' +
+					encodeURIComponent('This Hack Club account is already linked to another milkyway account')
 			);
 		}
 
