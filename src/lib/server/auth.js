@@ -382,7 +382,7 @@ export async function getReferralCountByEmail(email) {
 
 // generate 6-digit otp
 function generateOTP() {
-	return Math.floor(100000 + Math.random() * 900000).toString();
+	return crypto.randomInt(100000, 1000000).toString();
 }
 
 // generate random token

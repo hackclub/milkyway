@@ -8,7 +8,7 @@ import {
 	isValidEmail,
 	isValidOTP,
 	checkRateLimit,
-	getClientIdentifier,
+	getRealClientIP,
 	sanitizeErrorMessage
 } from '$lib/server/security.js';
 
@@ -27,9 +27,10 @@ export async function POST({ request, cookies }) {
 		return json({ error: 'Invalid OTP format' }, { status: 400 });
 	}
 
-	// Rate limiting: 10 OTP verification attempts per minute per client
-	const clientId = getClientIdentifier(request, cookies);
-	if (!checkRateLimit(`verify-otp:${clientId}`, 10, 60000)) {
+	if (
+		!checkRateLimit(`verify-otp:ip:${getRealClientIP(request)}`, 10, 60000) ||
+		!checkRateLimit(`verify-otp:email:${email.toLowerCase()}`, 5, 15 * 60000)
+	) {
 		return json({ error: 'Too many attempts. Please try again later.' }, { status: 429 });
 	}
 
