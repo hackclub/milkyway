@@ -286,7 +286,7 @@ export async function createPurchase(userEmail, itemId, costs) {
 		// Get user record ID from email
 		const userRecords = await base('User')
 			.select({
-				filterByFormula: `{email} = "${userEmail}"`,
+				filterByFormula: `{email} = "${escapeAirtableFormula(userEmail)}"`,
 				maxRecords: 1
 			})
 			.firstPage();
