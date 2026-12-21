@@ -7,10 +7,6 @@ updates:
     groups:
       bun:
         patterns: ['*']
-    ignore:
-      # svelte-check can't resolve generated types under typescript 7
-      - dependency-name: typescript
-        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
