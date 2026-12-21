@@ -373,7 +373,7 @@ export async function getUserCoinsAndStellarships(userId) {
 export async function getReferralCountByEmail(email) {
 	const records = await base('User')
 		.select({
-			filterByFormula: `FIND("${email}", ARRAYJOIN({referrer}, ","))`
+			filterByFormula: `AND({hasOnboarded}, FIND("|${escapeAirtableFormula(email)}|", "|" & ARRAYJOIN({referrer}, "|") & "|"))`
 		})
 		.all();
 
