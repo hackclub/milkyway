@@ -1,5 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import { uploadImageAttachment } from '$lib/server/attachments.js';
+import { base } from '$lib/server/db.js';
 import { sanitizeErrorMessage, checkRateLimit, getClientIdentifier } from '$lib/server/security.js';
 
 // POST - Upload screenshot to blackhole submission
@@ -28,6 +29,14 @@ export async function POST({ request, locals, cookies }) {
 		// Validate submissionId format (Airtable record IDs)
 		if (!/^rec[a-zA-Z0-9]{14}$/.test(submissionId)) {
 			throw error(400, 'Invalid submission ID format');
+		}
+
+		const submission = await base('BlackholeSubmissions')
+			.find(submissionId)
+			.catch(() => null);
+		const submissionUsers = submission?.fields.User;
+		if (!Array.isArray(submissionUsers) || !submissionUsers.includes(locals.user.recId)) {
+			throw error(403, 'Forbidden');
 		}
 
 		// Validate image data format
