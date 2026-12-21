@@ -2,7 +2,11 @@ import { json, error } from '@sveltejs/kit';
 import { blackholeSubmitSchema, submitToBlackhole } from '$lib/server/blackhole.js';
 // what can i say expect dis for submitting the blackhole
 
-export async function POST({ request }) {
+export async function POST({ request, locals }) {
+	if (!locals.user) {
+		throw error(401, 'Unauthorized');
+	}
+
 	let body;
 	try {
 		body = await request.json();
@@ -12,7 +16,7 @@ export async function POST({ request }) {
 
 	let input;
 	try {
-		input = blackholeSubmitSchema.parse(body);
+		input = blackholeSubmitSchema.parse({ ...body, username: locals.user.username });
 	} catch (err) {
 		console.error('Zod error in /approve', err);
 		throw error(400, 'Invalid input');
