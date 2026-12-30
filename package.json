@@ -15,8 +15,8 @@
 		"format:check": "oxfmt --check"
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-node": "^6.0.7",
-		"@sveltejs/kit": "^3.5.3",
+		"@sveltejs/adapter-node": "^6.0.8",
+		"@sveltejs/kit": "^3.7.0",
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@types/node": "^26.6.12",
 		"@types/qrcode": "^1.5.6",
@@ -24,15 +24,15 @@
 		"oxlint": "^1.99.0",
 		"oxlint-tsgolint": "^7.1.2000",
 		"svelte": "^5.63.0",
-		"svelte-check": "^4.8.1",
+		"svelte-check": "^4.8.2",
 		"typescript": "^6",
-		"vite": "^8.4.5"
+		"vite": "^8.4.6"
 	},
 	"dependencies": {
 		"airtable": "^0.12.2",
 		"canvas-confetti": "^1.9.4",
-		"chart.js": "^4.6.3",
-		"marked": "^18.4.2",
+		"chart.js": "^4.6.4",
+		"marked": "^18.4.4",
 		"qrcode": "^1.5.4",
 		"zod": "^4.6.7"
 	}
